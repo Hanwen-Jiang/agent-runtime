@@ -1,15 +1,90 @@
 .swe-campaign {
-  margin: 1rem 0; padding: 1rem 1.15rem; border: 1px solid var(--border);
-  border-radius: .75rem; background: var(--surface); min-width: 0;
+  margin: 14px 0;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-surface);
+  min-width: 0;
 }
-.swe-campaign > header { display: flex; align-items: start; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
-.swe-campaign h2 { font-size: 1.18rem; margin: 0 0 .2rem; }
-.swe-campaign h3 { margin: .85rem 0 .4rem; }
-.swe-campaign .table-scroll { margin-top: .7rem; }
-.swe-campaign summary { cursor: pointer; }
-.swe-campaign > details { margin-top: .75rem; }
-.swe-campaign-source { margin: .6rem 0; }
-.swe-campaign-source > strong { display: block; margin-bottom: .2rem; font-size: .85rem; color: var(--muted); }
-.swe-campaign-sources section + section { border-top: 1px solid var(--border); margin-top: 1rem; }
-.swe-campaign-cases td { min-width: 10rem; }
-.swe-campaign-cases th[scope=row] { overflow-wrap: anywhere; }
+
+.swe-campaign > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.swe-campaign h2 {
+  font-size: 17px;
+  margin: 0 0 4px;
+}
+
+.swe-campaign h3 {
+  margin: 14px 0 8px;
+  font-size: 14px;
+}
+
+.swe-campaign .table-scroll {
+  margin-top: 12px;
+}
+
+.swe-campaign summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.swe-campaign > details {
+  margin-top: 14px;
+  border-top: 1px solid var(--separator);
+  padding-top: 10px;
+}
+
+.swe-campaign-source {
+  margin: 10px 0;
+}
+
+.swe-campaign-source > strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12.5px;
+  color: var(--muted-foreground);
+}
+
+.swe-campaign-sources section + section {
+  border-top: 1px solid var(--separator);
+  margin-top: 16px;
+  padding-top: 12px;
+}
+
+.swe-campaign-cases td {
+  min-width: 10rem;
+}
+
+.swe-campaign-cases th[scope="row"] {
+  overflow-wrap: anywhere;
+}
+
+.swe-arm-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.swe-arm-track {
+  flex: 1;
+  min-width: 72px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--surface-secondary);
+  overflow: hidden;
+}
+
+.swe-arm-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}

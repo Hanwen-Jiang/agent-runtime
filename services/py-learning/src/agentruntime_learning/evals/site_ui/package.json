@@ -9,10 +9,9 @@
   "dependencies": {
     "@fontsource/ibm-plex-mono": "5.2.7",
     "@fontsource/ibm-plex-sans": "5.2.8",
-    "@heroui-pro/react": "1.0.0-beta.11",
-    "@heroui/react": "3.2.7",
-    "@heroui/styles": "3.2.7",
-    "@react-aria/ssr": "3.10.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.84.0",
+    "motion": "^14.14.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "recharts": "3.10.1"
@@ -21,8 +20,5 @@
     "@tailwindcss/cli": "4.3.5",
     "esbuild": "0.25.12",
     "tailwindcss": "4.3.5"
-  },
-  "overrides": {
-    "figlet": "^1.11.3"
   }
 }
