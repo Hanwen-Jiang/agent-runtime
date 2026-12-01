@@ -290,7 +290,7 @@ export function OverviewShowcase({ t, lang, site, total, number, tr, Frameworks,
           decimals={1}
           locale={lang === "zh" ? "zh-CN" : "en-US"}
           currentLabel={t("实测阶段", "Verified stage")}
-          chart="area"
+          chart="line"
           chartHeight={210}
           variant="card"
           showChartSwitcher

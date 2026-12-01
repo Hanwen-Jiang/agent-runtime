@@ -381,43 +381,43 @@ const SERIES_TONES: Record<
   primary: {
     text: "text-primary",
     dot: "bg-primary",
-    bar: "bg-gradient-to-t from-primary/20 via-primary/55 to-primary",
+    bar: "bg-primary/85",
     pill: "bg-primary/10 text-primary",
   },
   sky: {
     text: "text-sky-500 dark:text-sky-400",
     dot: "bg-sky-500 dark:bg-sky-400",
-    bar: "bg-gradient-to-t from-sky-500/20 via-sky-500/55 to-sky-500 dark:to-sky-400",
+    bar: "bg-sky-500/85 dark:bg-sky-400/85",
     pill: "bg-sky-500/10 text-sky-600 dark:text-sky-400",
   },
   violet: {
     text: "text-violet-500 dark:text-violet-400",
     dot: "bg-violet-500 dark:bg-violet-400",
-    bar: "bg-gradient-to-t from-violet-500/20 via-violet-500/55 to-violet-500 dark:to-violet-400",
+    bar: "bg-violet-500/85 dark:bg-violet-400/85",
     pill: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
   },
   emerald: {
     text: "text-emerald-500 dark:text-emerald-400",
     dot: "bg-emerald-500 dark:bg-emerald-400",
-    bar: "bg-gradient-to-t from-emerald-500/20 via-emerald-500/55 to-emerald-500 dark:to-emerald-400",
+    bar: "bg-emerald-500/85 dark:bg-emerald-400/85",
     pill: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
   },
   amber: {
     text: "text-amber-500 dark:text-amber-400",
     dot: "bg-amber-500 dark:bg-amber-400",
-    bar: "bg-gradient-to-t from-amber-500/20 via-amber-500/55 to-amber-500 dark:to-amber-400",
+    bar: "bg-amber-500/85 dark:bg-amber-400/85",
     pill: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
   },
   rose: {
     text: "text-rose-500 dark:text-rose-400",
     dot: "bg-rose-500 dark:bg-rose-400",
-    bar: "bg-gradient-to-t from-rose-500/20 via-rose-500/55 to-rose-500 dark:to-rose-400",
+    bar: "bg-rose-500/85 dark:bg-rose-400/85",
     pill: "bg-rose-500/10 text-rose-600 dark:text-rose-400",
   },
   muted: {
     text: "text-muted-foreground",
     dot: "bg-muted-foreground/60",
-    bar: "bg-gradient-to-t from-muted-foreground/15 via-muted-foreground/35 to-muted-foreground/60",
+    bar: "bg-muted-foreground/45",
     pill: "bg-muted text-muted-foreground",
   },
 };
@@ -736,46 +736,13 @@ function Chart({
       >
         {geometry.series.map((item, seriesIndex) => {
           const tone = SERIES_TONES[item.tone];
-          const fillId = `${gradientId}-fill-${seriesIndex}`;
-          const lineId = `${gradientId}-line-${seriesIndex}`;
           return (
             <g key={item.id} className={tone.text}>
-              <defs>
-                <linearGradient id={fillId} x1="0" y1="0" x2="0" y2="1">
-                  <stop
-                    offset="0%"
-                    stopColor="currentColor"
-                    stopOpacity="0.38"
-                  />
-                  <stop
-                    offset="55%"
-                    stopColor="currentColor"
-                    stopOpacity="0.12"
-                  />
-                  <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
-                </linearGradient>
-                <linearGradient id={lineId} x1="0" y1="0" x2="1" y2="0">
-                  <stop
-                    offset="0%"
-                    stopColor="currentColor"
-                    stopOpacity="0.3"
-                  />
-                  <stop
-                    offset="35%"
-                    stopColor="currentColor"
-                    stopOpacity="0.9"
-                  />
-                  <stop
-                    offset="100%"
-                    stopColor="currentColor"
-                    stopOpacity="1"
-                  />
-                </linearGradient>
-              </defs>
               {chart === "area" && item.area && !item.dashed ? (
                 <path
                   d={item.areaPath}
-                  fill={`url(#${fillId})`}
+                  fill="currentColor"
+                  fillOpacity="0.06"
                   stroke="none"
                 />
               ) : null}
@@ -790,33 +757,21 @@ function Chart({
                   strokeLinecap="round"
                 />
               ) : (
-                <>
-                  <path
-                    d={item.line}
-                    fill="none"
-                    stroke={`url(#${lineId})`}
-                    strokeOpacity="0.4"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <motion.path
-                    d={item.line}
-                    fill="none"
-                    stroke={`url(#${lineId})`}
-                    strokeWidth="2.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    style={{ filter: "drop-shadow(0 0 6px currentColor)" }}
-                    initial={reduce ? false : { pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{
-                      duration: reduce ? 0 : 1.1,
-                      delay: reduce ? 0 : seriesIndex * 0.12,
-                      ease: EASE,
-                    }}
-                  />
-                </>
+                <motion.path
+                  d={item.line}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  initial={reduce ? false : { pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{
+                    duration: reduce ? 0 : 0.85,
+                    delay: reduce ? 0 : seriesIndex * 0.1,
+                    ease: EASE,
+                  }}
+                />
               )}
               {item.coords.map((point) => (
                 <circle
@@ -857,7 +812,6 @@ function Chart({
             cy={geometry.last.y}
             r="4"
             fill="currentColor"
-            style={{ filter: "drop-shadow(0 0 8px currentColor)" }}
           />
           {active ? (
             <g>
@@ -876,7 +830,6 @@ function Chart({
                 cy={active.y}
                 r="4.5"
                 fill="currentColor"
-                style={{ filter: "drop-shadow(0 0 6px currentColor)" }}
               />
             </g>
           ) : null}
