@@ -3,7 +3,6 @@ import { createRoot } from "react-dom/client";
 import { Monitor, Moon, RefreshCw, Sun } from "lucide-react";
 import { Badge } from "@/components/ui/badge-clean";
 import { Button } from "@/components/ui/button-clean";
-import { GridBackground } from "@/components/ui/grid-background";
 import { DatasetsView, Frameworks } from "./datasets-view.jsx";
 import { Totals, date, number } from "./formatters.js";
 import { OverviewShowcase } from "./overview.jsx";
@@ -264,12 +263,7 @@ function App() {
         </div>
       </header>
 
-      <GridBackground
-        size={44}
-        speed={page === "home" ? 4 : 0}
-        fade={72}
-        className="hero-shell"
-      >
+      <div className="hero-shell">
         <section className="hero-inner">
           <div className="hero-eyebrow">
             <Badge tone="purple" size="sm">Agent Runtime</Badge>
@@ -313,7 +307,7 @@ function App() {
                   )}
           </p>
         </section>
-      </GridBackground>
+      </div>
 
       <main>
         {(site.error ||

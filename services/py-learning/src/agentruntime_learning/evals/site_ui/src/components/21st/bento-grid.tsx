@@ -2,15 +2,9 @@
 // karaui.kamisama-v0.my.id/components/blocks/bento-grid
 
 import { ArrowRight } from "lucide-react";
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  type Variants,
-} from "motion/react";
-import { type MouseEvent, type ReactNode, useState } from "react";
+import { motion, useReducedMotion, type Variants } from "motion/react";
+import { type ReactNode } from "react";
 import { EASE_OUT, EASE_OUT_CSS } from "@/components/21st/bento-grid-utils";
-import { useHoverCapable } from "@/components/21st/bento-grid-utils";
 import { cn } from "@/lib/utils";
 
 export type BentoSpan = 1 | 2 | 3 | 4;
@@ -96,13 +90,9 @@ export interface BentoCardProps {
   className?: string;
 }
 
-const SPOT_SIZE = 280; // px diameter of the cursor spotlight
-
 /**
- * A bento tile. On hover-capable devices a radial spotlight follows the
- * cursor, lighting the border and faintly washing the surface; the visual
- * slot lifts slightly. With `href`/`onClick` the CTA is the real link or
- * button and stretches over the whole card, so the tile stays one tab stop.
+ * A flat architectural bento tile. With `href`/`onClick` the CTA is the real
+ * link or button and stretches over the whole card, so the tile stays one tab stop.
  */
 export function BentoCard({
   title,
@@ -114,28 +104,9 @@ export function BentoCard({
   cta = "Learn more",
   colSpan = 1,
   rowSpan = 1,
-  spotlightColor = "var(--primary)",
   className,
 }: BentoCardProps) {
   const reduce = useReducedMotion();
-  const canHover = useHoverCapable();
-  // The spotlight tracks the cursor; it is decorative, so touch devices
-  // (phantom hover) skip it. Reduced motion keeps it: it follows the pointer
-  // 1:1 with no travel of its own, so nothing moves that the user didn't move.
-  const spotlight = canHover;
-  const lift = canHover && !reduce;
-  const [hovered, setHovered] = useState(false);
-  // Spotlight position as transforms on the glow layers, not a re-rendered
-  // gradient: the circles translate, so the browser only composites.
-  const x = useMotionValue(-SPOT_SIZE);
-  const y = useMotionValue(-SPOT_SIZE);
-
-  const onMove = (event: MouseEvent<HTMLElement>) => {
-    if (!spotlight) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    x.set(event.clientX - rect.left - SPOT_SIZE / 2);
-    y.set(event.clientY - rect.top - SPOT_SIZE / 2);
-  };
 
   const item: Variants = {
     hidden: { opacity: 0, y: reduce ? 0 : 14 },
@@ -166,71 +137,21 @@ export function BentoCard({
     </>
   );
 
-  const spot = (opacityClass: string) => (
-    <motion.span
-      aria-hidden
-      style={{
-        x,
-        y,
-        width: SPOT_SIZE,
-        height: SPOT_SIZE,
-        background: `radial-gradient(circle closest-side, ${spotlightColor}, transparent)`,
-      }}
-      className={cn(
-        "pointer-events-none absolute left-0 top-0 rounded-full",
-        opacityClass,
-      )}
-    />
-  );
-
   return (
     <motion.article
       variants={item}
-      onMouseMove={onMove}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
       className={cn(
-        "group/bento relative isolate flex flex-col overflow-hidden rounded-2xl border border-border bg-card p-4 text-card-foreground",
-        interactive && "cursor-pointer",
+        "group/bento relative isolate flex flex-col overflow-hidden rounded-2xl border border-border bg-card p-5 text-card-foreground",
+        interactive && "cursor-pointer transition-colors hover:border-foreground/25",
         COL_SPAN[colSpan],
         ROW_SPAN[rowSpan],
         className,
       )}
     >
-      {spotlight ? (
-        <>
-          {/* Surface wash */}
-          <span
-            aria-hidden
-            className={cn(
-              "pointer-events-none absolute inset-0 -z-10 overflow-hidden transition-opacity duration-300",
-              hovered ? "opacity-[0.07]" : "opacity-0",
-            )}
-          >
-            {spot("")}
-          </span>
-          {/* Border light: the same circle, masked down to a 1px ring. */}
-          <span
-            aria-hidden
-            className={cn(
-              "pointer-events-none absolute inset-0 z-20 overflow-hidden rounded-[inherit] p-px transition-opacity duration-300 [mask-composite:exclude] [mask:linear-gradient(#000_0_0)_content-box,linear-gradient(#000_0_0)]",
-              hovered ? "opacity-100" : "opacity-0",
-            )}
-          >
-            {spot("opacity-80")}
-          </span>
-        </>
-      ) : null}
-
       {visual ? (
         <div
           aria-hidden
-          className={cn(
-            "relative mb-3 flex min-h-0 flex-1 items-center justify-center transition-transform duration-500",
-            lift &&
-              "group-hover/bento:-translate-y-1 group-hover/bento:scale-[1.03]",
-          )}
-          style={{ transitionTimingFunction: EASE_OUT_CSS }}
+          className="relative mb-3 flex min-h-0 flex-1 items-center justify-center"
         >
           {visual}
         </div>
