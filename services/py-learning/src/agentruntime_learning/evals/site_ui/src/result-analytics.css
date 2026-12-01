@@ -189,7 +189,7 @@
   border: 1px solid var(--border);
   background: color-mix(in srgb, var(--popover) 94%, transparent);
   backdrop-filter: blur(10px);
-  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
   max-width: 280px;
   color: var(--popover-foreground);
 }
@@ -364,24 +364,24 @@
   min-width: 76px;
   height: 32px;
   padding: 0 8px;
-  border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+  border: 1px solid var(--border);
   border-radius: 8px;
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 600;
   color: var(--foreground);
-  background: color-mix(in srgb, var(--accent) var(--score-tint, 6%), var(--surface));
+  background: var(--surface-secondary);
   transition: transform 100ms ease, background-color 140ms ease, border-color 140ms ease;
 }
 
 .matrix-score:hover {
-  background: color-mix(in srgb, var(--accent) 26%, var(--surface));
-  border-color: var(--accent);
+  background: color-mix(in srgb, var(--foreground) 8%, var(--surface));
+  border-color: var(--input);
 }
 
 .matrix-score[aria-pressed="true"] {
-  border: 2px solid var(--accent);
-  background: color-mix(in srgb, var(--accent) 22%, var(--surface));
+  border: 1.5px solid var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 12%, var(--surface));
 }
 
 .matrix-missing {
