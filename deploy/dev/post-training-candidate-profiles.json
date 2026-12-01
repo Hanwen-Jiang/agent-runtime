@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "profiles": [
+    {
+      "id": "a6api/deepseek-v4-flash@2026-10",
+      "vendor": "deepseek",
+      "model": "deepseek-v4-flash",
+      "class": "mid",
+      "tiers": [{"name": "low", "effort": "", "thinking_budget": 0}],
+      "capabilities": ["generate", "structured", "tools", "stream"],
+      "cost": {"in_per_m": 0.15, "out_per_m": 0.6, "cache_read_per_m": 0.003},
+      "constraints": {"context_window": 1048576, "max_output": 65536},
+      "freshness": {"price_at": "2026-11-02"}
+    },
+    {
+      "id": "a6api/claude-sonnet-5-5@2026-10",
+      "vendor": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "class": "strong",
+      "tiers": [
+        {"name": "medium", "effort": "medium", "thinking_budget": 8192},
+        {"name": "high", "effort": "high", "thinking_budget": 32768}
+      ],
+      "capabilities": ["generate", "structured", "tools", "stream"],
+      "cost": {"in_per_m": 2.0, "out_per_m": 10.0, "cache_read_per_m": 0.1},
+      "constraints": {"context_window": 1000000, "max_output": 128000},
+      "freshness": {"price_at": "2026-11-02"}
+    },
+    {
+      "id": "cand-reviewer-qwen3-4b-base",
+      "vendor": "local_vllm",
+      "model": "Qwen/Qwen3-4B",
+      "class": "strong",
+      "tiers": [
+        {"name": "medium", "effort": "", "thinking_budget": 0},
+        {"name": "high", "effort": "", "thinking_budget": 0}
+      ],
+      "capabilities": ["generate", "structured", "stream"],
+      "cost": {"in_per_m": 0.0, "out_per_m": 0.0, "cache_read_per_m": 0.0},
+      "constraints": {"context_window": 8192, "max_output": 2048},
+      "freshness": {"price_at": "2026-12-01"}
+    },
+    {
+      "id": "cand-reviewer-qwen3-4b-sft",
+      "vendor": "local_vllm",
+      "model": "cand-reviewer-qwen3-4b-sft",
+      "class": "strong",
+      "tiers": [
+        {"name": "medium", "effort": "", "thinking_budget": 0},
+        {"name": "high", "effort": "", "thinking_budget": 0}
+      ],
+      "capabilities": ["generate", "structured", "stream"],
+      "cost": {"in_per_m": 0.0, "out_per_m": 0.0, "cache_read_per_m": 0.0},
+      "constraints": {"context_window": 8192, "max_output": 2048},
+      "freshness": {"price_at": "2026-12-01"}
+    },
+    {
+      "id": "cand-reviewer-qwen3-4b",
+      "vendor": "local_vllm",
+      "model": "cand-reviewer-qwen3-4b",
+      "class": "strong",
+      "tiers": [
+        {"name": "medium", "effort": "", "thinking_budget": 0},
+        {"name": "high", "effort": "", "thinking_budget": 0}
+      ],
+      "capabilities": ["generate", "structured", "stream"],
+      "cost": {"in_per_m": 0.0, "out_per_m": 0.0, "cache_read_per_m": 0.0},
+      "constraints": {"context_window": 8192, "max_output": 2048},
+      "freshness": {"price_at": "2026-12-01"}
+    },
+    {
+      "id": "cand-reviewer-qwen3-8b-base",
+      "vendor": "local_vllm",
+      "model": "Qwen/Qwen3-8B",
+      "class": "strong",
+      "tiers": [
+        {"name": "medium", "effort": "", "thinking_budget": 0},
+        {"name": "high", "effort": "", "thinking_budget": 0}
+      ],
+      "capabilities": ["generate", "structured", "stream"],
+      "cost": {"in_per_m": 0.0, "out_per_m": 0.0, "cache_read_per_m": 0.0},
+      "constraints": {"context_window": 8192, "max_output": 2048},
+      "freshness": {"price_at": "2026-12-01"}
+    },
+    {
+      "id": "cand-reviewer-qwen3-8b-sft",
+      "vendor": "local_vllm",
+      "model": "cand-reviewer-qwen3-8b-sft",
+      "class": "strong",
+      "tiers": [
+        {"name": "medium", "effort": "", "thinking_budget": 0},
+        {"name": "high", "effort": "", "thinking_budget": 0}
+      ],
+      "capabilities": ["generate", "structured", "stream"],
+      "cost": {"in_per_m": 0.0, "out_per_m": 0.0, "cache_read_per_m": 0.0},
+      "constraints": {"context_window": 8192, "max_output": 2048},
+      "freshness": {"price_at": "2026-12-01"}
+    },
+    {
+      "id": "cand-reviewer-qwen3-8b",
+      "vendor": "local_vllm",
+      "model": "cand-reviewer-qwen3-8b",
+      "class": "strong",
+      "tiers": [
+        {"name": "medium", "effort": "", "thinking_budget": 0},
+        {"name": "high", "effort": "", "thinking_budget": 0}
+      ],
+      "capabilities": ["generate", "structured", "stream"],
+      "cost": {"in_per_m": 0.0, "out_per_m": 0.0, "cache_read_per_m": 0.0},
+      "constraints": {"context_window": 8192, "max_output": 2048},
+      "freshness": {"price_at": "2026-12-01"}
+    }
+  ]
+}

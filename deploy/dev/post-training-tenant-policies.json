@@ -1,0 +1,29 @@
+{
+  "default": {
+    "model_budget": {
+      "daily_usd": 3.0,
+      "monthly_usd": 20.0
+    },
+    "model_allowlist": [
+      "a6api/deepseek-v4-flash@2026-10",
+      "a6api/claude-sonnet-5-5@2026-10"
+    ]
+  },
+  "tenants": {
+    "sys-evolution": {
+      "effect_ceiling": "write_reversible",
+      "model_budget": {
+        "daily_usd": 10.0,
+        "monthly_usd": 100.0
+      },
+      "model_allowlist": [
+        "cand-reviewer-qwen3-4b-base",
+        "cand-reviewer-qwen3-4b-sft",
+        "cand-reviewer-qwen3-4b",
+        "cand-reviewer-qwen3-8b-base",
+        "cand-reviewer-qwen3-8b-sft",
+        "cand-reviewer-qwen3-8b"
+      ]
+    }
+  }
+}

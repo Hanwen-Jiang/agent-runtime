@@ -16,7 +16,13 @@ from agentruntime_memory.embedding import HashingEmbedder
 from agentruntime_memory.identity import Identity
 from agentruntime_memory.metrics import MemoryMetricsRegistry, start_metrics_server
 from agentruntime_memory.retrieval import RetrievalEngine
-from agentruntime_memory.wiring import embed_cache_config, rerank_margin_threshold, warmup_enabled
+from agentruntime_memory.wiring import (
+    ConfigError,
+    code_nav_rerank_ambiguity_only,
+    embed_cache_config,
+    rerank_margin_threshold,
+    warmup_enabled,
+)
 
 
 def _identity(tenant_id: str, workspace_id: str = "w1", user_id: str = "u1") -> Identity:
@@ -157,3 +163,141 @@ def test_wiring_env_parsers() -> None:
     assert embed_cache_config({"AR_MEMORY_EMBED_CACHE_MAX_SIZE": "128", "AR_MEMORY_EMBED_CACHE_TTL_SECONDS": "60"}) == (128, 60.0)
     assert warmup_enabled({}) is False
     assert warmup_enabled({"AR_MEMORY_WARMUP": "1"}) is True
+    assert code_nav_rerank_ambiguity_only({}) is False
+    assert code_nav_rerank_ambiguity_only({"AR_KNOWLEDGE_CODE_NAV_AMBIGUITY_ONLY": "1"}) is True
+    with pytest.raises(ConfigError, match="AR_KNOWLEDGE_CODE_NAV_AMBIGUITY_ONLY"):
+        code_nav_rerank_ambiguity_only({"AR_KNOWLEDGE_CODE_NAV_AMBIGUITY_ONLY": "maybe"})
+
+
+@pytest.mark.asyncio
+async def test_code_nav_ambiguity_only_rerank_disambiguates_homonyms(tmp_path: Path) -> None:
+    rel = SQLiteRelationalStoreProvider(tmp_path / "db_ambig")
+    vecs = InMemoryVectorStoreProvider()
+    metrics = MemoryMetricsRegistry()
+    seen_passages: list[list[str]] = []
+
+    async def context_rerank(_identity: Identity, query: str, texts: Any) -> list[float]:
+        seen_passages.append(list(texts))
+        # Prefer passage mentioning deepeval_metrics semantics when query asks about unscored semantics
+        return [0.95 if ("unscored" in txt or "fixture_metrics" in txt) else 0.15 for txt in texts]
+
+    async def allow_all(_identity: Identity, _col: str, _gen: str, versions: Any) -> set[str]:
+        return set(versions)
+
+    engine = RetrievalEngine(
+        vectors=vecs,
+        embedder=HashingEmbedder(),
+        relational=rel,
+        authorize=allow_all,
+        rerank=context_rerank,
+        code_nav_rerank_ambiguity_only=True,
+        metrics=metrics,
+    )
+    await engine.setup()
+    ident = _identity("t1")
+
+    docs = [
+        {
+            "version_id": "v_bridge",
+            "representation_id": "r_bridge",
+            "blocks": [
+                {
+                    "id": "b_bridge",
+                    "text": "def score_case(bridge_payload):\n    return bridge_payload['score']\n",
+                    "anchor": {
+                        "kind": "code_range",
+                        "language": "python",
+                        "symbol": "score_case",
+                        "qualified_symbol": "score_case",
+                        "start_byte": 0,
+                        "end_byte": len("def score_case(bridge_payload):\n    return bridge_payload['score']\n".encode()),
+                        "start_line": 1,
+                        "end_line": 2,
+                    },
+                }
+            ],
+        },
+        {
+            "version_id": "v_metrics",
+            "representation_id": "r_metrics",
+            "blocks": [
+                {
+                    "id": "b_metrics",
+                    "text": "def score_case(fixture_metrics):\n    # unscored semantics handler\n    return fixture_metrics\n",
+                    "anchor": {
+                        "kind": "code_range",
+                        "language": "python",
+                        "symbol": "score_case",
+                        "qualified_symbol": "score_case",
+                        "start_byte": 0,
+                        "end_byte": len("def score_case(fixture_metrics):\n    # unscored semantics handler\n    return fixture_metrics\n".encode()),
+                        "start_line": 1,
+                        "end_line": 3,
+                    },
+                }
+            ],
+        },
+        {
+            "version_id": "v_unique",
+            "representation_id": "r_unique",
+            "blocks": [
+                {
+                    "id": "b_unique",
+                    "text": "def unique_nav_helper(x):\n    return x\n",
+                    "anchor": {
+                        "kind": "code_range",
+                        "language": "python",
+                        "symbol": "unique_nav_helper",
+                        "qualified_symbol": "unique_nav_helper",
+                        "start_byte": 0,
+                        "end_byte": len("def unique_nav_helper(x):\n    return x\n".encode()),
+                        "start_line": 1,
+                        "end_line": 2,
+                    },
+                }
+            ],
+        },
+    ]
+    await engine.index(ident, "repo", "gen1", docs)
+
+    # 1) Ambiguous homonym navigation triggers rerank strictly on the 2 exact-symbol hits
+    res_ambig = await engine.search(
+        ident,
+        "repo",
+        "gen1",
+        "Find the definition of `score_case` used by fixture metrics and unscored semantics.",
+        embedding_version="hash-64",
+        limit=8,
+    )
+    assert res_ambig["retrieval"]["reranked"] is True
+    assert res_ambig["retrieval"]["fusion"] == "code_nav_ambiguity_rerank"
+    assert len(seen_passages) == 1 and len(seen_passages[0]) == 2
+    assert res_ambig["hits"][0]["version_id"] == "v_metrics"
+
+    # 2) Unique symbol navigation skips reranker cleanly
+    res_unique = await engine.search(
+        ident,
+        "repo",
+        "gen1",
+        "Where is `unique_nav_helper` defined?",
+        embedding_version="hash-64",
+        limit=8,
+    )
+    assert res_unique["retrieval"]["reranked"] is False
+    assert res_unique["retrieval"]["rerank_skipped"] == "confident_symbol_match"
+    assert res_unique["hits"][0]["version_id"] == "v_unique"
+    assert len(seen_passages) == 1
+
+    # 3) Control query (behaviour / bare) skips reranker cleanly
+    res_ctrl = await engine.search(
+        ident,
+        "repo",
+        "gen1",
+        "How does `score_case` retry work?",
+        embedding_version="hash-64",
+        limit=8,
+    )
+    assert res_ctrl["retrieval"]["reranked"] is False
+    assert res_ctrl["retrieval"]["rerank_skipped"] == "non_ambiguous_or_control"
+    assert len(seen_passages) == 1
+    await rel.aclose()

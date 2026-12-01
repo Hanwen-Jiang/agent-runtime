@@ -32,6 +32,7 @@ from agentruntime_memory.metrics import default_metrics, start_metrics_server
 from agentruntime_memory.server import start_server
 from agentruntime_memory.service import MemoryService
 from agentruntime_memory.wiring import (
+    code_nav_rerank_ambiguity_only,
     code_navigation_enabled,
     embed_cache_config,
     embedder,
@@ -85,6 +86,7 @@ async def serve() -> None:
         rerank_top8_depth=knowledge_rerank_top8_depth(os.environ),
         code_nav_enabled=code_navigation_enabled(os.environ),
         rerank_margin_threshold=rerank_margin_threshold(os.environ),
+        code_nav_rerank_ambiguity_only=code_nav_rerank_ambiguity_only(os.environ),
         query_cache=query_cache,
         metrics=metrics,
     )

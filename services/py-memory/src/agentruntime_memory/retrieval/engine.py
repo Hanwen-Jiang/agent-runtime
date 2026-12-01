@@ -93,6 +93,7 @@ class RetrievalEngine:
                  rerank: Rerank | None = None, chunk_size: int = 600, chunk_overlap: int = 80,
                  rerank_top8_depth: int = 40, code_nav_enabled: bool = True,
                  rerank_margin_threshold: float = 0.0,
+                 code_nav_rerank_ambiguity_only: bool = False,
                  query_cache: TenantQueryEmbeddingCache | None = None,
                  metrics: MemoryMetricsRegistry | None = None) -> None:
         if not 100 <= chunk_size <= 1000 or not 0 <= chunk_overlap <= min(80, chunk_size // 2):
@@ -104,6 +105,7 @@ class RetrievalEngine:
         self.rerank_top8_depth = rerank_top8_depth
         self.code_nav_enabled = bool(code_nav_enabled)
         self.rerank_margin_threshold = float(rerank_margin_threshold)
+        self.code_nav_rerank_ambiguity_only = bool(code_nav_rerank_ambiguity_only)
         self.metrics = metrics or default_metrics()
         self.query_cache = query_cache or TenantQueryEmbeddingCache(metrics=self.metrics)
         self.vectors, self.embedder, self.relational = vectors, embedder, relational
@@ -286,11 +288,14 @@ class RetrievalEngine:
         if version_ids is not None: versions &= set(version_ids)
         versions=await self._authorized(identity,collection,generation,sorted(versions))
         if not versions:return {"hits":[],"generation":generation,"coverage":"no_authorized_sources"}
-        dense=await self.embed_query(identity, query)
+        nav_symbol = _definition_symbol(query) if (self.code_nav_enabled and self.code_nav_rerank_ambiguity_only) else None
+        is_contextual_nav = bool(nav_symbol and nav_symbol != query.strip())
+        recall_query = nav_symbol if is_contextual_nav else query
+        dense=await self.embed_query(identity, recall_query)
         must={"owner_id":row["owner_id"],"workspace_id":identity.workspace_id,"collection_id":collection,"generation":generation,"version_id":AnyOf(tuple(sorted(versions)))}
         bound=self.vectors.bind(identity.tenant_context())
         depth = self.rerank_top8_depth if self.rerank and limit <= 8 else 40
-        if self.rerank:
+        if self.rerank and not self.code_nav_rerank_ambiguity_only:
             # Keep each retrieval channel's strongest candidates until the
             # semantic scorer sees them. Early RRF truncation can otherwise
             # discard cross-language dense hits with no lexical overlap.
@@ -303,7 +308,7 @@ class RetrievalEngine:
                 dense_hits,sparse_hits=await dense_request,[]
             candidates=list({hit.id:hit for hit in (*dense_hits,*sparse_hits)}.values())
         else:
-            candidates=await self.recall_bound(bound,corpus=CORPUS,query=query,embedding_version=embedding_version,top_k=40,dense=dense,authorized_filter=Filter(must=must))
+            candidates=await self.recall_bound(bound,corpus=CORPUS,query=recall_query,embedding_version=embedding_version,top_k=40,dense=dense,authorized_filter=Filter(must=must))
         hits=[]
         async with store.transaction(read_only=True) as tx:
             for candidate in candidates:
@@ -317,35 +322,56 @@ class RetrievalEngine:
         if self.rerank and hits:
             allowed=await self._authorized(identity,collection,generation,[hit["version_id"] for hit in hits])
             hits=[hit for hit in hits if hit["version_id"] in allowed]
-            skip = False
-            if self.rerank_margin_threshold > 0.0:
-                if len(hits) <= 1:
-                    skip = True
-                    rerank_skip_reason = "single_candidate"
-                elif hits[0].get("symbol_exact_match") and not hits[1].get("symbol_exact_match"):
-                    skip = True
-                    rerank_skip_reason = "confident_symbol_match"
+            if self.code_nav_rerank_ambiguity_only:
+                if not is_contextual_nav:
+                    rerank_skip_reason = "non_ambiguous_or_control"
+                    self.metrics.inc_rerank_skip(rerank_skip_reason)
                 else:
-                    s0, s1 = float(hits[0]["score"]), float(hits[1]["score"])
-                    margin = (s0 - s1) / max(abs(s0), 1.0)
-                    if margin >= self.rerank_margin_threshold:
+                    exact_hits = [hit for hit in hits if hit.get("symbol_exact_match")]
+                    rest_hits = [hit for hit in hits if not hit.get("symbol_exact_match")]
+                    if len(exact_hits) <= 1:
+                        rerank_skip_reason = "confident_symbol_match" if len(exact_hits) == 1 else "no_exact_symbol_candidate"
+                        self.metrics.inc_rerank_skip(rerank_skip_reason)
+                    else:
+                        self.metrics.inc_rerank_call(type(self.rerank).__name__)
+                        scores = await self.rerank(identity, query, [hit["text"] for hit in exact_hits])
+                        if len(scores) != len(exact_hits) or any(not math.isfinite(value) for value in scores):
+                            raise InvalidError("retrieval_rerank", "Invalid rerank scores")
+                        for hit, score in zip(exact_hits, scores, strict=True):
+                            hit["score"] = float(score)
+                        exact_hits = sorted(exact_hits, key=lambda hit: (-hit["score"], hit["id"]))
+                        hits = [*exact_hits, *rest_hits]
+                        reranked_used = True
+            else:
+                skip = False
+                if self.rerank_margin_threshold > 0.0:
+                    if len(hits) <= 1:
                         skip = True
-                        rerank_skip_reason = "confident_top1"
-            if skip:
-                self.metrics.inc_rerank_skip(rerank_skip_reason)
-            elif hits:
-                scored=hits[:2 * depth]
-                self.metrics.inc_rerank_call(type(self.rerank).__name__)
-                scores=await self.rerank(identity,query,[hit["text"] for hit in scored]) if scored else []
-                if len(scores)!=len(scored) or any(not math.isfinite(value) for value in scores):raise InvalidError("retrieval_rerank", "Invalid rerank scores")
-                for hit,score in zip(scored,scores,strict=True):hit["score"]=float(score)
-                hits=sorted(scored,key=lambda hit:(-hit["score"],hit["id"]))
-                hits = _prioritize_symbol(hits, query)
-                reranked_used = True
+                        rerank_skip_reason = "single_candidate"
+                    elif hits[0].get("symbol_exact_match") and not hits[1].get("symbol_exact_match"):
+                        skip = True
+                        rerank_skip_reason = "confident_symbol_match"
+                    else:
+                        s0, s1 = float(hits[0]["score"]), float(hits[1]["score"])
+                        margin = (s0 - s1) / max(abs(s0), 1.0)
+                        if margin >= self.rerank_margin_threshold:
+                            skip = True
+                            rerank_skip_reason = "confident_top1"
+                if skip:
+                    self.metrics.inc_rerank_skip(rerank_skip_reason)
+                elif hits:
+                    scored=hits[:2 * depth]
+                    self.metrics.inc_rerank_call(type(self.rerank).__name__)
+                    scores=await self.rerank(identity,query,[hit["text"] for hit in scored]) if scored else []
+                    if len(scores)!=len(scored) or any(not math.isfinite(value) for value in scores):raise InvalidError("retrieval_rerank", "Invalid rerank scores")
+                    for hit,score in zip(scored,scores,strict=True):hit["score"]=float(score)
+                    hits=sorted(scored,key=lambda hit:(-hit["score"],hit["id"]))
+                    hits = _prioritize_symbol(hits, query)
+                    reranked_used = True
         allowed=await self._authorized(identity,collection,generation,[hit["version_id"] for hit in hits])
         if (await self._generation(identity,collection,generation))["state"]!="staged":
             raise ConflictError("retrieval_generation_deleted", "Generation was deleted during query")
-        return {"hits":[hit for hit in hits if hit["version_id"] in allowed][:limit],"generation":generation,"embedding_version":embedding_version,"coverage":"retrieved_candidates","retrieval":{"top_k":depth,"candidate_limit":2 * depth if self.rerank else depth,"fusion":"dense_sparse_union_rerank" if reranked_used else "runtime_rrf_60","sparse":"hashed_term_frequency","reranked":reranked_used,"rerank_skipped":rerank_skip_reason}}
+        return {"hits":[hit for hit in hits if hit["version_id"] in allowed][:limit],"generation":generation,"embedding_version":embedding_version,"coverage":"retrieved_candidates","retrieval":{"top_k":depth,"candidate_limit":2 * depth if (self.rerank and not self.code_nav_rerank_ambiguity_only) else 40,"fusion":"dense_sparse_union_rerank" if (reranked_used and not self.code_nav_rerank_ambiguity_only) else ("code_nav_ambiguity_rerank" if reranked_used else "runtime_rrf_60"),"sparse":"hashed_term_frequency","reranked":reranked_used,"rerank_skipped":rerank_skip_reason}}
 
     async def resolve(self, identity: Identity, collection: str, generation: str, node_ids: Sequence[str]) -> dict[str, Any]:
         collection,generation=_id(collection,"collection"),_id(generation,"generation")

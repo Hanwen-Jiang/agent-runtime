@@ -58,6 +58,13 @@ def code_navigation_enabled(env: Mapping[str, str]) -> bool:
     return raw in ("1", "true")
 
 
+def code_nav_rerank_ambiguity_only(env: Mapping[str, str]) -> bool:
+    raw = env.get("AR_KNOWLEDGE_CODE_NAV_AMBIGUITY_ONLY", "0").strip().lower()
+    if raw not in ("1", "0", "true", "false"):
+        raise ConfigError("AR_KNOWLEDGE_CODE_NAV_AMBIGUITY_ONLY must be 1/0 or true/false")
+    return raw in ("1", "true")
+
+
 def rerank_margin_threshold(env: Mapping[str, str]) -> float:
     raw = env.get("AR_MEMORY_RERANK_MARGIN_THRESHOLD", "0").strip()
     if not raw:
