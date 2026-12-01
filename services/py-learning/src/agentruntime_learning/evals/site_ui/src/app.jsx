@@ -266,7 +266,7 @@ function App() {
       <div className="hero-shell">
         <section className="hero-inner">
           <div className="hero-eyebrow">
-            <Badge tone="neutral" size="sm">Agent Runtime</Badge>
+            <Badge tone="purple" size="sm">Agent Runtime</Badge>
             <span>/</span>
             <span>
               {t(
