@@ -208,15 +208,17 @@ function App() {
           </nav>
 
           <div className="nav-actions">
-            {activeRuns > 0 ? (
-              <Badge tone="info" live className="hidden sm:inline-flex">
-                {t(`${activeRuns} 个任务运行中`, `${activeRuns} running`)}
-              </Badge>
-            ) : (
-              <Badge tone="success" dot className="hidden md:inline-flex">
-                {t("实时遥测", "Live")}
-              </Badge>
-            )}
+            <span className="nav-live-pill">
+              {activeRuns > 0 ? (
+                <Badge tone="info" live>
+                  {t(`${activeRuns} 个任务运行中`, `${activeRuns} running`)}
+                </Badge>
+              ) : (
+                <Badge tone="success" dot>
+                  {t("实时遥测", "Live")}
+                </Badge>
+              )}
+            </span>
 
             <button
               type="button"

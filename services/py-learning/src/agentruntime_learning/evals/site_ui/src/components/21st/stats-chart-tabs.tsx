@@ -318,17 +318,20 @@ function buildGeometry(
   const span = max - min || 1;
   const pad = clamp(height * 0.09, 10, 18);
 
+  const padX = 8;
   const toY = (value: number) =>
     height - pad - ((value - min) / span) * (height - pad * 2);
 
   const geometries: SeriesGeometry[] = drawable.map((item, order) => {
     const coords = item.points.map((value, index) => ({
-      x: (index / (item.points.length - 1)) * width,
+      x: padX + (index / Math.max(1, item.points.length - 1)) * (width - padX * 2),
       y: toY(value),
       value,
       index,
     }));
     const line = smoothPath(coords);
+    const firstX = coords[0]?.x ?? padX;
+    const lastX = coords[coords.length - 1]?.x ?? width - padX;
     return {
       id: item.id ?? `series-${order}`,
       label: item.label,
@@ -338,7 +341,7 @@ function buildGeometry(
       points: item.points,
       coords,
       line,
-      areaPath: `${line} L ${width} ${height} L 0 ${height} Z`,
+      areaPath: `${line} L ${lastX} ${height} L ${firstX} ${height} Z`,
       bars: item.points.map((value) => 0.08 + ((value - min) / span) * 0.92),
     };
   });
@@ -1469,7 +1472,7 @@ export function StatsChartTabs({
                 {selected ? (
                   <motion.span
                     layoutId={`stats-pill-${reactId}`}
-                    className="absolute inset-0 rounded-md bg-background shadow-sm"
+                    className="absolute inset-0 rounded-md bg-card shadow-sm ring-1 ring-border/70 dark:bg-[#232b3e] dark:ring-white/15"
                     transition={
                       reduce
                         ? { duration: 0 }
@@ -1477,7 +1480,16 @@ export function StatsChartTabs({
                     }
                   />
                 ) : null}
-                <span className="relative z-10">{period.label}</span>
+                <span
+                  className={cn(
+                    "relative z-10",
+                    selected
+                      ? "text-foreground font-semibold"
+                      : "text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {period.label}
+                </span>
               </button>
             );
           })}
@@ -1620,7 +1632,7 @@ export function StatsChartTabs({
                       "relative inline-flex size-7 items-center justify-center rounded-md transition-colors outline-none",
                       "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-muted",
                       selected
-                        ? "bg-background text-foreground shadow-sm"
+                        ? "bg-card text-foreground shadow-sm ring-1 ring-border/70 dark:bg-[#232b3e] dark:ring-white/15"
                         : "text-muted-foreground hover:text-foreground",
                     )}
                   >

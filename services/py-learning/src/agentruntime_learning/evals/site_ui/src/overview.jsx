@@ -278,6 +278,7 @@ export function OverviewShowcase({ t, lang, site, total, number, tr, Frameworks,
     <div className="overview-stack">
       <section aria-label={t("核心演进趋势", "Flagship progression")}>
         <StatsChartTabs
+          className="max-w-none"
           title={t("Agent Runtime 核心实测演进", "Agent Runtime Verified Progression")}
           description={t(
             "切换维度查看端到端修复、结构化检索、长上下文保真与云原生沙箱加速轨迹",
@@ -306,7 +307,7 @@ export function OverviewShowcase({ t, lang, site, total, number, tr, Frameworks,
             <ArrowUpRight className="size-3.5" aria-hidden="true" />
           </a>
         </div>
-        <BentoGrid columns={2}>
+        <BentoGrid columns={2} animateOnView={false}>
           {HEADLINE_CARDS.map((card) => {
             const Icon = card.Icon;
             return (
