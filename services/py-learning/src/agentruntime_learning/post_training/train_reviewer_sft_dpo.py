@@ -29,6 +29,9 @@ from unsloth import FastLanguageModel
 
 import torch
 from datasets import Dataset
+from huggingface_hub import snapshot_download
+from peft import PeftModel
+from transformers import AutoModelForCausalLM, AutoTokenizer
 from trl import DPOConfig, DPOTrainer, SFTConfig, SFTTrainer
 
 _SRC_ROOT = str(Path(__file__).resolve().parents[2])
@@ -136,6 +139,33 @@ def _format_chat_prompt(tokenizer: Any, messages: list[dict[str, str]]) -> str:
         return tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
 
 
+def _resolve_local_model_dir(model_name_or_path: str) -> str:
+    candidate = Path(model_name_or_path)
+    if candidate.is_dir() and (candidate / "config.json").is_file():
+        return str(candidate)
+    return snapshot_download(model_name_or_path, local_files_only=True)
+
+
+def _merge_lora_into_bf16_offline(base_model_dir: str, lora_dir: Path, merged_dir: Path) -> None:
+    """Merge a saved PEFT LoRA adapter into local BF16 weights cleanly without HF API calls."""
+    merged_dir.mkdir(parents=True, exist_ok=True)
+    print(f"[merge-offline] loading BF16 base={base_model_dir} lora={lora_dir}", flush=True)
+    base = AutoModelForCausalLM.from_pretrained(
+        base_model_dir,
+        dtype=torch.bfloat16,
+        device_map="cpu",
+        local_files_only=True,
+    )
+    peft_model = PeftModel.from_pretrained(base, str(lora_dir))
+    merged = peft_model.merge_and_unload()
+    merged.save_pretrained(str(merged_dir), safe_serialization=True)
+    tokenizer = AutoTokenizer.from_pretrained(str(lora_dir), local_files_only=True)
+    tokenizer.save_pretrained(str(merged_dir))
+    del merged, peft_model, base, tokenizer
+    gc.collect()
+    print(f"[merge-offline] saved merged BF16 model -> {merged_dir}", flush=True)
+
+
 def run_sft_stage(
     *,
     base_model: str,
@@ -149,20 +179,37 @@ def run_sft_stage(
     grad_accum: int,
     max_steps: int,
     seed: int,
+    resume: bool = False,
 ) -> dict[str, Any]:
     sft_ckpt_dir = run_dir / f"{slug}-sft-checkpoints"
     sft_lora_dir = run_dir / f"{slug}-sft-lora"
     sft_merged_dir = run_dir / f"{slug}-sft-merged"
+    sft_metrics_path = run_dir / f"{slug}_sft_metrics.json"
     tb_dir = run_dir / "tb_logs" / f"{slug}-sft"
     for d in (sft_ckpt_dir, sft_lora_dir, sft_merged_dir, tb_dir):
         d.mkdir(parents=True, exist_ok=True)
+
+    resolved_base_dir = _resolve_local_model_dir(base_model)
+    if resume and (sft_merged_dir / "config.json").is_file():
+        print(f"[sft:{slug}] resume: merged model already exists at {sft_merged_dir}, skipping SFT", flush=True)
+        if sft_metrics_path.is_file():
+            return json.loads(sft_metrics_path.read_text("utf-8"))
+        return {"stage": "sft", "base_model": base_model, "lora_dir": str(sft_lora_dir), "merged_dir": str(sft_merged_dir)}
+
+    if resume and (sft_lora_dir / "adapter_model.safetensors").is_file():
+        print(f"[sft:{slug}] resume: LoRA exists at {sft_lora_dir}; merging offline into {sft_merged_dir}", flush=True)
+        _fix_adapter_base_model(sft_lora_dir, resolved_base_dir)
+        _merge_lora_into_bf16_offline(resolved_base_dir, sft_lora_dir, sft_merged_dir)
+        if sft_metrics_path.is_file():
+            return json.loads(sft_metrics_path.read_text("utf-8"))
+        return {"stage": "sft", "base_model": base_model, "lora_dir": str(sft_lora_dir), "merged_dir": str(sft_merged_dir)}
 
     torch.cuda.reset_peak_memory_stats()
     t0 = time.monotonic()
 
     with VramMonitor() as vmon:
         model, tokenizer = FastLanguageModel.from_pretrained(
-            model_name=base_model,
+            model_name=resolved_base_dir,
             max_seq_length=max_seq_length,
             dtype=torch.bfloat16,
             load_in_4bit=True,
@@ -251,17 +298,12 @@ def run_sft_stage(
 
         model.save_pretrained(str(sft_lora_dir))
         tokenizer.save_pretrained(str(sft_lora_dir))
-        resolved_unsloth = _fix_adapter_base_model(sft_lora_dir, base_model)
-
-        model.save_pretrained_merged(
-            str(sft_merged_dir),
-            tokenizer,
-            save_method="merged_16bit",
-        )
+        resolved_unsloth = _fix_adapter_base_model(sft_lora_dir, resolved_base_dir)
 
         metrics = {
             "stage": "sft",
             "base_model": base_model,
+            "resolved_base_dir": resolved_base_dir,
             "resolved_unsloth_base": resolved_unsloth,
             "lora_dir": str(sft_lora_dir),
             "merged_dir": str(sft_merged_dir),
@@ -285,6 +327,9 @@ def run_sft_stage(
     del trainer, model
     gc.collect()
     torch.cuda.empty_cache()
+
+    _merge_lora_into_bf16_offline(resolved_base_dir, sft_lora_dir, sft_merged_dir)
+    sft_metrics_path.write_text(json.dumps(metrics, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return metrics
 
 
@@ -302,13 +347,29 @@ def run_dpo_stage(
     grad_accum: int,
     max_steps: int,
     seed: int,
+    resume: bool = False,
 ) -> dict[str, Any]:
     dpo_ckpt_dir = run_dir / f"{slug}-dpo-checkpoints"
     dpo_lora_dir = run_dir / f"{slug}-dpo-lora"
     dpo_merged_dir = run_dir / f"{slug}-sft-dpo-merged"
+    dpo_metrics_path = run_dir / f"{slug}_dpo_metrics.json"
     tb_dir = run_dir / "tb_logs" / f"{slug}-dpo"
     for d in (dpo_ckpt_dir, dpo_lora_dir, dpo_merged_dir, tb_dir):
         d.mkdir(parents=True, exist_ok=True)
+
+    if resume and (dpo_merged_dir / "config.json").is_file():
+        print(f"[dpo:{slug}] resume: merged model already exists at {dpo_merged_dir}, skipping DPO", flush=True)
+        if dpo_metrics_path.is_file():
+            return json.loads(dpo_metrics_path.read_text("utf-8"))
+        return {"stage": "dpo", "sft_merged_dir": str(sft_merged_dir), "lora_dir": str(dpo_lora_dir), "merged_dir": str(dpo_merged_dir), "train_loss": 0.0, "eval_rewards_accuracies": 0.0}
+
+    if resume and (dpo_lora_dir / "adapter_model.safetensors").is_file():
+        print(f"[dpo:{slug}] resume: LoRA exists at {dpo_lora_dir}; merging offline into {dpo_merged_dir}", flush=True)
+        _fix_adapter_base_model(dpo_lora_dir, str(sft_merged_dir))
+        _merge_lora_into_bf16_offline(str(sft_merged_dir), dpo_lora_dir, dpo_merged_dir)
+        if dpo_metrics_path.is_file():
+            return json.loads(dpo_metrics_path.read_text("utf-8"))
+        return {"stage": "dpo", "sft_merged_dir": str(sft_merged_dir), "lora_dir": str(dpo_lora_dir), "merged_dir": str(dpo_merged_dir), "train_loss": 0.0, "eval_rewards_accuracies": 0.0}
 
     torch.cuda.reset_peak_memory_stats()
     t0 = time.monotonic()
@@ -405,12 +466,8 @@ def run_dpo_stage(
         tokenizer.save_pretrained(str(dpo_lora_dir))
         _fix_adapter_base_model(dpo_lora_dir, str(sft_merged_dir))
 
-        model.save_pretrained_merged(
-            str(dpo_merged_dir),
-            tokenizer,
-            save_method="merged_16bit",
-        )
-
+        reward_acc = eval_out.get("eval_rewards/accuracies", eval_out.get("eval/rewards/accuracies", 0.0))
+        reward_margin = eval_out.get("eval_rewards/margins", eval_out.get("eval/rewards/margins", 0.0))
         metrics = {
             "stage": "dpo",
             "sft_merged_dir": str(sft_merged_dir),
@@ -422,12 +479,12 @@ def run_dpo_stage(
             "global_step": trainer.state.global_step,
             "train_loss": round(float(train_out.training_loss), 4),
             "eval_loss": round(float(eval_out.get("eval_loss", 0.0)), 4),
-            "eval_rewards_accuracies": round(float(eval_out.get("eval_rewards/accuracies", 0.0)), 4),
-            "eval_rewards_margins": round(float(eval_out.get("eval_rewards/margins", 0.0)), 4),
+            "eval_rewards_accuracies": round(float(reward_acc), 4),
+            "eval_rewards_margins": round(float(reward_margin), 4),
             "log_history": [
                 {k: round(v, 5) if isinstance(v, float) else v for k, v in entry.items()}
                 for entry in trainer.state.log_history
-                if any(k in entry for k in ("loss", "eval_loss", "rewards/margins", "eval_rewards/accuracies"))
+                if any(k in entry for k in ("loss", "eval_loss", "rewards/margins", "eval_rewards/accuracies", "eval/rewards/accuracies"))
             ],
             "peak_allocated_gib": round(torch.cuda.max_memory_allocated() / (1024**3), 3),
             "peak_reserved_gib": round(torch.cuda.max_memory_reserved() / (1024**3), 3),
@@ -438,6 +495,9 @@ def run_dpo_stage(
     del trainer, model
     gc.collect()
     torch.cuda.empty_cache()
+
+    _merge_lora_into_bf16_offline(str(sft_merged_dir), dpo_lora_dir, dpo_merged_dir)
+    dpo_metrics_path.write_text(json.dumps(metrics, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return metrics
 
 
@@ -456,6 +516,7 @@ def main() -> int:
     parser.add_argument("--max-sft-steps", type=int, default=-1)
     parser.add_argument("--max-dpo-steps", type=int, default=-1)
     parser.add_argument("--seed", type=int, default=20261201)
+    parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
 
     assert torch.cuda.is_available(), "CUDA required for train_reviewer_sft_dpo.py"
@@ -488,6 +549,7 @@ def main() -> int:
         grad_accum=args.grad_accum,
         max_steps=args.max_sft_steps,
         seed=args.seed,
+        resume=args.resume,
     )
 
     dpo_metrics = run_dpo_stage(
@@ -503,6 +565,7 @@ def main() -> int:
         grad_accum=args.grad_accum,
         max_steps=args.max_dpo_steps,
         seed=args.seed,
+        resume=args.resume,
     )
 
     summary = {
