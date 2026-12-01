@@ -1425,7 +1425,7 @@ export function StatsChartTabs({
                 {selected ? (
                   <motion.span
                     layoutId={`stats-pill-${reactId}`}
-                    className="absolute inset-0 rounded-md bg-card shadow-sm ring-1 ring-border/70 dark:bg-[#232b3e] dark:ring-white/15"
+                    className="absolute inset-0 rounded-md bg-card shadow-sm ring-1 ring-border/70 dark:bg-[#262626] dark:ring-white/15"
                     transition={
                       reduce
                         ? { duration: 0 }
@@ -1585,7 +1585,7 @@ export function StatsChartTabs({
                       "relative inline-flex size-7 items-center justify-center rounded-md transition-colors outline-none",
                       "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-muted",
                       selected
-                        ? "bg-card text-foreground shadow-sm ring-1 ring-border/70 dark:bg-[#232b3e] dark:ring-white/15"
+                        ? "bg-card text-foreground shadow-sm ring-1 ring-border/70 dark:bg-[#262626] dark:ring-white/15"
                         : "text-muted-foreground hover:text-foreground",
                     )}
                   >

@@ -1239,18 +1239,19 @@ function CapabilityMatrix({ capability, t, lang }) {
                         {columns.map((column) => {
                           const cell = model.cells?.[column.id];
                           const value = cell?.[scoreKey];
-                          const missing =
+                          const unplanned =
                             Array.isArray(column.planned_models) &&
                             !column.planned_models.includes(model.id) &&
-                            !cell
-                              ? t("未列入计划", "Not planned")
-                              : cell?.status === "awaiting_score"
-                                ? t("尚无评分", "No score yet")
-                                : cell?.runs > 0
-                                  ? t("已跑无分数", "Ran without score")
-                                  : run.plan_known || run.panel_kind
-                                    ? t("待记录", "Awaiting records")
-                                    : t("无记录", "No record");
+                            !cell;
+                          const missing = unplanned
+                            ? "—"
+                            : cell?.status === "awaiting_score"
+                              ? t("尚无评分", "No score yet")
+                              : cell?.runs > 0
+                                ? t("已跑无分数", "Ran without score")
+                                : run.plan_known || run.panel_kind
+                                  ? t("待记录", "Awaiting records")
+                                  : t("无记录", "No record");
                           const pressed =
                             selected?.run === run.id &&
                             selected?.model === model.id &&
@@ -1292,7 +1293,16 @@ function CapabilityMatrix({ capability, t, lang }) {
                                   {missing}
                                 </button>
                               ) : (
-                                <span className="matrix-missing">{missing}</span>
+                                <span
+                                  className="matrix-missing"
+                                  title={
+                                    unplanned
+                                      ? t("未列入该角色评测计划", "Not planned for this role")
+                                      : undefined
+                                  }
+                                >
+                                  {missing}
+                                </span>
                               )}
                             </td>
                           );

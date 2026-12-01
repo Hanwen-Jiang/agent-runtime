@@ -349,7 +349,7 @@ export function OverviewShowcase({ t, lang, site, total, number, tr, Frameworks,
               <CardHeader
                 titleAs="h3"
                 title={<a href={item.href}>{item[`title_${lang}`]}</a>}
-                action={<Badge tone="info" size="sm">{item[`badge_${lang}`]}</Badge>}
+                action={<Badge tone="neutral" size="sm">{item[`badge_${lang}`]}</Badge>}
               />
               <CardContent>
                 <p className="text-muted-foreground">{item[`desc_${lang}`]}</p>

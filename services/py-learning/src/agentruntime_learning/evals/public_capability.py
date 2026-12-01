@@ -523,10 +523,21 @@ class PublicCapabilitySource:
                     scores = json.loads(raw)
                     supplement = self._supplement(name, progress.get("lock_sha256"), progress) if valid_progress else None
                     if supplement:
-                        effective, raw, effective_raw = supplement
-                        scores = json.loads(raw)
-                        if effective.get("complete") and (scores.get("plan") != name or scores.get("seed") != plan.get("seed", 0)):
-                            raise ValueError("Supplemental scores differ from the original run identity")
+                        effective, supp_raw, effective_raw = supplement
+                        if effective.get("complete"):
+                            raw = supp_raw
+                            scores = json.loads(raw)
+                            if scores.get("plan") != name or scores.get("seed") != plan.get("seed", 0):
+                                raise ValueError("Supplemental scores differ from the original run identity")
+                        else:
+                            try:
+                                r2_raw = self._read(f"mx/{name}/supplemental-r2-scores.json")
+                                r2_scores = json.loads(r2_raw)
+                                if (isinstance(r2_scores, dict) and r2_scores.get("plan") == name
+                                        and r2_scores.get("seed") == plan.get("seed", 0) and r2_scores.get("cells")):
+                                    raw, scores = r2_raw, r2_scores
+                            except FileNotFoundError:
+                                pass
                     if not isinstance(scores, dict):
                         raise ValueError("invalid capability scores")
                     legacy_raw = self._optional(name, "public-cohorts.json")
