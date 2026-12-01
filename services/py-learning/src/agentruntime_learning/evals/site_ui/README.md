@@ -1,12 +1,14 @@
 # Evaluation website
 
-The three public routes (`/`, `/results`, `/datasets`) share a React 19 / HeroUI 3 application. The structure, palette and typography follow `SITE-UI.fig`; component composition and restrained surfaces follow the HeroUI v3 dashboard template. It uses HeroUI Button, Card, Chip, Input and Skeleton, and the Pro NativeSelect web component.
+The three public routes (`/`, `/results`, `/datasets`) share a React 19 application styled with AffectUI (`clean` style), 21st.dev showcase components (`StatsChartTabs`, `BentoGrid`), Recharts, and Tailwind CSS v4 under the Indigo Harbor design token palette.
 
 ## Build
 
-Install the exact dependencies from `package.json` using an account with access to HeroUI Pro, then run `npm run build`. The committed output lives in `../site_pages/assets/`; the learning image only needs Python to serve it. IBM Plex font files are self-hosted under their included OFL license. Production never downloads packages, fonts or scripts from a third party.
+Install dependencies from `package.json` (in WSL, installing into a local Linux temp directory such as `/tmp/ar-site-ui-deps` avoids slow NTFS I/O), then run `node build.mjs`. The committed output lives in `../site_pages/assets/`; the learning image only needs Python to serve it. IBM Plex font files are self-hosted under their included OFL license. Production never downloads packages, fonts or scripts from a third party.
 
-When licensed packages already exist in a separate local installation, set `HEROUI_MODULES` to that `node_modules` directory; `BUILD_MODULES` and `FONT_MODULES` can independently point to build tools and Fontsource packages. These are build-time paths only and are not written into the output.
+When packages are installed in a separate local directory, set `UI_MODULES` (or `HEROUI_MODULES` for legacy scripts) to that `node_modules` directory; `BUILD_MODULES` and `FONT_MODULES` can independently point to build tools and Fontsource packages. These are build-time paths only and are not written into the output.
+
+Component registries (`@affectui` and `@21st`) are configured in `components.json` using `${AFFECTUI_TOKEN}` and `${API_KEY_21ST}` placeholders resolved from `.env.local` (gitignored).
 
 ## Data
 
