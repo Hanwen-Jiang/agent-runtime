@@ -375,13 +375,15 @@
 }
 
 .matrix-score:hover {
-  background: color-mix(in srgb, var(--foreground) 8%, var(--surface));
-  border-color: var(--input);
+  background: var(--surface);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .matrix-score[aria-pressed="true"] {
-  border: 1.5px solid var(--foreground);
-  background: color-mix(in srgb, var(--foreground) 12%, var(--surface));
+  border: 2px solid var(--accent);
+  background: var(--surface);
+  color: var(--accent);
 }
 
 .matrix-missing {
