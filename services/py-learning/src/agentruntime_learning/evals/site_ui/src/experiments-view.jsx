@@ -1,11 +1,12 @@
 import React from "react";
+import { Badge } from "@/components/ui/badge-clean";
 import { EVALUATION_TYPES, evaluationType } from "./evaluation-info.js";
 import { mergeEngineeringExperiments } from "./engineering-cards.js";
 import { RuntimeSubject } from "./runtime-subject.jsx";
 import { runtimeEvidence } from "./runtime-identity.js";
 import { SelectionInfo } from "./selection-info.jsx";
 
-function formatDelta(metric, lang) {
+function formatDelta(metric) {
   const b = metric.baseline;
   const c = metric.candidate;
   if (typeof b !== "number" || typeof c !== "number" || !Number.isFinite(b) || !Number.isFinite(c) || b === 0) {
@@ -41,7 +42,7 @@ function ComparisonBars({ experiment, metricValue, t, lang }) {
           : Math.max(Math.abs(m.baseline), Math.abs(m.candidate), 1e-9);
         const baseW = Math.max(3, Math.min(100, (Math.abs(m.baseline) / maxVal) * 100));
         const candW = Math.max(3, Math.min(100, (Math.abs(m.candidate) / maxVal) * 100));
-        const delta = formatDelta(m, lang);
+        const delta = formatDelta(m);
         const lower = m.lower_is_better || m.unit === "seconds" || m.key === "peak_queries";
         return (
           <div key={m.key} className="exp-bar-item">
@@ -49,7 +50,7 @@ function ComparisonBars({ experiment, metricValue, t, lang }) {
               <span className="exp-bar-label">{m[`label_${lang}`] || m.key}</span>
               <span className="exp-bar-values">
                 <span className="muted">{metricValue(m.baseline, m.unit)}</span>
-                <span className="exp-bar-arrow">→</span>
+                <span className="text-muted-foreground" aria-hidden="true">→</span>
                 <strong>{metricValue(m.candidate, m.unit)}</strong>
                 {delta && <em className={`exp-delta ${delta.good ? "good" : "warn"}`}>{delta.text}</em>}
               </span>
@@ -69,7 +70,7 @@ function ComparisonBars({ experiment, metricValue, t, lang }) {
   );
 }
 
-export function ExperimentsView({ archive, t, lang, compact = false, date, number, pct, dollars, Badge, EvaluationIdentity, includePublished = true }) {
+export function ExperimentsView({ archive, t, lang, compact = false, date, number, pct, dollars, EvaluationIdentity, includePublished = true }) {
   const rawList = includePublished
     ? mergeEngineeringExperiments(archive?.reports?.experiments || [])
     : archive?.reports?.experiments || [];
@@ -114,8 +115,10 @@ export function ExperimentsView({ archive, t, lang, compact = false, date, numbe
                 <h3>
                   {experiment[`title_${lang}`] || experiment.id} <SelectionInfo row={experiment} t={t} />
                 </h3>
-                <Badge>{t(...EVALUATION_TYPES[evaluationType(experiment)])}</Badge>
-                {incomplete && <Badge color="warning">{t("实验进行中", "Running")}</Badge>}
+                <div className="flex items-center gap-1.5 flex-none">
+                  <Badge tone="neutral">{t(...EVALUATION_TYPES[evaluationType(experiment)])}</Badge>
+                  {incomplete && <Badge tone="warning" dot>{t("实验进行中", "Running")}</Badge>}
+                </div>
               </div>
               <div className="experiment-meta">
                 <span>{experiment.evaluated_on || (experiment.completed_at ? date(experiment.completed_at, lang) : "—")}</span>
@@ -176,7 +179,7 @@ export function ExperimentsView({ archive, t, lang, compact = false, date, numbe
                 <details className="audit-drawer">
                   <summary>{t("方法、表格明细与审计记录", "Methodology, exact table & audit details")}</summary>
                   {(experiment.metrics || []).length > 0 && hasPairedBars && (
-                    <div className="table-scroll">
+                    <div className="table-scroll mt-3">
                       <table>
                         <thead>
                           <tr>
