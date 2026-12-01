@@ -28,6 +28,10 @@ import time
 from pathlib import Path
 from typing import Any
 
+_SRC_ROOT = str(Path(__file__).resolve().parents[2])
+if _SRC_ROOT not in sys.path:
+    sys.path.insert(0, _SRC_ROOT)
+
 from agentruntime_learning.post_training.leakage_guard import repo_root_from
 
 REV = "5af1d890195dda4524634b33fd81beb414467079"
@@ -144,13 +148,18 @@ class SubprocessReranker:
                 assert self._proc.stdin is not None
                 self._proc.stdin.write(json.dumps({"cmd": "quit"}) + "\n")
                 self._proc.stdin.flush()
+                self._proc.stdin.close()
             except Exception:
                 pass
             try:
                 self._proc.wait(timeout=10)
             except subprocess.TimeoutExpired:
-                self._proc.terminate()
-                self._proc.wait(timeout=5)
+                try:
+                    self._proc.terminate()
+                    self._proc.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    self._proc.kill()
+                    self._proc.wait(timeout=5)
 
 
 async def evaluate_rag(

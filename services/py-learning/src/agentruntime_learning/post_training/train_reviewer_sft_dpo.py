@@ -158,7 +158,7 @@ def _merge_lora_into_bf16_offline(base_model_dir: str, lora_dir: Path, merged_di
     )
     peft_model = PeftModel.from_pretrained(base, str(lora_dir))
     merged = peft_model.merge_and_unload()
-    merged.save_pretrained(str(merged_dir), safe_serialization=True)
+    merged.save_pretrained(str(merged_dir), safe_serialization=True, max_shard_size="2GB")
     tokenizer = AutoTokenizer.from_pretrained(str(lora_dir), local_files_only=True)
     tokenizer.save_pretrained(str(merged_dir))
     del merged, peft_model, base, tokenizer
