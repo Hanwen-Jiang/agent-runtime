@@ -355,7 +355,7 @@ def start_vllm_server(arm: EvalArm, *, port: int, log_path: Path) -> tuple[subpr
         env=env,
         text=True,
     )
-    deadline = time.monotonic() + 900.0
+    deadline = time.monotonic() + 2400.0
     with httpx.Client(timeout=5.0) as client:
         while time.monotonic() < deadline:
             if proc.poll() is not None:
@@ -374,7 +374,7 @@ def start_vllm_server(arm: EvalArm, *, port: int, log_path: Path) -> tuple[subpr
             time.sleep(1.5)
     _terminate_pg(proc)
     log_fp.close()
-    raise TimeoutError(f"vLLM failed to become ready within 900s for {arm.arm_id}")
+    raise TimeoutError(f"vLLM failed to become ready within 2400s for {arm.arm_id}")
 
 
 async def eval_s10_split(
