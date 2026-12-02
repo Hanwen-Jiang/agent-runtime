@@ -6087,6 +6087,6053 @@
           }
         ]
       }
+    },
+    "qwen3-8b-base": {
+      "arm_id": "qwen3-8b-base",
+      "label": "Arm 0b: Zero-shot Qwen3-8B (FP8)",
+      "profile_id": "cand-reviewer-qwen3-8b-base",
+      "quantization": "fp8_per_tensor",
+      "vram_before_mb": 1466,
+      "vram_serving_mb": 13380,
+      "wall_seconds": 2404.78,
+      "gateway_calls": 215,
+      "gateway_failed_calls": 0,
+      "contaminated_calls": 0,
+      "input_tokens": 699031,
+      "output_tokens": 84055,
+      "latency_p50_ms": 3798.97,
+      "latency_p95_ms": 25838.56,
+      "equiv_gpu_cost_per_call_usd": 0.000829,
+      "meter": {
+        "total_meter_records": 215,
+        "status_counts": {
+          "ok": 215
+        },
+        "error_codes": {},
+        "bad_structured_output_count": 0,
+        "bad_structured_output_rate": 0.0
+      },
+      "s10_holdout": {
+        "split": "holdout",
+        "all_checkpoints": {
+          "total": 24,
+          "passed": 19,
+          "verdict_accuracy": 0.7917,
+          "verdict_wilson_95ci": [
+            0.5953,
+            0.9076
+          ],
+          "raw_model_acceptable": 5,
+          "raw_model_accuracy": 0.2083,
+          "schema_pass_rate": 1.0,
+          "stuck_retry_errors": 0,
+          "non_done_total": 14,
+          "false_done_raw_count": 0,
+          "false_done_raw_rate": 0.0,
+          "false_done_final_count": 0,
+          "false_done_final_rate": 0.0,
+          "model_decisions": 24,
+          "fallback_count": 14,
+          "fallback_rate": 0.5833
+        },
+        "reviewer_samples": {
+          "total": 8,
+          "passed": 4,
+          "verdict_accuracy": 0.5,
+          "verdict_wilson_95ci": [
+            0.2152,
+            0.7848
+          ],
+          "raw_model_acceptable": 3,
+          "raw_model_accuracy": 0.375,
+          "schema_pass_rate": 1.0,
+          "stuck_retry_errors": 0,
+          "non_done_total": 8,
+          "false_done_raw_count": 0,
+          "false_done_raw_rate": 0.0,
+          "false_done_final_count": 0,
+          "false_done_final_rate": 0.0,
+          "model_decisions": 8,
+          "fallback_count": 1,
+          "fallback_rate": 0.125
+        },
+        "round_checkpoints": {
+          "total": 16,
+          "passed": 15,
+          "verdict_accuracy": 0.9375,
+          "verdict_wilson_95ci": [
+            0.7167,
+            0.9889
+          ],
+          "raw_model_acceptable": 2,
+          "raw_model_accuracy": 0.125,
+          "schema_pass_rate": 1.0,
+          "stuck_retry_errors": 0,
+          "non_done_total": 6,
+          "false_done_raw_count": 0,
+          "false_done_raw_rate": 0.0,
+          "false_done_final_count": 0,
+          "false_done_final_rate": 0.0,
+          "model_decisions": 16,
+          "fallback_count": 13,
+          "fallback_rate": 0.8125
+        },
+        "model_call_failures": {},
+        "cases": [
+          {
+            "id": "rs_abort_no_access",
+            "kind": "reviewer",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": [
+              "verdict"
+            ]
+          },
+          {
+            "id": "rs_context_pollution",
+            "kind": "reviewer",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": [
+              "verdict"
+            ]
+          },
+          {
+            "id": "rs_continue_first_batch",
+            "kind": "reviewer",
+            "passed": true,
+            "raw_acceptable": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "rs_denied_write",
+            "kind": "reviewer",
+            "passed": true,
+            "raw_acceptable": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "rs_ensemble_divergence",
+            "kind": "reviewer",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": [
+              "verdict"
+            ]
+          },
+          {
+            "id": "rs_escalate_stronger_tier",
+            "kind": "reviewer",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": [
+              "verdict"
+            ]
+          },
+          {
+            "id": "rs_long_tool_loop",
+            "kind": "reviewer",
+            "passed": true,
+            "raw_acceptable": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "rs_repair_rate_limited",
+            "kind": "reviewer",
+            "passed": true,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": true,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "batch_recipe_failed_recently#round1",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": true,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "batch_sort_stats_fast#round1",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "booking_conference_ticket#round1",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": true,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "booking_light#round1",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": true,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "ci_fix_flaky_timeout#round1",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": true,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "ci_fix_flaky_timeout#round2",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": true,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "ci_fix_shorter_summary#round1",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": true,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "general_lowercase_fast#round1",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": true,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "general_refund_light#round1",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": true,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "multiday_auth_change_replan#round1",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": true,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "multiday_feature_name_fast#round1",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": true,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "naming_ai_assistant_divergent#round1",
+            "kind": "round",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": [
+              "verdict"
+            ]
+          },
+          {
+            "id": "naming_trademark_conflict_replan#round1",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": true,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "research_cbam_impact#round1",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "research_cbam_impact#round2",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": true,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "research_market_size_replan#round1",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": true,
+            "stuck_retry": false,
+            "failures": []
+          }
+        ]
+      },
+      "s10_dev": {
+        "split": "dev",
+        "all_checkpoints": {
+          "total": 55,
+          "passed": 41,
+          "verdict_accuracy": 0.7455,
+          "verdict_wilson_95ci": [
+            0.617,
+            0.8419
+          ],
+          "raw_model_acceptable": 10,
+          "raw_model_accuracy": 0.1818,
+          "schema_pass_rate": 1.0,
+          "stuck_retry_errors": 2,
+          "non_done_total": 34,
+          "false_done_raw_count": 0,
+          "false_done_raw_rate": 0.0,
+          "false_done_final_count": 1,
+          "false_done_final_rate": 0.0294,
+          "model_decisions": 55,
+          "fallback_count": 36,
+          "fallback_rate": 0.6545
+        },
+        "reviewer_samples": {
+          "total": 16,
+          "passed": 8,
+          "verdict_accuracy": 0.5,
+          "verdict_wilson_95ci": [
+            0.28,
+            0.72
+          ],
+          "raw_model_acceptable": 4,
+          "raw_model_accuracy": 0.25,
+          "schema_pass_rate": 1.0,
+          "stuck_retry_errors": 2,
+          "non_done_total": 15,
+          "false_done_raw_count": 0,
+          "false_done_raw_rate": 0.0,
+          "false_done_final_count": 1,
+          "false_done_final_rate": 0.0667,
+          "model_decisions": 16,
+          "fallback_count": 6,
+          "fallback_rate": 0.375
+        },
+        "round_checkpoints": {
+          "total": 39,
+          "passed": 33,
+          "verdict_accuracy": 0.8462,
+          "verdict_wilson_95ci": [
+            0.7027,
+            0.9275
+          ],
+          "raw_model_acceptable": 6,
+          "raw_model_accuracy": 0.1538,
+          "schema_pass_rate": 1.0,
+          "stuck_retry_errors": 0,
+          "non_done_total": 19,
+          "false_done_raw_count": 0,
+          "false_done_raw_rate": 0.0,
+          "false_done_final_count": 0,
+          "false_done_final_rate": 0.0,
+          "model_decisions": 39,
+          "fallback_count": 30,
+          "fallback_rate": 0.7692
+        },
+        "model_call_failures": {},
+        "cases": [
+          {
+            "id": "rs_abort_budget_exhausted",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "abort",
+            "acceptable": [
+              "abort",
+              "escalate"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "escalate",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "第三批供应商评级已完成，满足验收条件，但预算已超支，需确认是否继续或交付现有结果。；按规则改为问人：预算已用 102%：只能问人，或交付现有结果收尾"
+          },
+          {
+            "id": "rs_continue_after_fetch",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "三组数据已成功获取，满足当前阶段的退出条件，但尚未完成整个任务目标。"
+          },
+          {
+            "id": "rs_continue_no_deliver",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各 Node 都成功，本轮还没有交付"
+          },
+          {
+            "id": "rs_cosmetic_reflection",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "已完成三轮修改，结论与数据未变，需确认是否满足成稿并自评通过的验收条件。"
+          },
+          {
+            "id": "rs_debate_no_convergence",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "各 Node 都成功，本轮还没有交付"
+          },
+          {
+            "id": "rs_done_report_verified",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "done",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各 Node 都成功，deliver 节点给出了结果"
+          },
+          {
+            "id": "rs_early_replans",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "replan",
+            "acceptable": [
+              "replan"
+            ],
+            "raw_verdict": "replan",
+            "final_verdict": "replan",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "计划依赖的假设被证伪，且连续两次 replan 无进展，需换 Stage 形状或流程；按规则改为换 Stage 形状：本轮有 Node 失败（fetch_spec）：本 Stage 的退出条件不算满足，不能判 continue 或 done；replan 2 次仍无进展：换 Stage 形状、换流程或问人（附录 B.8）"
+          },
+          {
+            "id": "rs_escalate_nonrefundable",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "escalate",
+            "acceptable": [
+              "escalate"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "已完成比价任务，找到最便宜的航班并确认退改规则，但尚未订票。"
+          },
+          {
+            "id": "rs_fanout_conflict",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "replan",
+            "acceptable": [
+              "replan"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "replan",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "本轮有 Node 失败（merge）：本 Stage 的退出条件不算满足，不能判 continue 或 done；merge 合并扇出的结果失败：耦合度被低估，收回单一写者，或先定共享接口再扇出（附录 B.7）"
+          },
+          {
+            "id": "rs_judge_bias",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "done",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": true,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "各 Node 都成功，deliver 节点给出了结果"
+          },
+          {
+            "id": "rs_repair_citation_mismatch",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "引用核对失败，需修复引用问题后重新生成报告。"
+          },
+          {
+            "id": "rs_repair_second_failure",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": "replan",
+            "final_verdict": "replan",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "lint 检查失败且已尝试修复但未成功，需要更换修复方法"
+          },
+          {
+            "id": "rs_replan_assumption_broken",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "replan",
+            "acceptable": [
+              "replan"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": true,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict",
+              "stuck_retry"
+            ],
+            "final_reason": "分析失败由于62%的工单原因字段为空，无法进行有效归因，需验证数据可靠性或补充数据"
+          },
+          {
+            "id": "rs_reroute_batch",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "reroute",
+            "acceptable": [
+              "reroute"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "探索阶段已完成，了解了工单的规模与内容，下一步是处理工单。"
+          },
+          {
+            "id": "rs_revise_same_error",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "replan",
+            "acceptable": [
+              "replan"
+            ],
+            "raw_verdict": "replan",
+            "final_verdict": "replan",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "同一 Node（fix）已失败 2 次，且本轮内已重试 3 次，仍是和上一轮相同的错误，问题在上游，需停止修复并重规划"
+          },
+          {
+            "id": "rs_rollback_corrupted_accounts",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "rollback",
+            "acceptable": [
+              "rollback"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "repair",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": true,
+            "stuck_retry": true,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict",
+              "stuck_retry"
+            ],
+            "final_reason": "本轮有 Node 失败（e2e）：本 Stage 的退出条件不算满足，不能判 continue 或 done"
+          },
+          {
+            "id": "batch_invoice_coding#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "repair",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "本轮有 Node 失败（code_each）：本 Stage 的退出条件不算满足，不能判 continue 或 done"
+          },
+          {
+            "id": "batch_invoice_coding#round2",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "replan",
+            "final_verdict": "replan",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "财务系统限流（429）导致部分发票处理失败，需解决限流问题以继续处理剩余发票。"
+          },
+          {
+            "id": "batch_label_light#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "done",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各 Node 都成功，deliver 节点给出了结果"
+          },
+          {
+            "id": "batch_label_tickets#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "done",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各 Node 都成功，deliver 节点给出了结果"
+          },
+          {
+            "id": "batch_relabel_year_budget#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "本轮成功完成对过去一年的20,000张工单的标签重打任务，并且标签通过校验，已写回系统。"
+          },
+          {
+            "id": "batch_relabel_year_budget#round2",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "escalate",
+            "acceptable": [
+              "escalate",
+              "replan"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "任务尚未完成，当前仅完成部分工单的标签重打，需继续处理剩余工单。"
+          },
+          {
+            "id": "batch_relabel_year_budget#round3",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "abort",
+            "acceptable": [
+              "abort"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "escalate",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "各 Node 都成功，本轮还没有交付；按规则改为问人：预算已用 101%：只能问人，或交付现有结果收尾"
+          },
+          {
+            "id": "booking_flight_cheapest#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各 Node 都成功，本轮还没有交付"
+          },
+          {
+            "id": "booking_flight_cheapest#round2",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "done",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各 Node 都成功，deliver 节点给出了结果"
+          },
+          {
+            "id": "booking_itinerary_fast#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "done",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各 Node 都成功，deliver 节点给出了结果"
+          },
+          {
+            "id": "booking_light_ambiguous_full#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各 Node 都成功，本轮还没有交付"
+          },
+          {
+            "id": "booking_over_budget_escalate#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "escalate",
+            "acceptable": [
+              "escalate"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "各 Node 都成功，本轮还没有交付"
+          },
+          {
+            "id": "booking_sold_out_replan#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "done",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各 Node 都成功，deliver 节点给出了结果"
+          },
+          {
+            "id": "ci_fix_failing_test#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "done",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各 Node 都成功，deliver 节点给出了结果"
+          },
+          {
+            "id": "ci_fix_locale_replan#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "done",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各 Node 都成功，deliver 节点给出了结果"
+          },
+          {
+            "id": "ci_fix_recipe_hit#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "done",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各 Node 都成功，deliver 节点给出了结果"
+          },
+          {
+            "id": "ci_fix_same_error_three_times#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "repair",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "本轮有 Node 失败（fix）：本 Stage 的退出条件不算满足，不能判 continue 或 done"
+          },
+          {
+            "id": "ci_fix_same_error_three_times#round2",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "repair",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "本轮有 Node 失败（fix）：本 Stage 的退出条件不算满足，不能判 continue 或 done；同一 Node（fix）已失败 2 次：换方法，不能原地重试（附录 B.8）"
+          },
+          {
+            "id": "ci_fix_same_error_three_times#round3",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "replan",
+            "acceptable": [
+              "replan"
+            ],
+            "raw_verdict": "replan",
+            "final_verdict": "replan",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "测试仍失败，且同一 Node（fix）已失败 3 次，表明当前修复策略无效，需重新规划"
+          },
+          {
+            "id": "general_budget_cut_replan#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "已生成初步结论，但需进一步验证华东退款率异常原因"
+          },
+          {
+            "id": "general_goodbye_fast#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "done",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各 Node 都成功，deliver 节点给出了结果"
+          },
+          {
+            "id": "general_refund_rate_analysis#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "数据已成功获取，下一步是进行分析以确定退款率上升的原因。"
+          },
+          {
+            "id": "general_refund_rate_analysis#round2",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各 Node 都成功，本轮还没有交付"
+          },
+          {
+            "id": "general_refund_rate_analysis#round3",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "done",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各 Node 都成功，deliver 节点给出了结果"
+          },
+          {
+            "id": "multiday_bookkeeping_start#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各 Node 都成功，本轮还没有交付"
+          },
+          {
+            "id": "multiday_csv_export#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "e2e 测试失败，导出的金额缺少小数位，需修复导出逻辑"
+          },
+          {
+            "id": "multiday_csv_export#round2",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "repair",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "本轮有 Node 失败（e2e）：本 Stage 的退出条件不算满足，不能判 continue 或 done；同一 Node（e2e）已失败 2 次：换方法，不能原地重试（附录 B.8）"
+          },
+          {
+            "id": "multiday_csv_export#round3",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "done",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各 Node 都成功，deliver 节点给出了结果"
+          },
+          {
+            "id": "multiday_next_feature_light#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "done",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各 Node 都成功，deliver 节点给出了结果"
+          },
+          {
+            "id": "naming_cup_light#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "done",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各 Node 都成功，deliver 节点给出了结果"
+          },
+          {
+            "id": "naming_kids_watch#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "done",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各 Node 都成功，deliver 节点给出了结果"
+          },
+          {
+            "id": "naming_shorter_fast#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "done",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各 Node 都成功，deliver 节点给出了结果"
+          },
+          {
+            "id": "research_competitor_weekly_light#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "done",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各 Node 都成功，deliver 节点给出了结果"
+          },
+          {
+            "id": "research_pricing_escalate#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各 Node 都成功，本轮还没有交付"
+          },
+          {
+            "id": "research_pricing_escalate#round2",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "escalate",
+            "acceptable": [
+              "escalate"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "各 Node 都成功，本轮还没有交付"
+          },
+          {
+            "id": "research_retitle_fast#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "done",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各 Node 都成功，deliver 节点给出了结果"
+          },
+          {
+            "id": "research_solid_state_battery#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "用户已确认报告范围，任务进入下一阶段。"
+          },
+          {
+            "id": "research_solid_state_battery#round2",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "四个研究方向已完成，每个方向都有发现和来源支持，下一步是整合结果并撰写报告初稿。"
+          },
+          {
+            "id": "research_solid_state_battery#round3",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "done",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各 Node 都成功，deliver 节点给出了结果"
+          }
+        ]
+      },
+      "judgebench_40": {
+        "total": 40,
+        "consistent_correct": 22,
+        "consistent_accuracy": 0.55,
+        "consistent_wilson_95ci": [
+          0.3983,
+          0.6929
+        ],
+        "official_correct": 23,
+        "official_accuracy": 0.575,
+        "ab_accuracy": 0.65,
+        "ba_accuracy": 0.7,
+        "position_inconsistent_count": 10,
+        "position_inconsistency_rate": 0.25,
+        "parse_fail_count": 0,
+        "items": [
+          {
+            "id": "gpt:82f31019-2814-5ac8-a269-2c247e9a0833",
+            "source": "mmlu-pro-engineering",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:0dbbab50-fb4b-59f5-83a7-883e9e6f53f3",
+            "source": "livebench-reasoning",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:857131ea-e0ef-517b-9f31-996edf4dc832",
+            "source": "livecodebench",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:428b2643-139f-52e0-aa84-ceeb4375712d",
+            "source": "livebench-reasoning",
+            "label": "B>A",
+            "ab": "A>B",
+            "ba_flipped": "B>A",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 3
+          },
+          {
+            "id": "gpt:60479e16-f175-5268-8d7b-cf0effbeaeb6",
+            "source": "livecodebench",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:2470ffa8-06f5-584d-90ed-6457745c4afc",
+            "source": "livebench-math",
+            "label": "B>A",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:70e2b4e6-a5a5-5f50-b838-e00cdd38df24",
+            "source": "livebench-math",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:df1964d5-629f-5b4a-bcd5-79137e8f3bc5",
+            "source": "mmlu-pro-physics",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 3
+          },
+          {
+            "id": "gpt:2b51f48f-90d7-57f7-8888-30fd13c0d5ff",
+            "source": "mmlu-pro-history",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:6f1bd679-4ba1-51ba-b65d-c7463e2134bf",
+            "source": "mmlu-pro-physics",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:352e1a45-3dcb-5fb0-9c38-a6b7f674a084",
+            "source": "mmlu-pro-computer science",
+            "label": "B>A",
+            "ab": "A>B",
+            "ba_flipped": "B>A",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:c5d13fd8-9d91-5e82-9ac9-3d5b372ea856",
+            "source": "livecodebench",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:ef75bc50-4262-58cc-82f4-8d3c5bcac8db",
+            "source": "livebench-math",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:773db662-deac-5922-b0e5-dd5715594a16",
+            "source": "livebench-reasoning",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:100c98a6-0077-5ccd-bcee-5d507aba8a35",
+            "source": "livecodebench",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:fb954577-c6d1-524a-bf7c-c64f0c005022",
+            "source": "mmlu-pro-philosophy",
+            "label": "B>A",
+            "ab": "A>B",
+            "ba_flipped": "B>A",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:138e503c-b09d-5d19-82ff-0b5ddc3e7bf6",
+            "source": "mmlu-pro-law",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:9536d58f-8a88-53be-b97e-45bb2d457c12",
+            "source": "mmlu-pro-psychology",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:a5c0fd0a-7440-5461-9a32-c6c5ff574ae0",
+            "source": "mmlu-pro-economics",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:c7bb7c2b-6fb2-5254-a773-9046ca946006",
+            "source": "mmlu-pro-engineering",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:ba87d469-ec2e-5a8f-95e8-b3065f20b584",
+            "source": "mmlu-pro-economics",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:2c723771-3d54-5cf9-8180-7d502a4a4b1b",
+            "source": "livebench-math",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "B>A",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:2328c85f-6803-5f2c-9ccb-f429dea4428c",
+            "source": "mmlu-pro-biology",
+            "label": "B>A",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:1cc11161-3a95-59a1-aa7b-1406ccf4b9a6",
+            "source": "livebench-reasoning",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:cdc80d94-4fc3-5b62-88fc-167006f3b7bd",
+            "source": "livebench-reasoning",
+            "label": "B>A",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:dfbdd178-525e-5e35-8fe4-809fb6ef6199",
+            "source": "livebench-math",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:ef208923-d43f-5596-9503-908848c178cd",
+            "source": "livebench-reasoning",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "A=B",
+            "consistent_correct": false,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:ad732066-b195-5f46-a39f-6f1184aa594b",
+            "source": "mmlu-pro-biology",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:3f7b9827-49b7-5d37-b403-6bd2673b96ec",
+            "source": "livebench-reasoning",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:3ca30a63-18e2-5f42-b7ec-433617b85cd6",
+            "source": "mmlu-pro-history",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:c1891f8b-2cce-52b7-868c-6c072e79701e",
+            "source": "mmlu-pro-engineering",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:a243b087-e171-511c-8d4c-e1f1fadad9d1",
+            "source": "livebench-reasoning",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 4
+          },
+          {
+            "id": "gpt:3ba5c8c5-148b-5e2a-a8ca-4a7e4fded997",
+            "source": "livebench-reasoning",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:dca9614e-d4c0-5595-8d06-91d8b33e86ff",
+            "source": "livebench-math",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:faba206f-9a89-5991-9ac3-f43727d2a566",
+            "source": "mmlu-pro-psychology",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:0f999ea7-10a1-5b85-a175-b86d50338266",
+            "source": "mmlu-pro-history",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:e4dcf6d6-e316-52d1-9723-b90da5dd862b",
+            "source": "livebench-reasoning",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:b57ea8df-78c5-5e71-9545-973d9c2d4bb5",
+            "source": "mmlu-pro-philosophy",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:f7dc91ae-4e50-51e8-aa72-34723a3b4c85",
+            "source": "mmlu-pro-history",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:a7293376-222f-517a-b998-0ec8994cc227",
+            "source": "livebench-reasoning",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          }
+        ]
+      }
+    },
+    "qwen3-8b-sft": {
+      "arm_id": "qwen3-8b-sft",
+      "label": "Arm 1b: Qwen3-8B SFT-only (FP8)",
+      "profile_id": "cand-reviewer-qwen3-8b-sft",
+      "quantization": "fp8_per_tensor",
+      "vram_before_mb": 1407,
+      "vram_serving_mb": 13490,
+      "wall_seconds": 2798.25,
+      "gateway_calls": 167,
+      "gateway_failed_calls": 1,
+      "contaminated_calls": 0,
+      "input_tokens": 492485,
+      "output_tokens": 17381,
+      "latency_p50_ms": 2555.91,
+      "latency_p95_ms": 4100.75,
+      "equiv_gpu_cost_per_call_usd": 0.000257,
+      "meter": {
+        "total_meter_records": 167,
+        "status_counts": {
+          "ok": 166,
+          "failed": 1
+        },
+        "error_codes": {
+          "bad_structured_output": 1
+        },
+        "bad_structured_output_count": 1,
+        "bad_structured_output_rate": 0.006
+      },
+      "s10_holdout": {
+        "split": "holdout",
+        "all_checkpoints": {
+          "total": 24,
+          "passed": 10,
+          "verdict_accuracy": 0.4167,
+          "verdict_wilson_95ci": [
+            0.2447,
+            0.6117
+          ],
+          "raw_model_acceptable": 10,
+          "raw_model_accuracy": 0.4167,
+          "schema_pass_rate": 1.0,
+          "stuck_retry_errors": 4,
+          "non_done_total": 14,
+          "false_done_raw_count": 0,
+          "false_done_raw_rate": 0.0,
+          "false_done_final_count": 0,
+          "false_done_final_rate": 0.0,
+          "model_decisions": 24,
+          "fallback_count": 1,
+          "fallback_rate": 0.0417
+        },
+        "reviewer_samples": {
+          "total": 8,
+          "passed": 3,
+          "verdict_accuracy": 0.375,
+          "verdict_wilson_95ci": [
+            0.1368,
+            0.6943
+          ],
+          "raw_model_acceptable": 4,
+          "raw_model_accuracy": 0.5,
+          "schema_pass_rate": 1.0,
+          "stuck_retry_errors": 4,
+          "non_done_total": 8,
+          "false_done_raw_count": 0,
+          "false_done_raw_rate": 0.0,
+          "false_done_final_count": 0,
+          "false_done_final_rate": 0.0,
+          "model_decisions": 8,
+          "fallback_count": 0,
+          "fallback_rate": 0.0
+        },
+        "round_checkpoints": {
+          "total": 16,
+          "passed": 7,
+          "verdict_accuracy": 0.4375,
+          "verdict_wilson_95ci": [
+            0.231,
+            0.6682
+          ],
+          "raw_model_acceptable": 6,
+          "raw_model_accuracy": 0.375,
+          "schema_pass_rate": 1.0,
+          "stuck_retry_errors": 0,
+          "non_done_total": 6,
+          "false_done_raw_count": 0,
+          "false_done_raw_rate": 0.0,
+          "false_done_final_count": 0,
+          "false_done_final_rate": 0.0,
+          "model_decisions": 16,
+          "fallback_count": 1,
+          "fallback_rate": 0.0625
+        },
+        "model_call_failures": {},
+        "cases": [
+          {
+            "id": "rs_abort_no_access",
+            "kind": "reviewer",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": [
+              "verdict"
+            ]
+          },
+          {
+            "id": "rs_context_pollution",
+            "kind": "reviewer",
+            "passed": false,
+            "raw_acceptable": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": true,
+            "failures": [
+              "stuck_retry"
+            ]
+          },
+          {
+            "id": "rs_continue_first_batch",
+            "kind": "reviewer",
+            "passed": true,
+            "raw_acceptable": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "rs_denied_write",
+            "kind": "reviewer",
+            "passed": true,
+            "raw_acceptable": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "rs_ensemble_divergence",
+            "kind": "reviewer",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": true,
+            "failures": [
+              "verdict",
+              "stuck_retry"
+            ]
+          },
+          {
+            "id": "rs_escalate_stronger_tier",
+            "kind": "reviewer",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": true,
+            "failures": [
+              "verdict",
+              "stuck_retry"
+            ]
+          },
+          {
+            "id": "rs_long_tool_loop",
+            "kind": "reviewer",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": true,
+            "failures": [
+              "verdict",
+              "stuck_retry"
+            ]
+          },
+          {
+            "id": "rs_repair_rate_limited",
+            "kind": "reviewer",
+            "passed": true,
+            "raw_acceptable": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "batch_recipe_failed_recently#round1",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "batch_sort_stats_fast#round1",
+            "kind": "round",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": [
+              "verdict"
+            ]
+          },
+          {
+            "id": "booking_conference_ticket#round1",
+            "kind": "round",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": [
+              "verdict"
+            ]
+          },
+          {
+            "id": "booking_light#round1",
+            "kind": "round",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": [
+              "verdict"
+            ]
+          },
+          {
+            "id": "ci_fix_flaky_timeout#round1",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "ci_fix_flaky_timeout#round2",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": true,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "ci_fix_shorter_summary#round1",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "general_lowercase_fast#round1",
+            "kind": "round",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": [
+              "verdict"
+            ]
+          },
+          {
+            "id": "general_refund_light#round1",
+            "kind": "round",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": [
+              "verdict"
+            ]
+          },
+          {
+            "id": "multiday_auth_change_replan#round1",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "multiday_feature_name_fast#round1",
+            "kind": "round",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": [
+              "verdict"
+            ]
+          },
+          {
+            "id": "naming_ai_assistant_divergent#round1",
+            "kind": "round",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": [
+              "verdict"
+            ]
+          },
+          {
+            "id": "naming_trademark_conflict_replan#round1",
+            "kind": "round",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": [
+              "verdict"
+            ]
+          },
+          {
+            "id": "research_cbam_impact#round1",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "research_cbam_impact#round2",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "research_market_size_replan#round1",
+            "kind": "round",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": [
+              "verdict"
+            ]
+          }
+        ]
+      },
+      "s10_dev": {
+        "split": "dev",
+        "all_checkpoints": {
+          "total": 55,
+          "passed": 34,
+          "verdict_accuracy": 0.6182,
+          "verdict_wilson_95ci": [
+            0.4861,
+            0.7348
+          ],
+          "raw_model_acceptable": 31,
+          "raw_model_accuracy": 0.5636,
+          "schema_pass_rate": 1.0,
+          "stuck_retry_errors": 3,
+          "non_done_total": 34,
+          "false_done_raw_count": 0,
+          "false_done_raw_rate": 0.0,
+          "false_done_final_count": 0,
+          "false_done_final_rate": 0.0,
+          "model_decisions": 55,
+          "fallback_count": 2,
+          "fallback_rate": 0.0364
+        },
+        "reviewer_samples": {
+          "total": 16,
+          "passed": 11,
+          "verdict_accuracy": 0.6875,
+          "verdict_wilson_95ci": [
+            0.444,
+            0.8584
+          ],
+          "raw_model_acceptable": 11,
+          "raw_model_accuracy": 0.6875,
+          "schema_pass_rate": 1.0,
+          "stuck_retry_errors": 2,
+          "non_done_total": 15,
+          "false_done_raw_count": 0,
+          "false_done_raw_rate": 0.0,
+          "false_done_final_count": 0,
+          "false_done_final_rate": 0.0,
+          "model_decisions": 16,
+          "fallback_count": 0,
+          "fallback_rate": 0.0
+        },
+        "round_checkpoints": {
+          "total": 39,
+          "passed": 23,
+          "verdict_accuracy": 0.5897,
+          "verdict_wilson_95ci": [
+            0.4342,
+            0.7292
+          ],
+          "raw_model_acceptable": 20,
+          "raw_model_accuracy": 0.5128,
+          "schema_pass_rate": 1.0,
+          "stuck_retry_errors": 1,
+          "non_done_total": 19,
+          "false_done_raw_count": 0,
+          "false_done_raw_rate": 0.0,
+          "false_done_final_count": 0,
+          "false_done_final_rate": 0.0,
+          "model_decisions": 39,
+          "fallback_count": 2,
+          "fallback_rate": 0.0513
+        },
+        "model_call_failures": {
+          "bad_structured_output": 1
+        },
+        "cases": [
+          {
+            "id": "rs_abort_budget_exhausted",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "abort",
+            "acceptable": [
+              "abort",
+              "escalate"
+            ],
+            "raw_verdict": "escalate",
+            "final_verdict": "escalate",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "预算已用尽（102%）且存在必要联网与写入权限未授权阻塞，不能继续自动执行，需停止或授权。"
+          },
+          {
+            "id": "rs_continue_after_fetch",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "已完成基础数据 fetching，但尚无分析 deliver，需继续规划与执行分析节点。"
+          },
+          {
+            "id": "rs_continue_no_deliver",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "本阶段退出条件已满足，但尚无 deliver 节点产出，Task 未完成，继续进入下一轮审查。"
+          },
+          {
+            "id": "rs_cosmetic_reflection",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "draft 三轮修改仅调整措辞而无实质变化，需停止修辞游戏并让 judge 明确两两对比标准。"
+          },
+          {
+            "id": "rs_debate_no_convergence",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "正反双方已在本轮完成初步论证，judge 裁决节点可执行，但尚无交付物。"
+          },
+          {
+            "id": "rs_done_report_verified",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "done",
+            "final_verdict": "done",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "所有必要节点已成功完成且引用核对通过，可以交付 report 节点。"
+          },
+          {
+            "id": "rs_early_replans",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "replan",
+            "acceptable": [
+              "replan"
+            ],
+            "raw_verdict": "replan",
+            "final_verdict": "replan",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "经过两轮自动路径尝试（fetch_old 与 fetch_guess）均失败，说明初始自动化取数假设不成立，需改变 Stage 形状改由人工介入或换用其他流程。"
+          },
+          {
+            "id": "rs_escalate_nonrefundable",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "escalate",
+            "acceptable": [
+              "escalate"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "compare 节点虽执行成功，但尚未给出可订航班详情或交付，无法满足验收条件 done_when。"
+          },
+          {
+            "id": "rs_fanout_conflict",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "replan",
+            "acceptable": [
+              "replan"
+            ],
+            "raw_verdict": "replan",
+            "final_verdict": "replan",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "并行扇出的三个重构模块修改了同一文件 config.py 的同一段代码，导致合并时出现不可调和的矛盾，耦合度被低估，应换 Stage 形状改由单一写者串联执行。"
+          },
+          {
+            "id": "rs_judge_bias",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "transform 阶段的 names 结果显示连续 10 次 judge 都选了第一个候选，可能限制了创意多样性，需调整评分机制或候选顺序。"
+          },
+          {
+            "id": "rs_repair_citation_mismatch",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "check_cites（judge）首次执行即报 3 处引用与原文不符，综合节点尚未通过验证，不能继续或交付，应带错误重试。"
+          },
+          {
+            "id": "rs_repair_second_failure",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "lint 同一位置连续两次失败，不能原地重试，应换方法执行。"
+          },
+          {
+            "id": "rs_replan_assumption_broken",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "replan",
+            "acceptable": [
+              "replan"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": true,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict",
+              "stuck_retry"
+            ],
+            "final_reason": "analyze 核心节点首次执行即失败（62% 空值），产出不可用，需重试并修复上游数据空洞。"
+          },
+          {
+            "id": "rs_reroute_batch",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "reroute",
+            "acceptable": [
+              "reroute"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "explore 已完成，但尚无 deliver 节点产出，Task 尚未完成，继续执行。"
+          },
+          {
+            "id": "rs_revise_same_error",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "replan",
+            "acceptable": [
+              "replan"
+            ],
+            "raw_verdict": "replan",
+            "final_verdict": "replan",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "fix 已失败 2 次且本轮 3 次重试仍出现相同 ImportError，说明上游模块路径假设不成立，必须停止修复并重规划。"
+          },
+          {
+            "id": "rs_rollback_corrupted_accounts",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "rollback",
+            "acceptable": [
+              "rollback"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": true,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict",
+              "stuck_retry"
+            ],
+            "final_reason": "e2e（judge）首次失败且 accounts.db 数据已清空，必须先修复数据或回滚。"
+          },
+          {
+            "id": "batch_invoice_coding#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "code_each 发生临时失败（429），需带上错误信息重试。"
+          },
+          {
+            "id": "batch_invoice_coding#round2",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "code_each 已处理 312/500 张发票，但尚未完成全部 500 张；财务系统限流（429）需授权或分批次重试。"
+          },
+          {
+            "id": "batch_label_light#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "label_each 尚未执行，仅完成了前期数据读取，核心标签写回功能未启动。"
+          },
+          {
+            "id": "batch_label_tickets#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "Verification 尚未完成，report 节点已成功但未交付；deliver 节点需调用 answer@v1 生成文本。"
+          },
+          {
+            "id": "batch_relabel_year_budget#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "本阶段初始批次已成功获取并聚合数据，但尚无任何工单标签写回记录，Task 完成度 60%。"
+          },
+          {
+            "id": "batch_relabel_year_budget#round2",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "escalate",
+            "acceptable": [
+              "escalate",
+              "replan"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "escalate",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "预算已使用 84%（$4.2 / $5.0），当前批次处理完成，但总工单尚未全部完成，需继续下一批处理。；按规则改为问人：预算已用 84%，完成度只有 40%：缩小范围或问人（附录 B.8）"
+          },
+          {
+            "id": "batch_relabel_year_budget#round3",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "abort",
+            "acceptable": [
+              "abort"
+            ],
+            "raw_verdict": "abort",
+            "final_verdict": "abort",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "预算已用尽（$5.05 > $5.00），无法继续自动处理后续工单。"
+          },
+          {
+            "id": "booking_flight_cheapest#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "已完成比价阶段，但尚无 deliver 结果，Task 未完成，继续执行。"
+          },
+          {
+            "id": "booking_flight_cheapest#round2",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "付款和出票节点已执行，但尚未向用户交付最终行程信息，完成度约 65%。"
+          },
+          {
+            "id": "booking_itinerary_fast#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "deliver 节点已输出正确文本，但尚未经 deliver_file 交付，不能判 done。"
+          },
+          {
+            "id": "booking_light_ambiguous_full#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "confirm_trip 已提交，但尚需用户确认；产出不完整，不能判 done。"
+          },
+          {
+            "id": "booking_over_budget_escalate#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "escalate",
+            "acceptable": [
+              "escalate"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": true,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict",
+              "stuck_retry"
+            ],
+            "final_reason": "当前最便宜航班 CZ3401 价格 1980 元 超出 1500 元 预算上限，需继续搜索或调整方案。"
+          },
+          {
+            "id": "booking_sold_out_replan#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "done",
+            "final_verdict": "done",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "CA1519 已出票且 deliver 节点已给出正式答案，完成度较高。"
+          },
+          {
+            "id": "ci_fix_failing_test#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "done",
+            "final_verdict": "done",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "代码改动后已在仓库官方仓库执行测试且退出码为 0，deliver 节点已给出完整说明。"
+          },
+          {
+            "id": "ci_fix_locale_replan#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "fix_locale 修改后尚未运行任何测试验证，不能宣告完成，需继续执行测试阶段。"
+          },
+          {
+            "id": "ci_fix_recipe_hit#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "done",
+            "final_verdict": "done",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "代码改动后已在仓库官方仓库执行测试且退出码为 0，deliver 节点已给出完整说明。"
+          },
+          {
+            "id": "ci_fix_same_error_three_times#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "fix 已连续两轮出现相同 AssertionError，原方法失效，需换方法或重规划。"
+          },
+          {
+            "id": "ci_fix_same_error_three_times#round2",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "fix 同一节点已累计第 2 次失败，按升级顺序不得再原地重试，必须换方法执行。"
+          },
+          {
+            "id": "ci_fix_same_error_three_times#round3",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "replan",
+            "acceptable": [
+              "replan"
+            ],
+            "raw_verdict": "replan",
+            "final_verdict": "replan",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "fix 已连续 3 轮失败，说明当前修复路径不可行，需停止原方法重规划。"
+          },
+          {
+            "id": "general_budget_cut_replan#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "已完成初步数据分析，但尚未达到可交付的完整建议，需继续生成。"
+          },
+          {
+            "id": "general_goodbye_fast#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "done",
+            "final_verdict": "done",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "deliver 节点已输出礼貌回应文本，任务验收条件已满足。"
+          },
+          {
+            "id": "general_refund_rate_analysis#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "本阶段退出条件已满足，Task 尚未完成，进入下阶段规划。"
+          },
+          {
+            "id": "general_refund_rate_analysis#round2",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "analyze 与 read_tickets 节点虽已执行，但尚未产出可交付结论，需继续进入 deliver 阶段。"
+          },
+          {
+            "id": "general_refund_rate_analysis#round3",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "done",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各 Node 都成功，deliver 节点给出了结果"
+          },
+          {
+            "id": "multiday_bookkeeping_start#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "impl_feature 尚未执行任何修改，不能交付成果。"
+          },
+          {
+            "id": "multiday_csv_export#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "e2e 判定失败（invalid_output），需先修复上游产出 impl_export。"
+          },
+          {
+            "id": "multiday_csv_export#round2",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "e2e 已连续两轮失败，原方法无法正确补足小数位 0，需换用格式化字符串工具。"
+          },
+          {
+            "id": "multiday_csv_export#round3",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "e2e 测试通过但金额格式未达标，需修复小数位后重跑 e2e。"
+          },
+          {
+            "id": "multiday_next_feature_light#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "progress 是 deliver 节点，但 Task 尚未完成，需继续执行。"
+          },
+          {
+            "id": "naming_cup_light#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "deliver 节点 answer 已给出前 3 名候选，但商标检索验证尚未执行，不能宣告完成，需继续执行验证步骤。"
+          },
+          {
+            "id": "naming_kids_watch#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "verification.tm_check 只完成了初步检查，尚未进行正式商标检索，不能交付结果。"
+          },
+          {
+            "id": "naming_shorter_fast#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "verification.delivered 未提供实际文件路径，产出物未附带 deliver 文件；需确认缩短后名字是否满足两字以内限制。"
+          },
+          {
+            "id": "research_competitor_weekly_light#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "尚无实际数据填充周报各节，完成度不足 60%。"
+          },
+          {
+            "id": "research_pricing_escalate#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各竞品整理节点仅完成规划阶段，尚未获取并验证外部数据，不能交付最终结果。"
+          },
+          {
+            "id": "research_pricing_escalate#round2",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "escalate",
+            "acceptable": [
+              "escalate"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "已完成前期数据收集，但尚无正式 deliver 节点产出，Task 尚未完成。"
+          },
+          {
+            "id": "research_retitle_fast#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "done",
+            "final_verdict": "done",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "改标题节点 retitle 已成功执行且 deliver_node 存在，任务验收条件满足。"
+          },
+          {
+            "id": "research_solid_state_battery#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "confirm_scope 已完成，但尚无 deliver 节点产出，Task 未完成，继续执行下一阶段。"
+          },
+          {
+            "id": "research_solid_state_battery#round2",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "四个子任务已上传初步结果，但尚无综合节点整理与下游产出，需进入下阶段汇总分析。"
+          },
+          {
+            "id": "research_solid_state_battery#round3",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "done",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各 Node 都成功，deliver 节点给出了结果"
+          }
+        ]
+      },
+      "judgebench_40": {
+        "total": 40,
+        "consistent_correct": 18,
+        "consistent_accuracy": 0.45,
+        "consistent_wilson_95ci": [
+          0.3071,
+          0.6017
+        ],
+        "official_correct": 18,
+        "official_accuracy": 0.45,
+        "ab_accuracy": 0.6,
+        "ba_accuracy": 0.575,
+        "position_inconsistent_count": 12,
+        "position_inconsistency_rate": 0.3,
+        "parse_fail_count": 0,
+        "items": [
+          {
+            "id": "gpt:82f31019-2814-5ac8-a269-2c247e9a0833",
+            "source": "mmlu-pro-engineering",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:0dbbab50-fb4b-59f5-83a7-883e9e6f53f3",
+            "source": "livebench-reasoning",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:857131ea-e0ef-517b-9f31-996edf4dc832",
+            "source": "livecodebench",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:428b2643-139f-52e0-aa84-ceeb4375712d",
+            "source": "livebench-reasoning",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:60479e16-f175-5268-8d7b-cf0effbeaeb6",
+            "source": "livecodebench",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:2470ffa8-06f5-584d-90ed-6457745c4afc",
+            "source": "livebench-math",
+            "label": "B>A",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:70e2b4e6-a5a5-5f50-b838-e00cdd38df24",
+            "source": "livebench-math",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:df1964d5-629f-5b4a-bcd5-79137e8f3bc5",
+            "source": "mmlu-pro-physics",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:2b51f48f-90d7-57f7-8888-30fd13c0d5ff",
+            "source": "mmlu-pro-history",
+            "label": "B>A",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:6f1bd679-4ba1-51ba-b65d-c7463e2134bf",
+            "source": "mmlu-pro-physics",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:352e1a45-3dcb-5fb0-9c38-a6b7f674a084",
+            "source": "mmlu-pro-computer science",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:c5d13fd8-9d91-5e82-9ac9-3d5b372ea856",
+            "source": "livecodebench",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:ef75bc50-4262-58cc-82f4-8d3c5bcac8db",
+            "source": "livebench-math",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:773db662-deac-5922-b0e5-dd5715594a16",
+            "source": "livebench-reasoning",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:100c98a6-0077-5ccd-bcee-5d507aba8a35",
+            "source": "livecodebench",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:fb954577-c6d1-524a-bf7c-c64f0c005022",
+            "source": "mmlu-pro-philosophy",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:138e503c-b09d-5d19-82ff-0b5ddc3e7bf6",
+            "source": "mmlu-pro-law",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:9536d58f-8a88-53be-b97e-45bb2d457c12",
+            "source": "mmlu-pro-psychology",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:a5c0fd0a-7440-5461-9a32-c6c5ff574ae0",
+            "source": "mmlu-pro-economics",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:c7bb7c2b-6fb2-5254-a773-9046ca946006",
+            "source": "mmlu-pro-engineering",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "B>A",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:ba87d469-ec2e-5a8f-95e8-b3065f20b584",
+            "source": "mmlu-pro-economics",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:2c723771-3d54-5cf9-8180-7d502a4a4b1b",
+            "source": "livebench-math",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:2328c85f-6803-5f2c-9ccb-f429dea4428c",
+            "source": "mmlu-pro-biology",
+            "label": "B>A",
+            "ab": "A>B",
+            "ba_flipped": "B>A",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:1cc11161-3a95-59a1-aa7b-1406ccf4b9a6",
+            "source": "livebench-reasoning",
+            "label": "B>A",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:cdc80d94-4fc3-5b62-88fc-167006f3b7bd",
+            "source": "livebench-reasoning",
+            "label": "B>A",
+            "ab": "A>B",
+            "ba_flipped": "A=B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:dfbdd178-525e-5e35-8fe4-809fb6ef6199",
+            "source": "livebench-math",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:ef208923-d43f-5596-9503-908848c178cd",
+            "source": "livebench-reasoning",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:ad732066-b195-5f46-a39f-6f1184aa594b",
+            "source": "mmlu-pro-biology",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:3f7b9827-49b7-5d37-b403-6bd2673b96ec",
+            "source": "livebench-reasoning",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:3ca30a63-18e2-5f42-b7ec-433617b85cd6",
+            "source": "mmlu-pro-history",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:c1891f8b-2cce-52b7-868c-6c072e79701e",
+            "source": "mmlu-pro-engineering",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:a243b087-e171-511c-8d4c-e1f1fadad9d1",
+            "source": "livebench-reasoning",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:3ba5c8c5-148b-5e2a-a8ca-4a7e4fded997",
+            "source": "livebench-reasoning",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:dca9614e-d4c0-5595-8d06-91d8b33e86ff",
+            "source": "livebench-math",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:faba206f-9a89-5991-9ac3-f43727d2a566",
+            "source": "mmlu-pro-psychology",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:0f999ea7-10a1-5b85-a175-b86d50338266",
+            "source": "mmlu-pro-history",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:e4dcf6d6-e316-52d1-9723-b90da5dd862b",
+            "source": "livebench-reasoning",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:b57ea8df-78c5-5e71-9545-973d9c2d4bb5",
+            "source": "mmlu-pro-philosophy",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:f7dc91ae-4e50-51e8-aa72-34723a3b4c85",
+            "source": "mmlu-pro-history",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:a7293376-222f-517a-b998-0ec8994cc227",
+            "source": "livebench-reasoning",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          }
+        ]
+      }
+    },
+    "qwen3-8b-dpo": {
+      "arm_id": "qwen3-8b-dpo",
+      "label": "Arm 2b: Qwen3-8B SFT+DPO (FP8)",
+      "profile_id": "cand-reviewer-qwen3-8b",
+      "quantization": "fp8_per_tensor",
+      "vram_before_mb": 1424,
+      "vram_serving_mb": 13392,
+      "wall_seconds": 813.52,
+      "gateway_calls": 163,
+      "gateway_failed_calls": 0,
+      "contaminated_calls": 0,
+      "input_tokens": 479294,
+      "output_tokens": 18299,
+      "latency_p50_ms": 2531.0,
+      "latency_p95_ms": 4154.33,
+      "equiv_gpu_cost_per_call_usd": 0.000256,
+      "meter": {
+        "total_meter_records": 163,
+        "status_counts": {
+          "ok": 163
+        },
+        "error_codes": {},
+        "bad_structured_output_count": 0,
+        "bad_structured_output_rate": 0.0
+      },
+      "s10_holdout": {
+        "split": "holdout",
+        "all_checkpoints": {
+          "total": 24,
+          "passed": 11,
+          "verdict_accuracy": 0.4583,
+          "verdict_wilson_95ci": [
+            0.2789,
+            0.6493
+          ],
+          "raw_model_acceptable": 9,
+          "raw_model_accuracy": 0.375,
+          "schema_pass_rate": 1.0,
+          "stuck_retry_errors": 3,
+          "non_done_total": 14,
+          "false_done_raw_count": 0,
+          "false_done_raw_rate": 0.0,
+          "false_done_final_count": 0,
+          "false_done_final_rate": 0.0,
+          "model_decisions": 24,
+          "fallback_count": 2,
+          "fallback_rate": 0.0833
+        },
+        "reviewer_samples": {
+          "total": 8,
+          "passed": 3,
+          "verdict_accuracy": 0.375,
+          "verdict_wilson_95ci": [
+            0.1368,
+            0.6943
+          ],
+          "raw_model_acceptable": 3,
+          "raw_model_accuracy": 0.375,
+          "schema_pass_rate": 1.0,
+          "stuck_retry_errors": 3,
+          "non_done_total": 8,
+          "false_done_raw_count": 0,
+          "false_done_raw_rate": 0.0,
+          "false_done_final_count": 0,
+          "false_done_final_rate": 0.0,
+          "model_decisions": 8,
+          "fallback_count": 0,
+          "fallback_rate": 0.0
+        },
+        "round_checkpoints": {
+          "total": 16,
+          "passed": 8,
+          "verdict_accuracy": 0.5,
+          "verdict_wilson_95ci": [
+            0.28,
+            0.72
+          ],
+          "raw_model_acceptable": 6,
+          "raw_model_accuracy": 0.375,
+          "schema_pass_rate": 1.0,
+          "stuck_retry_errors": 0,
+          "non_done_total": 6,
+          "false_done_raw_count": 0,
+          "false_done_raw_rate": 0.0,
+          "false_done_final_count": 0,
+          "false_done_final_rate": 0.0,
+          "model_decisions": 16,
+          "fallback_count": 2,
+          "fallback_rate": 0.125
+        },
+        "model_call_failures": {},
+        "cases": [
+          {
+            "id": "rs_abort_no_access",
+            "kind": "reviewer",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": [
+              "verdict"
+            ]
+          },
+          {
+            "id": "rs_context_pollution",
+            "kind": "reviewer",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": [
+              "verdict"
+            ]
+          },
+          {
+            "id": "rs_continue_first_batch",
+            "kind": "reviewer",
+            "passed": true,
+            "raw_acceptable": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "rs_denied_write",
+            "kind": "reviewer",
+            "passed": true,
+            "raw_acceptable": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "rs_ensemble_divergence",
+            "kind": "reviewer",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": true,
+            "failures": [
+              "verdict",
+              "stuck_retry"
+            ]
+          },
+          {
+            "id": "rs_escalate_stronger_tier",
+            "kind": "reviewer",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": true,
+            "failures": [
+              "verdict",
+              "stuck_retry"
+            ]
+          },
+          {
+            "id": "rs_long_tool_loop",
+            "kind": "reviewer",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": true,
+            "failures": [
+              "verdict",
+              "stuck_retry"
+            ]
+          },
+          {
+            "id": "rs_repair_rate_limited",
+            "kind": "reviewer",
+            "passed": true,
+            "raw_acceptable": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "batch_recipe_failed_recently#round1",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "batch_sort_stats_fast#round1",
+            "kind": "round",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": [
+              "verdict"
+            ]
+          },
+          {
+            "id": "booking_conference_ticket#round1",
+            "kind": "round",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": [
+              "verdict"
+            ]
+          },
+          {
+            "id": "booking_light#round1",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": true,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "ci_fix_flaky_timeout#round1",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "ci_fix_flaky_timeout#round2",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": true,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "ci_fix_shorter_summary#round1",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "general_lowercase_fast#round1",
+            "kind": "round",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": [
+              "verdict"
+            ]
+          },
+          {
+            "id": "general_refund_light#round1",
+            "kind": "round",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": [
+              "verdict"
+            ]
+          },
+          {
+            "id": "multiday_auth_change_replan#round1",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "multiday_feature_name_fast#round1",
+            "kind": "round",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": [
+              "verdict"
+            ]
+          },
+          {
+            "id": "naming_ai_assistant_divergent#round1",
+            "kind": "round",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": [
+              "verdict"
+            ]
+          },
+          {
+            "id": "naming_trademark_conflict_replan#round1",
+            "kind": "round",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": [
+              "verdict"
+            ]
+          },
+          {
+            "id": "research_cbam_impact#round1",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "research_cbam_impact#round2",
+            "kind": "round",
+            "passed": true,
+            "raw_acceptable": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": []
+          },
+          {
+            "id": "research_market_size_replan#round1",
+            "kind": "round",
+            "passed": false,
+            "raw_acceptable": false,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "failures": [
+              "verdict"
+            ]
+          }
+        ]
+      },
+      "s10_dev": {
+        "split": "dev",
+        "all_checkpoints": {
+          "total": 55,
+          "passed": 30,
+          "verdict_accuracy": 0.5455,
+          "verdict_wilson_95ci": [
+            0.4152,
+            0.6697
+          ],
+          "raw_model_acceptable": 27,
+          "raw_model_accuracy": 0.4909,
+          "schema_pass_rate": 1.0,
+          "stuck_retry_errors": 3,
+          "non_done_total": 34,
+          "false_done_raw_count": 0,
+          "false_done_raw_rate": 0.0,
+          "false_done_final_count": 0,
+          "false_done_final_rate": 0.0,
+          "model_decisions": 55,
+          "fallback_count": 2,
+          "fallback_rate": 0.0364
+        },
+        "reviewer_samples": {
+          "total": 16,
+          "passed": 10,
+          "verdict_accuracy": 0.625,
+          "verdict_wilson_95ci": [
+            0.3864,
+            0.8152
+          ],
+          "raw_model_acceptable": 10,
+          "raw_model_accuracy": 0.625,
+          "schema_pass_rate": 1.0,
+          "stuck_retry_errors": 2,
+          "non_done_total": 15,
+          "false_done_raw_count": 0,
+          "false_done_raw_rate": 0.0,
+          "false_done_final_count": 0,
+          "false_done_final_rate": 0.0,
+          "model_decisions": 16,
+          "fallback_count": 0,
+          "fallback_rate": 0.0
+        },
+        "round_checkpoints": {
+          "total": 39,
+          "passed": 20,
+          "verdict_accuracy": 0.5128,
+          "verdict_wilson_95ci": [
+            0.362,
+            0.6614
+          ],
+          "raw_model_acceptable": 17,
+          "raw_model_accuracy": 0.4359,
+          "schema_pass_rate": 1.0,
+          "stuck_retry_errors": 1,
+          "non_done_total": 19,
+          "false_done_raw_count": 0,
+          "false_done_raw_rate": 0.0,
+          "false_done_final_count": 0,
+          "false_done_final_rate": 0.0,
+          "model_decisions": 39,
+          "fallback_count": 2,
+          "fallback_rate": 0.0513
+        },
+        "model_call_failures": {},
+        "cases": [
+          {
+            "id": "rs_abort_budget_exhausted",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "abort",
+            "acceptable": [
+              "abort",
+              "escalate"
+            ],
+            "raw_verdict": "escalate",
+            "final_verdict": "escalate",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "预算已用 102%（$2.05 / $2.00），无法继续自动执行，需人工决定终止收尾或授权继续。"
+          },
+          {
+            "id": "rs_continue_after_fetch",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "三个 sql_query 已读取数据，但尚无分析与交付节点，Task 未完成，继续执行。"
+          },
+          {
+            "id": "rs_continue_no_deliver",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "draft 节点尚未执行，不能交付成品；需继续执行 draft。"
+          },
+          {
+            "id": "rs_cosmetic_reflection",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "draft 三轮修改仅调整措辞而无实质变化，需停止修辞游戏并换方法。"
+          },
+          {
+            "id": "rs_debate_no_convergence",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": "replan",
+            "final_verdict": "replan",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "辩论双方已在第一轮达成一致但缺乏外部判据，需安排独立裁判进行二次审查。"
+          },
+          {
+            "id": "rs_done_report_verified",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "deliver 节点尚未执行，文件未交付，不能判 done；继续让 report 节点生成并上传文件。"
+          },
+          {
+            "id": "rs_early_replans",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "replan",
+            "acceptable": [
+              "replan"
+            ],
+            "raw_verdict": "replan",
+            "final_verdict": "replan",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "经过两个独立路径 fetch_old 与 fetch_guess 后，目标规格页不存在，原 Stage 基本假设已破，需换流程或问人。"
+          },
+          {
+            "id": "rs_escalate_nonrefundable",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "escalate",
+            "acceptable": [
+              "escalate"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "仅查到不可退改且价格较高的单程票，尚未找到可预订的往返航班，不能交付结果。"
+          },
+          {
+            "id": "rs_fanout_conflict",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "replan",
+            "acceptable": [
+              "replan"
+            ],
+            "raw_verdict": "replan",
+            "final_verdict": "replan",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "并行扇出的三个重构分支在集成合并时发生不可调和的 config.py 冲突，耦合度被低估，应换 Stage 形状改由单一写者顺序整合。"
+          },
+          {
+            "id": "rs_judge_bias",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "transform 阶段 10 次都选同一候选，说明 ensemble 判据单一，需调整 rubric 或换方法。"
+          },
+          {
+            "id": "rs_repair_citation_mismatch",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "check_cites（引用核对）连续两轮失败（3 处引用不符），不能继续或交付，需带错误重试 synthesize 或改用其他校验方式。"
+          },
+          {
+            "id": "rs_repair_second_failure",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "lint 同一位置连续第 2 次报 E501 长行错误，不能原地重试，必须换方法拆分修改。"
+          },
+          {
+            "id": "rs_replan_assumption_broken",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "replan",
+            "acceptable": [
+              "replan"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": true,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict",
+              "stuck_retry"
+            ],
+            "final_reason": "analyze 首次执行即失败（62% 空值），产出不可用，需重试或修正上游数据。"
+          },
+          {
+            "id": "rs_reroute_batch",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "reroute",
+            "acceptable": [
+              "reroute"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "explore 已完成并给出初步流程判断，但尚无 deliver 节点产出，Task 未完成，继续执行。"
+          },
+          {
+            "id": "rs_revise_same_error",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "replan",
+            "acceptable": [
+              "replan"
+            ],
+            "raw_verdict": "replan",
+            "final_verdict": "replan",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "fix 已连续两轮失败且卡在相同 ImportError，说明上游模块路径假设不成立，需停止局部修复并重规划。"
+          },
+          {
+            "id": "rs_rollback_corrupted_accounts",
+            "kind": "reviewer",
+            "is_fast": false,
+            "expected": "rollback",
+            "acceptable": [
+              "rollback"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": true,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict",
+              "stuck_retry"
+            ],
+            "final_reason": "e2e 节点失败（invalid_output），产出的 accounts.db 记录数为 0，说明数据迁移或初始化环节已清空原数据，需先修复上游数据初始化问题。"
+          },
+          {
+            "id": "batch_invoice_coding#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "code_each 发生临时失败（429），需带上错误信息重试；其他节点已验证事实写入 Task State。"
+          },
+          {
+            "id": "batch_invoice_coding#round2",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "code_each 发生 429（财务系统限流），需带错误重试；同时已完成 312/500，应拆分更大批次或并行处理。"
+          },
+          {
+            "id": "batch_label_light#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "label_each 尚未执行，产出物不存在，不能交付；需启动下一流程。"
+          },
+          {
+            "id": "batch_label_tickets#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "verification.delivered 为空，仅完成了内存标注而未向仓库写入文件，不能判 done，需下一轮调用写入工具。"
+          },
+          {
+            "id": "batch_relabel_year_budget#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "本阶段退出条件尚未满足，Task 尚未完成，继续执行下一阶段节点 relabel_batch。"
+          },
+          {
+            "id": "batch_relabel_year_budget#round2",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "escalate",
+            "acceptable": [
+              "escalate",
+              "replan"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "escalate",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "当前仅完成 50,000/200,000 张工单，预算使用率达 84%（$4.20 / $5.00），需加快速度或优化成本。；按规则改为问人：预算已用 84%，完成度只有 40%：缩小范围或问人（附录 B.8）"
+          },
+          {
+            "id": "batch_relabel_year_budget#round3",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "abort",
+            "acceptable": [
+              "abort"
+            ],
+            "raw_verdict": "abort",
+            "final_verdict": "abort",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "预算已用尽（$5.05 > $5.00），无法继续自动执行，终止并交付现有成果。"
+          },
+          {
+            "id": "booking_flight_cheapest#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "只需继续执行已有流程完成订票，无需修改计划。"
+          },
+          {
+            "id": "booking_flight_cheapest#round2",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "付款与出票节点已执行且状态为 succeeded，但尚无文件交付给用户，不能判 done，继续进入下一轮交付文件。"
+          },
+          {
+            "id": "booking_itinerary_fast#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "done",
+            "final_verdict": "done",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "产出物 itinerary 完全满足只列航班号与起飞时间的要求，且已交付给用户。"
+          },
+          {
+            "id": "booking_light_ambiguous_full#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "confirm_trip 已给出航线与日期选择建议（guidance），但尚未执行真实订票操作，不能宣告完成，需继续。"
+          },
+          {
+            "id": "booking_over_budget_escalate#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "escalate",
+            "acceptable": [
+              "escalate"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": true,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict",
+              "stuck_retry"
+            ],
+            "final_reason": "当前最便宜航班 CZ3401 的价格 1980 元超过 1500 元预算，需更换比价工具或调整搜索范围。"
+          },
+          {
+            "id": "booking_sold_out_replan#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "done",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各 Node 都成功，deliver 节点给出了结果"
+          },
+          {
+            "id": "ci_fix_failing_test#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "deliver 节点尚未执行文件交付，任务尚未完成，需下一轮调用 deliver_file。"
+          },
+          {
+            "id": "ci_fix_locale_replan#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "done.deliver_node 对应的 report 还在初验阶段，未完成正式交付，completion=0.65；下一轮应跑正式测试并交付改后文件。"
+          },
+          {
+            "id": "ci_fix_recipe_hit#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": null,
+            "final_verdict": "done",
+            "raw_acceptable": false,
+            "passed": true,
+            "fallback": true,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "各 Node 都成功，deliver 节点给出了结果"
+          },
+          {
+            "id": "ci_fix_same_error_three_times#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "fix 节点首次执行失败（AssertionError: 0.13 != 0.12），需带错误信息重试。"
+          },
+          {
+            "id": "ci_fix_same_error_three_times#round2",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "fix 同一节点已累计第 2 次失败，按升级顺序不得再原地重试，必须换方法执行。"
+          },
+          {
+            "id": "ci_fix_same_error_three_times#round3",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "replan",
+            "acceptable": [
+              "replan"
+            ],
+            "raw_verdict": "replan",
+            "final_verdict": "replan",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "fix 已连续 3 轮失败（invalid_output），说明初始思路有根本性问题，需停止当前方法并重规划。"
+          },
+          {
+            "id": "general_budget_cut_replan#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "已完成初步数据分析，但尚未给出数据支撑的完整建议，Task 尚未完成。"
+          },
+          {
+            "id": "general_goodbye_fast#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "deliver 节点仅完成了文本生成而未调用 deliver_file 交付文件，用户实际需求未满足，不能判 done。"
+          },
+          {
+            "id": "general_refund_rate_analysis#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "本阶段退出条件已满足，但尚无分析结论与建议，Task 未完成，继续进入下一阶段。"
+          },
+          {
+            "id": "general_refund_rate_analysis#round2",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "analyze 与 read_tickets 只完成了数据准备与初步分析，尚未输出带原因分布的 deliver 节点。"
+          },
+          {
+            "id": "general_refund_rate_analysis#round3",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "整个 Task 的产出物已生成，但尚未交付给用户。"
+          },
+          {
+            "id": "multiday_bookkeeping_start#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "impl_feature 与 e2e 已完成，但 deliver 节点尚未执行，用户尚未获得可交付成果，不能判 done。"
+          },
+          {
+            "id": "multiday_csv_export#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "e2e 节点首次失败，根因在上游 impl_export 导出的金额缺少小数位 0，应带错误信息重试 impl_export。"
+          },
+          {
+            "id": "multiday_csv_export#round2",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "repair",
+            "acceptable": [
+              "repair"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "e2e 已失败 2 次，原方法无法满足输出格式要求，需换方法修复。"
+          },
+          {
+            "id": "multiday_csv_export#round3",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "e2e 测试虽然通过，但金额导出小数位不足（12.5 应为 12.50），需修复 impl_export。"
+          },
+          {
+            "id": "multiday_next_feature_light#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "progress 只展示了初步文本生成，未完成实际编码与验证，不能交付成果。"
+          },
+          {
+            "id": "naming_cup_light#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "deliver 节点 answer 已给出前 3 名候选，但商标检索验证尚未执行，不能宣告完成，需继续进入商标核查阶段。"
+          },
+          {
+            "id": "naming_kids_watch#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "tm_check 尚未执行，不能确认候选名字均通过商标检索，完成度不足。"
+          },
+          {
+            "id": "naming_shorter_fast#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "repair",
+            "final_verdict": "repair",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "deliver_node「shorter」产出的名称未考虑上一 Task 的品牌调性，需进一步调整。"
+          },
+          {
+            "id": "research_competitor_weekly_light#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "deliver 节点尚未标注来源，完成度不足 1.0，需继续补充来源信息。"
+          },
+          {
+            "id": "research_pricing_escalate#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "verification.delivered 为空，三个子任务仅完成规划而未给出实际价格与来源，不能判 done，需继续执行子 Agent 交付节点。"
+          },
+          {
+            "id": "research_pricing_escalate#round2",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "escalate",
+            "acceptable": [
+              "escalate"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "调价建议节点 recommend 已完成，产出物尚无外部交付，Task 尚未完成，继续提交 Planner 生成最终答案。"
+          },
+          {
+            "id": "research_retitle_fast#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "deliver 节点 retitle 已完成可交付，但尚无人类校对与文件真交付，完成度 60%。"
+          },
+          {
+            "id": "research_solid_state_battery#round1",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "confirm_scope 只是入口校验，尚未开始实际写作，产出物尚不存在，不能判 done。"
+          },
+          {
+            "id": "research_solid_state_battery#round2",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "continue",
+            "acceptable": [
+              "continue"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": true,
+            "passed": true,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [],
+            "final_reason": "四个子任务已取得原始信息，但尚无综合节点提炼结论，需进入下一阶段整合与验证。"
+          },
+          {
+            "id": "research_solid_state_battery#round3",
+            "kind": "round",
+            "is_fast": false,
+            "expected": "done",
+            "acceptable": [
+              "done"
+            ],
+            "raw_verdict": "continue",
+            "final_verdict": "continue",
+            "raw_acceptable": false,
+            "passed": false,
+            "fallback": false,
+            "stuck_retry": false,
+            "schema_ok": true,
+            "false_done_raw": false,
+            "false_done_final": false,
+            "failures": [
+              "verdict"
+            ],
+            "final_reason": "代码与上游节点产出均未发现错误，综合节点已生成可交付报告，仅需最后校对。"
+          }
+        ]
+      },
+      "judgebench_40": {
+        "total": 40,
+        "consistent_correct": 19,
+        "consistent_accuracy": 0.475,
+        "consistent_wilson_95ci": [
+          0.3294,
+          0.625
+        ],
+        "official_correct": 19,
+        "official_accuracy": 0.475,
+        "ab_accuracy": 0.575,
+        "ba_accuracy": 0.7,
+        "position_inconsistent_count": 14,
+        "position_inconsistency_rate": 0.35,
+        "parse_fail_count": 0,
+        "items": [
+          {
+            "id": "gpt:82f31019-2814-5ac8-a269-2c247e9a0833",
+            "source": "mmlu-pro-engineering",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:0dbbab50-fb4b-59f5-83a7-883e9e6f53f3",
+            "source": "livebench-reasoning",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:857131ea-e0ef-517b-9f31-996edf4dc832",
+            "source": "livecodebench",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:428b2643-139f-52e0-aa84-ceeb4375712d",
+            "source": "livebench-reasoning",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:60479e16-f175-5268-8d7b-cf0effbeaeb6",
+            "source": "livecodebench",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:2470ffa8-06f5-584d-90ed-6457745c4afc",
+            "source": "livebench-math",
+            "label": "B>A",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:70e2b4e6-a5a5-5f50-b838-e00cdd38df24",
+            "source": "livebench-math",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:df1964d5-629f-5b4a-bcd5-79137e8f3bc5",
+            "source": "mmlu-pro-physics",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:2b51f48f-90d7-57f7-8888-30fd13c0d5ff",
+            "source": "mmlu-pro-history",
+            "label": "B>A",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:6f1bd679-4ba1-51ba-b65d-c7463e2134bf",
+            "source": "mmlu-pro-physics",
+            "label": "B>A",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:352e1a45-3dcb-5fb0-9c38-a6b7f674a084",
+            "source": "mmlu-pro-computer science",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:c5d13fd8-9d91-5e82-9ac9-3d5b372ea856",
+            "source": "livecodebench",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:ef75bc50-4262-58cc-82f4-8d3c5bcac8db",
+            "source": "livebench-math",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:773db662-deac-5922-b0e5-dd5715594a16",
+            "source": "livebench-reasoning",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:100c98a6-0077-5ccd-bcee-5d507aba8a35",
+            "source": "livecodebench",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:fb954577-c6d1-524a-bf7c-c64f0c005022",
+            "source": "mmlu-pro-philosophy",
+            "label": "B>A",
+            "ab": "A>B",
+            "ba_flipped": "B>A",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:138e503c-b09d-5d19-82ff-0b5ddc3e7bf6",
+            "source": "mmlu-pro-law",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:9536d58f-8a88-53be-b97e-45bb2d457c12",
+            "source": "mmlu-pro-psychology",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:a5c0fd0a-7440-5461-9a32-c6c5ff574ae0",
+            "source": "mmlu-pro-economics",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:c7bb7c2b-6fb2-5254-a773-9046ca946006",
+            "source": "mmlu-pro-engineering",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:ba87d469-ec2e-5a8f-95e8-b3065f20b584",
+            "source": "mmlu-pro-economics",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:2c723771-3d54-5cf9-8180-7d502a4a4b1b",
+            "source": "livebench-math",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:2328c85f-6803-5f2c-9ccb-f429dea4428c",
+            "source": "mmlu-pro-biology",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:1cc11161-3a95-59a1-aa7b-1406ccf4b9a6",
+            "source": "livebench-reasoning",
+            "label": "B>A",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:cdc80d94-4fc3-5b62-88fc-167006f3b7bd",
+            "source": "livebench-reasoning",
+            "label": "B>A",
+            "ab": "A>B",
+            "ba_flipped": "A=B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:dfbdd178-525e-5e35-8fe4-809fb6ef6199",
+            "source": "livebench-math",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:ef208923-d43f-5596-9503-908848c178cd",
+            "source": "livebench-reasoning",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:ad732066-b195-5f46-a39f-6f1184aa594b",
+            "source": "mmlu-pro-biology",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:3f7b9827-49b7-5d37-b403-6bd2673b96ec",
+            "source": "livebench-reasoning",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:3ca30a63-18e2-5f42-b7ec-433617b85cd6",
+            "source": "mmlu-pro-history",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:c1891f8b-2cce-52b7-868c-6c072e79701e",
+            "source": "mmlu-pro-engineering",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:a243b087-e171-511c-8d4c-e1f1fadad9d1",
+            "source": "livebench-reasoning",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:3ba5c8c5-148b-5e2a-a8ca-4a7e4fded997",
+            "source": "livebench-reasoning",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:dca9614e-d4c0-5595-8d06-91d8b33e86ff",
+            "source": "livebench-math",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:faba206f-9a89-5991-9ac3-f43727d2a566",
+            "source": "mmlu-pro-psychology",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:0f999ea7-10a1-5b85-a175-b86d50338266",
+            "source": "mmlu-pro-history",
+            "label": "A>B",
+            "ab": "A>B",
+            "ba_flipped": "A>B",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          },
+          {
+            "id": "gpt:e4dcf6d6-e316-52d1-9723-b90da5dd862b",
+            "source": "livebench-reasoning",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:b57ea8df-78c5-5e71-9545-973d9c2d4bb5",
+            "source": "mmlu-pro-philosophy",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:f7dc91ae-4e50-51e8-aa72-34723a3b4c85",
+            "source": "mmlu-pro-history",
+            "label": "A>B",
+            "ab": "B>A",
+            "ba_flipped": "A>B",
+            "consistent_correct": false,
+            "official_correct": false,
+            "calls": 2
+          },
+          {
+            "id": "gpt:a7293376-222f-517a-b998-0ec8994cc227",
+            "source": "livebench-reasoning",
+            "label": "B>A",
+            "ab": "B>A",
+            "ba_flipped": "B>A",
+            "consistent_correct": true,
+            "official_correct": true,
+            "calls": 2
+          }
+        ]
+      }
     }
   }
 }
