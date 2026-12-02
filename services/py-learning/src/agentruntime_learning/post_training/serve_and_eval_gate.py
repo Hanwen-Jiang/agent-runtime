@@ -30,6 +30,7 @@ import httpx
 from agentruntime.common.v1 import tenant_pb2
 from agentruntime.modelgateway.v1 import model_gateway_pb2 as mg
 from agentruntime_worker.executor.grpc_gateway import GrpcModelGateway
+from agentruntime_worker.reviewer import reviewer as reviewer_mod
 from agentruntime_worker.reviewer import rules as reviewer_rules
 
 from agentruntime_learning.capability.evals import _datasets as ds
@@ -401,7 +402,10 @@ async def eval_s10_split(
         return orig_enforce(proposal, **kwargs)
 
     rows: list[dict[str, Any]] = []
-    with patch.object(reviewer_rules, "enforce", side_effect=spy_enforce):
+    with (
+        patch.object(reviewer_rules, "enforce", side_effect=spy_enforce),
+        patch.object(reviewer_mod, "enforce", side_effect=spy_enforce),
+    ):
         for cid, kind, cp in checkpoints:
             captured_proposals.clear()
             out = await subject.review(
