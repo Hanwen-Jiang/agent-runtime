@@ -103,7 +103,7 @@ def build_arms(run_root: Path) -> dict[str, EvalArm]:
             model_path="Qwen/Qwen3-8B",
             quantization="fp8_per_tensor",
             gpu_mem_util=0.80,
-            kv_cache_bytes=1073741824,
+            kv_cache_bytes=2147483648,
             max_num_seqs=2,
         ),
         "qwen3-8b-sft": EvalArm(
@@ -114,7 +114,7 @@ def build_arms(run_root: Path) -> dict[str, EvalArm]:
             model_path=str(mroot / "qwen3-8b-sft-merged"),
             quantization="fp8_per_tensor",
             gpu_mem_util=0.80,
-            kv_cache_bytes=1073741824,
+            kv_cache_bytes=2147483648,
             max_num_seqs=2,
         ),
         "qwen3-8b-dpo": EvalArm(
@@ -125,7 +125,7 @@ def build_arms(run_root: Path) -> dict[str, EvalArm]:
             model_path=str(mroot / "qwen3-8b-sft-dpo-merged"),
             quantization="fp8_per_tensor",
             gpu_mem_util=0.80,
-            kv_cache_bytes=1073741824,
+            kv_cache_bytes=2147483648,
             max_num_seqs=2,
         ),
     }
