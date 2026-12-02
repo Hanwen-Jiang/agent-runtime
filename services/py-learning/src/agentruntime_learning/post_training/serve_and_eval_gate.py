@@ -346,6 +346,19 @@ def start_vllm_server(arm: EvalArm, *, port: int, log_path: Path) -> tuple[subpr
     env["TOKENIZERS_PARALLELISM"] = "false"
     env["PYTHONUNBUFFERED"] = "1"
 
+    model_dir = Path(arm.model_path)
+    if model_dir.is_dir():
+        t_prewarm = time.monotonic()
+        total_bytes = 0
+        for shard in sorted(model_dir.glob("*.safetensors")):
+            with shard.open("rb") as fp:
+                while chunk := fp.read(16 * 1024 * 1024):
+                    total_bytes += len(chunk)
+        print(
+            f"[prewarm:{arm.arm_id}] read {total_bytes / (1024**3):.2f} GiB in {time.monotonic() - t_prewarm:.1f}s",
+            flush=True,
+        )
+
     log_fp = log_path.open("w", encoding="utf-8")
     proc = subprocess.Popen(
         cmd,
