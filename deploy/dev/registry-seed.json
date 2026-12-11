@@ -594,16 +594,16 @@
           "stream"
         ],
         "cost": {
-          "in_per_m": 2.0,
-          "out_per_m": 10.0,
-          "cache_read_per_m": 0.1
+          "in_per_m": 4.0,
+          "out_per_m": 20.0,
+          "cache_read_per_m": 0.2
         },
         "constraints": {
           "context_window": 1048576,
           "max_output": 32768
         },
         "freshness": {
-          "price_at": "2026-11-03"
+          "price_at": "2026-12-11"
         },
         "released_at": "2026-10-13",
         "capability_scores": [
@@ -860,7 +860,8 @@
             "source": "capmatrix:bfcl-v4@2026-11-04:n=100,r=1:run=round1:evidence=91310748430d5e42a7131e33372d97568b84a63bb2bc87053f147e9348eb5572",
             "at": "2026-11-04"
           }
-        ]
+        ],
+        "availability": false
       }
     },
     {
@@ -1129,16 +1130,16 @@
           "stream"
         ],
         "cost": {
-          "in_per_m": 0.15,
-          "out_per_m": 0.47,
-          "cache_read_per_m": 0.016
+          "in_per_m": 0.113,
+          "out_per_m": 0.382,
+          "cache_read_per_m": 0.014
         },
         "constraints": {
           "context_window": 1000000,
           "max_output": 131072
         },
         "freshness": {
-          "price_at": "2026-11-03"
+          "price_at": "2026-12-11"
         },
         "released_at": "2026-08-26"
       }
@@ -1170,16 +1171,16 @@
           "stream"
         ],
         "cost": {
-          "in_per_m": 2.0,
-          "out_per_m": 10.0,
-          "cache_read_per_m": 0.1
+          "in_per_m": 4.0,
+          "out_per_m": 20.0,
+          "cache_read_per_m": 0.2
         },
         "constraints": {
           "context_window": 1048576,
           "max_output": 32768
         },
         "freshness": {
-          "price_at": "2026-11-23"
+          "price_at": "2026-12-11"
         },
         "released_at": "2026-11-10"
       }
@@ -1411,18 +1412,59 @@
           "stream"
         ],
         "cost": {
-          "in_per_m": 1.5,
-          "out_per_m": 4.5,
-          "cache_read_per_m": 0.075
+          "in_per_m": 1.413,
+          "out_per_m": 4.24,
+          "cache_read_per_m": 0.071
         },
         "constraints": {
           "context_window": 1000000,
           "max_output": 262144
         },
         "freshness": {
-          "price_at": "2026-11-28"
+          "price_at": "2026-12-11"
         },
         "released_at": "2026-11-16"
+      }
+    },
+    {
+      "kind": "model_profile",
+      "name": "a6api/glm-5.4@2026-12",
+      "document": {
+        "id": "a6api/glm-5.4@2026-12",
+        "vendor": "zhipuai",
+        "model": "glm-5.4",
+        "class": "strong",
+        "tiers": [
+          {
+            "name": "medium",
+            "effort": "medium",
+            "thinking_budget": 8192
+          },
+          {
+            "name": "high",
+            "effort": "high",
+            "thinking_budget": 32768
+          }
+        ],
+        "capabilities": [
+          "generate",
+          "structured",
+          "tools",
+          "stream"
+        ],
+        "cost": {
+          "in_per_m": 1.19516,
+          "out_per_m": 4.18306,
+          "cache_read_per_m": 0.29879
+        },
+        "constraints": {
+          "context_window": 1000000,
+          "max_output": 131072
+        },
+        "freshness": {
+          "price_at": "2026-12-11"
+        },
+        "released_at": "2026-11-23"
       }
     },
     {
