@@ -137,21 +137,24 @@ async def attach(ops: Any, inp: Any, args: dict[str, Any]) -> dict[str, Any]:
         if any(e.name.casefold() == target.casefold() for e in items):
             raise ConflictError("repo_path_conflict", "目标目录已经存在")
         # Check known usage before cloning; verify the complete layout before keeping it.
-        manifest = await lease.box.manifest(lease.env_id)
-        if limits.max_bytes and sum(e.size for e in manifest if e.type == "file") >= limits.max_bytes:
-            raise DeniedError("max_bytes", "工作区大小达到上限")
+        if items and limits.max_bytes:
+            manifest = await lease.box.manifest(lease.env_id)
+            if sum(e.size for e in manifest if e.type == "file") >= limits.max_bytes:
+                raise DeniedError("max_bytes", "工作区大小达到上限")
         moved = False
         try:
             await lease.box.exec(lease.env_id, ["rm", "-rf", "--", staging], timeout=ops.git_timeout)
             if _SHA.fullmatch(ref):
-                await ops._git(lease, ["init", "--quiet", "-b", "main", staging], what="初始化仓库")
+                await ops._git(lease, ["init", "--quiet", "--template=", "-b", "main", staging], what="初始化仓库")
                 await ops._git(lease, ["-C", staging, "fetch", "--quiet", "--no-tags", "--", remote.url, ref], credential=credential, what="获取仓库")
                 await ops._git(lease, ["-C", staging, "checkout", "--quiet", "--detach", "FETCH_HEAD"], what="检出仓库")
             else:
-                await ops._git(lease, ["clone", "--quiet", *(["--branch", ref] if ref else []), "--", remote.url, staging], credential=credential, what="挂载仓库")
-            manifest = await lease.box.manifest(lease.env_id)
-            if limits.max_bytes and sum(e.size for e in manifest if e.type == "file") > limits.max_bytes:
-                raise DeniedError("max_bytes", "仓库加入后超过工作区大小上限")
+                await ops._git(lease, ["clone", "--quiet", "--template=", *(["--branch", ref] if ref else []), "--", remote.url, staging], credential=credential, what="挂载仓库")
+            await ops._git_directories(lease, staging)
+            if limits.max_bytes:
+                manifest = await lease.box.manifest(lease.env_id)
+                if sum(e.size for e in manifest if e.type == "file") > limits.max_bytes:
+                    raise DeniedError("max_bytes", "仓库加入后超过工作区大小上限")
             moved_result = await lease.box.exec(lease.env_id, ["mv", "--", staging, target], timeout=ops.git_timeout)
             if moved_result.exit_code != 0:
                 raise ConflictError("repo_path_conflict", "无法安装仓库目录")

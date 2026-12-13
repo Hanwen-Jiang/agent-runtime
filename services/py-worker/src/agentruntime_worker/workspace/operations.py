@@ -420,14 +420,16 @@ class WorkspaceOperations:
                 async with self._lease(inp, writable=True, remote=remote) as lease:
                     if commit and remote is not None:
                         # 之后的提交（例如上游的修复）不进工作区，远端的分支与标签也不取；HEAD 分离在这个提交上。
-                        await self._git(lease, ["init", "--quiet", "-b", "main"], what="初始化")
+                        await self._git(lease, ["init", "--quiet", "--template=", "-b", "main"], what="初始化")
                         await self._git(lease, ["fetch", "--quiet", "--no-tags", "--", remote.url, commit], credential=credential, what="取提交")
                         await self._git(lease, ["checkout", "--quiet", "--detach", "FETCH_HEAD"], what="检出")
                     elif remote is not None:
-                        argv = ["clone", "--quiet", *(["--branch", ref] if ref else []), "--", remote.url, "."]
+                        argv = ["clone", "--quiet", "--template=", *(["--branch", ref] if ref else []), "--", remote.url, "."]
                         await self._git(lease, argv, credential=credential, what="克隆")
                     elif layout == "root":
-                        await self._git(lease, ["init", "--quiet", "-b", "main"], what="初始化")
+                        await self._git(lease, ["init", "--quiet", "--template=", "-b", "main"], what="初始化")
+                    if layout == "root":
+                        await self._git_directories(lease, ".")
                     if files:
                         await self._write_and_commit(lease, files, author, cloned=remote is not None)
                     head, branch = (await self._head(lease), await self._branch(lease)) if layout == "root" else ("", "")
@@ -446,6 +448,15 @@ class WorkspaceOperations:
         result = await multirepo.workspace(self, owner, ws)
         result["branch"] = branch
         return {"workspace": result}
+
+    async def _git_directories(self, lease: Lease, root: str) -> None:
+        """新仓库不复制 Git 安装包自带的示例钩子和说明文件，保留用户可写的标准目录。"""
+        with timing.phase("command"):
+            result = await lease.box.exec(
+                lease.env_id, ["mkdir", "-p", "--", f"{root}/.git/info", f"{root}/.git/hooks"], timeout=self.git_timeout,
+            )
+        if result.timed_out or result.exit_code:
+            raise TransientError("git_init_failed", "无法准备 Git 工作目录")
 
     async def _write_and_commit(self, lease: Lease, files: list[tuple[str, str]], author: tuple[str, str], *, cloned: bool) -> None:
         """写入建工作区时给的文件并提交：空工作区是初始提交；克隆之后另做一次提交（同名的覆盖）。
