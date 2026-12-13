@@ -1,7 +1,7 @@
 """工作区的记录与存档（设计书改动稿 W2；D-06c，docs/plan/workspace-layer.md 第 2、3 节）。
 
 把工作区搬进搬出环境（存档：从环境导出 tar、按 sha256 存块、写清单；恢复：拼 tar、导入、逐项核对）在 Sandbox Service 里
-（SBX-01，services/go-sandbox-service 的 internal/archive，存储格式不变）。Worker 这边只留读写记录与 ObjectStore 里的元数据：
+（SBX-01，services/go-sandbox-service 的 internal/archive，存储格式不变）。Worker 管理记录、复制快照和部署时核准的初始文件：
 
 - 存储格式：块在 ObjectStore 租户作用域的 workspaces/<ws>/blobs/<sha256>，清单在 workspaces/<ws>/snapshots/<id>.json，
   快照表记一行；只留最近 keep 份，没人引用的块删掉。
@@ -13,6 +13,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import contextlib
 import hashlib
 import json
@@ -20,9 +21,9 @@ import re
 import secrets
 import tempfile
 from collections.abc import Awaitable, Callable, Mapping
-from dataclasses import dataclass, fields
+from dataclasses import dataclass, fields, replace
 from datetime import datetime
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 from agentruntime_core.dev._common import PLATFORM_ID
@@ -323,8 +324,8 @@ class WorkspaceArchiver:
                 )
         return record
 
-    async def release_empty_copy(self, owner: str, reservation: WorkspaceRecord) -> bool:
-        """未发布快照的复制失败时，只撤回本次预留的空行。对象存储故障时也能重试。
+    async def release_empty_reservation(self, owner: str, reservation: WorkspaceRecord) -> bool:
+        """未发布快照的创建失败时，只撤回本次预留的空行。对象存储故障时也能重试。
 
         复制使用源工作区的块；没有新快照时不需要列举或清理源块。已落盘的副本仍走完整删除流程。
         """
@@ -516,6 +517,71 @@ class WorkspaceArchiver:
             if record is None or record.state == "deleted":
                 await self._delete_blobs(owner, source, keep=await self._shared(owner, source))
 
+    async def seed_snapshot(
+        self, owner: str, reservation: WorkspaceRecord, files: dict[str, bytes], head: str, *, max_bytes: int,
+    ) -> WorkspaceRecord:
+        """从部署时核准的初始树发布普通 v1 快照。块、清单和记录全部归目标租户与工作区。"""
+        size = sum(len(data) for data in files.values())
+        if size > max_bytes:
+            raise InvalidError("too_large", f"工作区超过上限 {max_bytes} 字节")
+        ws = reservation.workspace_id
+        dirs = {".git/hooks", ".git/info", ".git/objects/info", ".git/objects/pack", ".git/refs/tags"}
+        blobs: dict[str, bytes] = {}
+        entries: list[FileEntry] = []
+        for path, data in files.items():
+            dirs.update(str(parent) for parent in PurePosixPath(path).parents if str(parent) != ".")
+            sha = hashlib.sha256(data).hexdigest()
+            blobs[sha] = data
+            entries.append(FileEntry(path=path, type="file", mode=0o444 if path.startswith(".git/objects/") else 0o644,
+                                     size=len(data), sha256=sha))
+        entries.extend(FileEntry(path=path, type="dir", mode=0o755) for path in dirs)
+        entries.sort(key=lambda e: e.path)
+        bucket = self._bucket(owner)
+        slots = asyncio.Semaphore(12)
+        written: list[str] = []
+
+        async def store(sha: str, data: bytes) -> None:
+            async with slots:
+                key = blob_key(ws, sha)
+                try:
+                    info = await bucket.put(key, data, if_absent=True)
+                except ConflictError as err:
+                    # A deleted baseline may still own blocks used by a copy.
+                    # Never overwrite them or include them in failure cleanup.
+                    if err.code != "already_exists":
+                        raise
+                    if (await bucket.get(key)).data != data:
+                        raise TransientError("workspace_restore_mismatch", "初始工作区的块与清单不符") from None
+                    return
+                written.append(key)
+                if info.sha256 != sha or info.size != len(data):
+                    raise TransientError("workspace_restore_mismatch", "初始工作区的块与清单不符")
+                timing.add_bytes("object_store", "out", len(data))
+
+        # Wait for every in-flight write before invoking failure cleanup.
+        writes = await asyncio.gather(*(store(sha, data) for sha, data in blobs.items()), return_exceptions=True)
+        for result in writes:
+            if isinstance(result, BaseException):
+                await asyncio.gather(*(bucket.delete(key) for key in written), return_exceptions=True)
+                raise result
+        now, sid = iso(self._clock()), new_snapshot_id()
+        snap = Snapshot(snapshot_id=sid, workspace_id=ws, manifest_key=manifest_key(ws, sid), created_at=now,
+                        seq=1, files=len(files), size_bytes=size, new_blobs=len(written))
+        doc = {"version": 1, "workspace_id": ws, "snapshot_id": sid, "created_at": now, "entries": [e.as_dict() for e in entries]}
+        try:
+            await self._publish_snapshot(owner, snap, doc, head=head, reservation=reservation)
+        except Exception:
+            # A commit can succeed even if the database response is lost.
+            # Only remove objects when this reservation is still unpublished.
+            current = await self.get(owner, ws)
+            if current is not None and current.created_at == reservation.created_at:
+                if current.snapshot_id == sid and current.head == head:
+                    return current
+                if current.state == "active" and not current.snapshot_id:
+                    await asyncio.gather(*(bucket.delete(key) for key in [*written, snap.manifest_key]), return_exceptions=True)
+            raise
+        return replace(reservation, updated_at=now, head=head, snapshot_id=sid, size_bytes=size, files=len(files))
+
     async def copy_snapshot(self, owner: str, source: str, workspace_id: str, *, max_bytes: int) -> tuple[Snapshot, str, str] | None:
         """复制工作区（N-10）：新工作区的快照引用源工作区最近一份快照的清单与块，不搬内容、不起环境；之后改了的文件才写进
         新工作区自己的块。源工作区还没有快照时 None（调用方照旧在环境里复制）。返回（快照，HEAD，分支）。"""
@@ -556,17 +622,31 @@ class WorkspaceArchiver:
 
         # 所有源数据先读完并核验。此后才发布副本，避免 HEAD 读取失败时留下半个工作区。
         head, branch = await git_head(read)
-        await bucket.put(snap.manifest_key, json.dumps(doc, ensure_ascii=False, separators=(",", ":")).encode(), content_type="application/json")
+        await self._publish_snapshot(owner, snap, doc)
+        return snap, head, branch
+
+    async def _publish_snapshot(
+        self, owner: str, snap: Snapshot, doc: dict[str, Any], *, head: str = "", reservation: WorkspaceRecord | None = None,
+    ) -> None:
+        body = json.dumps(doc, ensure_ascii=False, separators=(",", ":")).encode()
+        await self._bucket(owner).put(snap.manifest_key, body, content_type="application/json")
+        timing.add_bytes("object_store", "out", len(body))
         async with self._db(owner).transaction() as tx:
             await tx.execute(
                 f"INSERT INTO workspace_snapshots ({', '.join(_SNAP_COLUMNS)}) VALUES ({', '.join(f'${i}' for i in range(1, len(_SNAP_COLUMNS) + 1))})",
                 [getattr(snap, c) for c in _SNAP_COLUMNS],
             )
-            await tx.execute(
-                "UPDATE workspaces SET snapshot_id = $1, size_bytes = $2, files = $3, updated_at = $4 WHERE workspace_id = $5",
-                (snapshot_id, snap.size_bytes, snap.files, now, workspace_id),
-            )
-        return snap, head, branch
+            values = (snap.snapshot_id, snap.size_bytes, snap.files, snap.created_at, snap.workspace_id)
+            assignments = "UPDATE workspaces SET snapshot_id = $1, size_bytes = $2, files = $3, updated_at = $4"
+            if reservation is None:
+                await tx.execute(assignments + " WHERE workspace_id = $5", values)
+            else:
+                changed = await tx.execute(
+                    assignments + ", head = $6 WHERE workspace_id = $5 AND state = 'active' AND created_at = $7 AND snapshot_id = ''",
+                    (*values, head, reservation.created_at),
+                )
+                if changed != 1:
+                    raise ConflictError("workspace_exists", "初始工作区的预留状态已变更")
 
     async def delete(self, owner: str, workspace_id: str) -> bool:
         """删掉工作区的存档（块、清单）与快照，行记为 deleted；返回删除前是否存在。别的工作区复制来的快照还引用的块先留着

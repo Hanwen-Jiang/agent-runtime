@@ -69,6 +69,7 @@ from agentruntime_worker.sandbox.times import iso
 from agentruntime_worker.workspace import timing, multirepo, async_results
 from agentruntime_worker.workspace.archive import WorkspaceRecord
 from agentruntime_worker.workspace.copy import copy_working_copy
+from agentruntime_worker.workspace.seed import SeedTemplate
 
 log = logging.getLogger(__name__)
 
@@ -249,12 +250,14 @@ class WorkspaceOperations:
         grants: GrantStore | None = None,
         policies: TenantPolicies | None = None,
         workspace_root: Path | None = None,
+        seed_template: SeedTemplate | None = None,
     ) -> None:
         self.broker = broker
         self.grants = grants
         self.policies = policies or TenantPolicies(None)
         # Worker 挂着工作区卷时的根（挂卷模式下复制工作区直接在卷上做）；没挂时 None。
         self.workspace_root = workspace_root
+        self.seed_template = seed_template
         self._secret = secret
         self.runtime = runtime
         self.allow_local_remotes = allow_local_remotes
@@ -401,8 +404,32 @@ class WorkspaceOperations:
             if origin.layout != layout:
                 raise ConflictError("layout_mismatch", "复制的工作区布局必须相同")
         limits = (await self.policies.policy_for(owner)).workspace
+        template = self.seed_template
+        use_seed = (
+            template is not None and layout == "root" and bool(files)
+            and not (url or source or ref or environment or inp.sealed_credential)
+            and template.matches(files, author)
+        )
+        if use_seed:
+            summary = await self._broker.describe(owner)
+            use_seed = summary.archive_mode
+            if use_seed:
+                # Enforce the tighter bound if the policy caches are briefly out of sync.
+                limits = replace(limits, max_bytes=min(limits.max_bytes, summary.workspace_max_bytes),
+                                 max_workspaces=min(limits.max_workspaces, summary.max_workspaces))
         reservation = await self._archiver.ensure(owner, ws, limits, repo_url=url or (origin.repo_url if origin else ""), exclusive=True)
+        prepared = None
         try:
+            if template is not None and use_seed:
+                prepared = template.materialize(files, author, reservation.created_at)
+            if prepared is not None:
+                # Only advertise the HEAD and snapshot once all objects are durable.
+                contents, head = prepared
+                if (meter := timing.current()) is not None:
+                    meter.labels.update({"workspace.mode": "archive", "workspace.initialization": "seed"})
+                with timing.phase("archive"):
+                    record = await self._archiver.seed_snapshot(owner, reservation, contents, head, max_bytes=limits.max_bytes)
+                return {"workspace": workspace_dict(record, branch="main")}
             await self._archiver.update(owner, ws, layout=layout)
             if environment is not None:
                 await self._archiver.set_environment(owner, ws, environment, owner_user=inp.requested_by or inp.tenant.user_id)
@@ -436,12 +463,18 @@ class WorkspaceOperations:
             if head:
                 await self._archiver.update(owner, ws, head=head)
         except BaseException:
+            if prepared is not None:
+                # No VM or mount exists for a seed. Do not destroy a different
+                # incarnation of this ID or a snapshot already committed by it.
+                with contextlib.suppress(ProviderError):
+                    await self._archiver.release_empty_reservation(owner, reservation)
+                raise
             # 没建成：撤掉这一行（与挂卷时克隆了一半的目录），应用可以用同一个名字再建。
             with contextlib.suppress(ProviderError):
                 await self._broker.destroy_workspace(owner, ws)
             with contextlib.suppress(ProviderError):
                 # 源快照读取失败时，对象存储的 list 往往也会失败。空副本只需撤回本次预留。
-                if origin is None or not await self._archiver.release_empty_copy(owner, reservation):
+                if origin is None or not await self._archiver.release_empty_reservation(owner, reservation):
                     await self._archiver.delete(owner, ws)
             self._remove_host_dir(owner, ws)
             raise

@@ -84,6 +84,8 @@ ENV_EGRESS_GATEWAY_URL = "AR_EGRESS_GATEWAY_URL"
 ENV_PREVIEW_DOMAIN = "AR_PREVIEW_DOMAIN"
 # Workspace API 收本地的远端（file://），只给测试与开发用（D-06）；生产只收 https。
 ENV_WORKSPACE_ALLOW_LOCAL_REMOTES = "AR_WORKSPACE_ALLOW_LOCAL_REMOTES"
+# 由 scripts/prepare_workspace_seed.py 生成，仅用于完全匹配的公开初始文件。
+ENV_WORKSPACE_SEED = "AR_WORKSPACE_SEED"
 
 
 @dataclass(frozen=True)
@@ -149,6 +151,7 @@ class WorkerConfig:
     egress_gateway_url: str = ""
     preview_domain: str = ""
     workspace_allow_local_remotes: bool = False
+    workspace_seed: str = field(default="", repr=False)
     judge: str = ""
     judge_url: str = "https://api.typesafe.ai"
     judge_model: str = "jev-latest"
@@ -271,6 +274,7 @@ class WorkerConfig:
             egress_gateway_url=env.get(ENV_EGRESS_GATEWAY_URL, "").strip(),
             preview_domain=env.get(ENV_PREVIEW_DOMAIN, "").strip(),
             workspace_allow_local_remotes=local_remotes == "1",
+            workspace_seed=env.get(ENV_WORKSPACE_SEED, "").strip(),
         )
 
     def store_paths(self, root: Path) -> tuple[Path, Path]:

@@ -48,6 +48,7 @@ from agentruntime_worker.tools.platform import CONTEXT_READ, PlatformToolsConfig
 from agentruntime_worker.tools.skills import TaskSkillPins, register_skill_tools
 from agentruntime_worker.workspace.archive import WorkspaceArchiver
 from agentruntime_worker.workspace.operations import CREDENTIAL_SECRET, WorkspaceOperations
+from agentruntime_worker.workspace.seed import SeedTemplate
 
 __all__ = [
     "CONTEXT_READ", "DevCatalog", "ToolCatalog", "context_objects", "dev_tools", "latest", "latest_spec", "mcp_leases", "mcp_tool_names", "sandbox_broker",
@@ -164,6 +165,7 @@ def workspace_operations(config: WorkerConfig) -> WorkspaceOperations | None:
         broker, secret=lambda: _platform_secret(config, CREDENTIAL_SECRET), runtime=config.sandbox_runtime,
         allow_local_remotes=config.workspace_allow_local_remotes, telemetry=worker_telemetry(),
         grants=GrantStore(_relational(config)), policies=tenant_policies(config), workspace_root=config.tool_workspace_root,
+        seed_template=SeedTemplate.load(config.workspace_seed),
     )
 
 
