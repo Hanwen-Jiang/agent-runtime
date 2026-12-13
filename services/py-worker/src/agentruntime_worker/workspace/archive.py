@@ -311,17 +311,27 @@ class WorkspaceArchiver:
                 raise DeniedError("workspace_quota_exceeded", f"同时最多 {limits.max_workspaces} 个工作区，先删掉不用的")
             record = WorkspaceRecord(workspace_id=workspace_id, state="active", created_at=now, updated_at=now, repo_url=repo_url)
             if row:
-                await tx.execute(
+                changed = await tx.execute(
                     "UPDATE workspaces SET state = 'active', repo_url = $1, head = '', snapshot_id = '', size_bytes = 0, files = 0, "
                     "created_at = $2, updated_at = $2, deleted_at = '', environment_id = '', environment = '', environment_owner = '', "
-                    "environment_deleted_at = '', environment_secrets = '', layout = 'root' WHERE workspace_id = $3",
+                    "environment_deleted_at = '', environment_secrets = '', layout = 'root' WHERE workspace_id = $3 AND state = 'deleted'",
                     (repo_url, now, workspace_id),
                 )
             else:
-                await tx.execute(
-                    f"INSERT INTO workspaces ({', '.join(_WS_COLUMNS)}) VALUES ({', '.join(f'${i}' for i in range(1, len(_WS_COLUMNS) + 1))})",
+                changed = await tx.execute(
+                    f"INSERT INTO workspaces ({', '.join(_WS_COLUMNS)}) VALUES ({', '.join(f'${i}' for i in range(1, len(_WS_COLUMNS) + 1))}) "
+                    "ON CONFLICT (workspace_id) DO NOTHING",
                     [getattr(record, c) for c in _WS_COLUMNS],
                 )
+            if changed != 1:
+                # A different creator won the insert or reclaimed the same deleted ID.
+                # This caller does not own a reservation and must never clean it up.
+                if exclusive:
+                    raise ConflictError("workspace_exists", f"已经有工作区 {workspace_id}")
+                current = await tx.query_one(f"SELECT {', '.join(_WS_COLUMNS)} FROM workspaces WHERE workspace_id = $1", (workspace_id,))
+                if not current or current["state"] == "deleted":
+                    raise TransientError("workspace_not_ready", "工作区状态已变更，稍后再试")
+                return WorkspaceRecord.from_row(current)
         return record
 
     async def release_empty_reservation(self, owner: str, reservation: WorkspaceRecord) -> bool:
