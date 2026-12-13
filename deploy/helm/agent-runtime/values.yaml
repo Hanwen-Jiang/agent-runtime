@@ -322,6 +322,9 @@ sandboxService:
     limits: {cpu: "2", memory: 1Gi}
 
 worker:
+  # 公开示例的 Git 索引与文件摘要。用 --set-file worker.workspaceSeed=<prepare_workspace_seed.py 输出文件>。
+  # 仅 workspace 队列读取。留空时所有初始文件仍经沙箱执行 git init。
+  workspaceSeed: ""
   # Context Builder 的有效长度与转存门槛（token）；空表示用 Worker 的默认值（32000、2000）。
   contextEffectiveTokens: ""
   contextOffloadTokens: ""

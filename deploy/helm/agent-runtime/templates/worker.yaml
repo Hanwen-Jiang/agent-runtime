@@ -34,6 +34,10 @@ spec:
           imagePullPolicy: {{ $.Values.image.pullPolicy }}
           args: ["-m", "agentruntime_worker", "--queues", {{ $pool | quote }}]
           env:
+            {{- if and (eq $pool "workspace") $.Values.worker.workspaceSeed }}
+            - name: AR_WORKSPACE_SEED
+              value: {{ $.Values.worker.workspaceSeed | trim | quote }}
+            {{- end }}
             {{- if $.Values.fileIntelligence.enabled }}
             - name: AR_FILE_INTERNAL_TOKEN
               valueFrom:
