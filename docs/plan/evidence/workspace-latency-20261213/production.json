@@ -37,6 +37,20 @@
     "worker": "main-af645329",
     "node": "ar-node-1",
     "started_utc": "2026-12-13T01:03:21Z",
+    "create_root_trace_ms": {
+      "acquire": 869,
+      "command": 187,
+      "release": 67046,
+      "other": 111,
+      "total": 68212
+    },
+    "create_root_ledger_utc": {
+      "env_created": "2026-12-13T01:03:21.335726Z",
+      "env_ready": "2026-12-13T01:03:22.097778Z",
+      "snapshot_timestamp": "2026-12-13T01:04:23.876542Z",
+      "env_destroyed": "2026-12-13T01:04:29.288519Z",
+      "new_blobs": 27
+    },
     "ms": {
       "create_root": 68216,
       "copy_root": 12472,
@@ -61,6 +75,20 @@
     "worker": "main-a644190f",
     "node": "ar-node-1",
     "started_utc": "2026-12-13T01:30:31Z",
+    "create_root_trace_ms": {
+      "acquire": 1260,
+      "command": 272,
+      "release": 34392,
+      "other": 471,
+      "total": 36395
+    },
+    "create_root_ledger_utc": {
+      "env_created": "2026-12-13T01:30:31.823748Z",
+      "env_ready": "2026-12-13T01:30:32.767952Z",
+      "snapshot_timestamp": "2026-12-13T01:31:02.208545Z",
+      "env_destroyed": "2026-12-13T01:31:07.199812Z",
+      "new_blobs": 12
+    },
     "ms": {
       "create_root": 36398,
       "copy_root": 6605,

@@ -21,6 +21,22 @@
 
 每臂只有一个观测点，有缓存、网络、调度和时序差异。不能把这组对比当成生产 P50、P95 或全体新账号的提速保证。创建两个文件仍需约 36 秒，首个真实远程仓库的克隆耗时未测。
 
+### 36 秒花在哪里
+
+回查同两次操作的 Tempo `runtime.workspace_op` 和 PostgreSQL 记录，没有新增运行。[原始分段](production.json)中的 `create_root_trace_ms` 是 Worker 内部计时，`ms.create_root` 是外部调用计时。测试输入是 README.md 与 demo.py，和网页 CI 示例同走写入初始文件的路径，内容不同。
+
+| Worker 阶段 | 旧版 | 新版 |
+|---|---:|---:|
+| 借环境 | 0.869 s | 1.260 s |
+| 写文件与 Git 命令 | 0.187 s | 0.272 s |
+| 归还环境 | 67.046 s | 34.392 s |
+| 其他 | 0.111 s | 0.471 s |
+| 总计 | 68.212 s | 36.395 s |
+
+各阶段单独取整到毫秒。新版归还占 94.5%。[Worker](../../../../services/py-worker/src/agentruntime_worker/workspace/operations.py) 在返回创建结果前等待 Release。[Sandbox Service](../../../../services/go-sandbox-service/internal/broker/archive_lease.go) 对一次性可写环境先保存快照，再销毁。首次快照由 27 个新数据块减到 12 个。即使内容很小，也有块存在性检查、写入、核验、发布清单和清理工作。部分请求并行，不能按块数乘以一次请求时间。
+
+按数据库的 `tenant_id`、`workspace_id`、`env_ref` 对齐可写环境与快照。新版从环境就绪到取快照时间戳为 29.441 秒，从该时间戳到销毁为 4.991 秒。[快照代码](../../../../services/go-sandbox-service/internal/archive/archive.go) 在处理块之后、写清单之前取时间戳。前段也含命令，后段也含写清单、记账和清理。该追踪没有细分的子 span，不能将 34.392 秒全部计为上传或 VM 销毁。这两段和 Worker 分段重叠，不可相加。
+
 ## 本地对照
 
 同一台 macOS arm64 机器，Go 1.26.1、Python 3.13.14、PostgreSQL 17.10、Temporal CLI 1.9.1、Rust sandbox-agent、local + archive，模型 mock、决策 stub。每个版本独立启动整套服务，每次使用 10 个新租户。一个本地单文件裸仓，每次建 multi、列空仓、挂仓、列仓、复制、建单文件 root、复制和回读。独立检验仓库记录、HEAD 和文件。各段是同步 Workspace API 请求用时中位数，单位 ms。
