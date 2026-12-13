@@ -323,6 +323,24 @@ class WorkspaceArchiver:
                 )
         return record
 
+    async def release_empty_copy(self, owner: str, reservation: WorkspaceRecord) -> bool:
+        """未发布快照的复制失败时，只撤回本次预留的空行。对象存储故障时也能重试。
+
+        复制使用源工作区的块；没有新快照时不需要列举或清理源块。已落盘的副本仍走完整删除流程。
+        """
+        now = iso(self._clock())
+        async with self._db(owner).transaction() as tx:
+            changed = await tx.execute(
+                """UPDATE workspaces SET state = 'deleted', updated_at = $1, deleted_at = $1,
+                          environment = '', environment_id = '', environment_owner = '', environment_secrets = ''
+                   WHERE workspace_id = $2 AND created_at = $3 AND state = 'active'
+                     AND snapshot_id = '' AND head = '' AND files = 0 AND size_bytes = 0
+                     AND NOT EXISTS (SELECT 1 FROM workspace_snapshots WHERE workspace_id = $2 AND deleted_at = '')
+                     AND NOT EXISTS (SELECT 1 FROM workspace_repos WHERE workspace_id = $2)""",
+                (now, reservation.workspace_id, reservation.created_at),
+            )
+        return changed == 1
+
     async def update(self, owner: str, workspace_id: str, **values: Any) -> None:
         """改工作区的 head、repo_url 等（Workspace API 的操作之后）。"""
         allowed = {"head", "repo_url", "layout"}
@@ -506,16 +524,6 @@ class WorkspaceArchiver:
             "entries": [e.as_dict() for e in sorted(entries, key=lambda e: e.path)], "blob_workspaces": dict(sorted(located.items())),
         }
         bucket = self._bucket(owner)
-        await bucket.put(snap.manifest_key, json.dumps(doc, ensure_ascii=False, separators=(",", ":")).encode(), content_type="application/json")
-        async with self._db(owner).transaction() as tx:
-            await tx.execute(
-                f"INSERT INTO workspace_snapshots ({', '.join(_SNAP_COLUMNS)}) VALUES ({', '.join(f'${i}' for i in range(1, len(_SNAP_COLUMNS) + 1))})",
-                [getattr(snap, c) for c in _SNAP_COLUMNS],
-            )
-            await tx.execute(
-                "UPDATE workspaces SET snapshot_id = $1, size_bytes = $2, files = $3, updated_at = $4 WHERE workspace_id = $5",
-                (snapshot_id, snap.size_bytes, snap.files, now, workspace_id),
-            )
         by_path = {e.path: e for e in entries}
 
         async def read(path: str) -> bytes | None:
@@ -533,7 +541,18 @@ class WorkspaceArchiver:
                 raise TransientError("workspace_restore_mismatch", "复制快照的完整文件与清单不符")
             return data
 
+        # 所有源数据先读完并核验。此后才发布副本，避免 HEAD 读取失败时留下半个工作区。
         head, branch = await git_head(read)
+        await bucket.put(snap.manifest_key, json.dumps(doc, ensure_ascii=False, separators=(",", ":")).encode(), content_type="application/json")
+        async with self._db(owner).transaction() as tx:
+            await tx.execute(
+                f"INSERT INTO workspace_snapshots ({', '.join(_SNAP_COLUMNS)}) VALUES ({', '.join(f'${i}' for i in range(1, len(_SNAP_COLUMNS) + 1))})",
+                [getattr(snap, c) for c in _SNAP_COLUMNS],
+            )
+            await tx.execute(
+                "UPDATE workspaces SET snapshot_id = $1, size_bytes = $2, files = $3, updated_at = $4 WHERE workspace_id = $5",
+                (snapshot_id, snap.size_bytes, snap.files, now, workspace_id),
+            )
         return snap, head, branch
 
     async def delete(self, owner: str, workspace_id: str) -> bool:

@@ -401,7 +401,7 @@ class WorkspaceOperations:
             if origin.layout != layout:
                 raise ConflictError("layout_mismatch", "复制的工作区布局必须相同")
         limits = (await self.policies.policy_for(owner)).workspace
-        await self._archiver.ensure(owner, ws, limits, repo_url=url or (origin.repo_url if origin else ""), exclusive=True)
+        reservation = await self._archiver.ensure(owner, ws, limits, repo_url=url or (origin.repo_url if origin else ""), exclusive=True)
         try:
             await self._archiver.update(owner, ws, layout=layout)
             if environment is not None:
@@ -431,7 +431,9 @@ class WorkspaceOperations:
             with contextlib.suppress(ProviderError):
                 await self._broker.destroy_workspace(owner, ws)
             with contextlib.suppress(ProviderError):
-                await self._archiver.delete(owner, ws)
+                # 源快照读取失败时，对象存储的 list 往往也会失败。空副本只需撤回本次预留。
+                if origin is None or not await self._archiver.release_empty_copy(owner, reservation):
+                    await self._archiver.delete(owner, ws)
             self._remove_host_dir(owner, ws)
             raise
         record = await self._archiver.get(owner, ws)
