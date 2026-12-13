@@ -455,8 +455,9 @@ class Stack:
         # 存档模式只在 --sandbox local 时（宿主机与 Docker 的 shell_run 直接用 workspaces/ 下的目录）。
         mode = self.options.get("workspace", "mount") if self.options.get("sandbox") == "local" else "mount"
         backend = {"kind": "local", "isolation": "none", "workspace": mode}
-        # Firecracker 只登记、不启用（D-19；实现在 D-20）。
+        # 只登记、不启用。Registry 也校验停用项的必填字段，本地栈不会连接这个占位地址。
         firecracker = {"kind": "firecracker", "isolation": "microvm", "workspace": "archive", "enabled": False,
+                       "manager_url": "http://127.0.0.1:1",
                        "capabilities": ["snapshot", "block_attach", "vsock"]}
         self.sandbox_backends_file.write_text(json.dumps({"default": "local", "backends": {"local": backend, "firecracker": firecracker}}), "utf-8")
         for caller in ("worker", "task-service"):
