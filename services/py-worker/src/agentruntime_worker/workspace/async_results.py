@@ -4,12 +4,12 @@ The execution remains a Temporal workflow. This record survives history retentio
 and is also the retry cache; it is never populated from an unvalidated client result.
 """
 from __future__ import annotations
-import json
 from typing import Any
 from google.protobuf import json_format, struct_pb2
 from agentruntime.workflow.v1 import workspace_pb2 as flow
 from agentruntime.workspace.v1 import workspace_pb2 as api
 from agentruntime_core.errors import TransientError
+from agentruntime_core.providers.relational_store import Transaction
 
 RESPONSES = {
     flow.WORKSPACE_OPERATION_CREATE: api.CreateWorkspaceResponse,
@@ -43,6 +43,13 @@ async def cached(ops: Any, inp: Any) -> Any | None:
 async def save(ops: Any, inp: Any, result: Any) -> Any:
     if not enabled(inp):
         return result
+    async with ops._archiver._db(inp.tenant.tenant_id).transaction() as tx:
+        await save_in_transaction(tx, inp, result)
+    return result
+
+
+async def save_in_transaction(tx: Transaction, inp: Any, result: Any) -> None:
+    """Store the same filtered response when a creation can commit its result atomically."""
     envelope = api.GetWorkspaceOperationResponse(operation_id=inp.operation_id)
     if result.HasField("error"):
         envelope.status = api.WORKSPACE_OPERATION_STATUS_FAILED
@@ -52,9 +59,7 @@ async def save(ops: Any, inp: Any, result: Any) -> Any:
         envelope.status = api.WORKSPACE_OPERATION_STATUS_COMPLETED
         envelope.result.CopyFrom(json_format.ParseDict(json_format.MessageToDict(public), struct_pb2.Struct()))
     raw = json_format.MessageToJson(envelope)
-    async with ops._archiver._db(inp.tenant.tenant_id).transaction() as tx:
-        changed = await tx.execute("UPDATE workspace_operations SET result = $1 WHERE operation_id = $2 AND requested_by = $3 AND workspace_id = $4",
-                                   (raw, inp.operation_id, inp.requested_by, inp.workspace_id))
+    changed = await tx.execute("UPDATE workspace_operations SET result = $1 WHERE operation_id = $2 AND requested_by = $3 AND workspace_id = $4",
+                               (raw, inp.operation_id, inp.requested_by, inp.workspace_id))
     if not changed:
         raise TransientError("workspace_operation_unregistered", "异步操作登记暂时不可用")
-    return result

@@ -39,6 +39,7 @@ from agentruntime_core.providers.relational_store import (
     Migration,
     RelationalStore,
     RelationalStoreProvider,
+    Transaction,
 )
 from agentruntime_core.providers.sandbox import FileEntry
 from agentruntime_core.tenancy import TenantContext
@@ -204,6 +205,9 @@ class WorkspaceRecord:
     @classmethod
     def from_row(cls, row: Mapping[str, Any]) -> WorkspaceRecord:
         return cls(**{f.name: row[f.name] for f in fields(cls) if f.name in row})
+
+
+OnSeedPublished = Callable[[Transaction, WorkspaceRecord], Awaitable[None]]
 
 
 @dataclass(frozen=True)
@@ -529,6 +533,7 @@ class WorkspaceArchiver:
 
     async def seed_snapshot(
         self, owner: str, reservation: WorkspaceRecord, files: dict[str, bytes], head: str, *, max_bytes: int,
+        on_published: OnSeedPublished | None = None,
     ) -> WorkspaceRecord:
         """从部署时核准的初始树发布普通 v1 快照。块、清单和记录全部归目标租户与工作区。"""
         size = sum(len(data) for data in files.values())
@@ -578,8 +583,9 @@ class WorkspaceArchiver:
         snap = Snapshot(snapshot_id=sid, workspace_id=ws, manifest_key=manifest_key(ws, sid), created_at=now,
                         seq=1, files=len(files), size_bytes=size, new_blobs=len(written))
         doc = {"version": 1, "workspace_id": ws, "snapshot_id": sid, "created_at": now, "entries": [e.as_dict() for e in entries]}
+        record = replace(reservation, updated_at=now, head=head, snapshot_id=sid, size_bytes=size, files=len(files))
         try:
-            await self._publish_snapshot(owner, snap, doc, head=head, reservation=reservation)
+            await self._publish_snapshot(owner, snap, doc, initial=record, on_published=on_published)
         except Exception:
             # A commit can succeed even if the database response is lost.
             # Only remove objects when this reservation is still unpublished.
@@ -590,7 +596,7 @@ class WorkspaceArchiver:
                 if current.state == "active" and not current.snapshot_id:
                     await asyncio.gather(*(bucket.delete(key) for key in [*written, snap.manifest_key]), return_exceptions=True)
             raise
-        return replace(reservation, updated_at=now, head=head, snapshot_id=sid, size_bytes=size, files=len(files))
+        return record
 
     async def copy_snapshot(self, owner: str, source: str, workspace_id: str, *, max_bytes: int) -> tuple[Snapshot, str, str] | None:
         """复制工作区（N-10）：新工作区的快照引用源工作区最近一份快照的清单与块，不搬内容、不起环境；之后改了的文件才写进
@@ -636,7 +642,8 @@ class WorkspaceArchiver:
         return snap, head, branch
 
     async def _publish_snapshot(
-        self, owner: str, snap: Snapshot, doc: dict[str, Any], *, head: str = "", reservation: WorkspaceRecord | None = None,
+        self, owner: str, snap: Snapshot, doc: dict[str, Any], *, initial: WorkspaceRecord | None = None,
+        on_published: OnSeedPublished | None = None,
     ) -> None:
         body = json.dumps(doc, ensure_ascii=False, separators=(",", ":")).encode()
         await self._bucket(owner).put(snap.manifest_key, body, content_type="application/json")
@@ -648,15 +655,17 @@ class WorkspaceArchiver:
             )
             values = (snap.snapshot_id, snap.size_bytes, snap.files, snap.created_at, snap.workspace_id)
             assignments = "UPDATE workspaces SET snapshot_id = $1, size_bytes = $2, files = $3, updated_at = $4"
-            if reservation is None:
+            if initial is None:
                 await tx.execute(assignments + " WHERE workspace_id = $5", values)
             else:
                 changed = await tx.execute(
                     assignments + ", head = $6 WHERE workspace_id = $5 AND state = 'active' AND created_at = $7 AND snapshot_id = ''",
-                    (*values, head, reservation.created_at),
+                    (*values, initial.head, initial.created_at),
                 )
                 if changed != 1:
                     raise ConflictError("workspace_exists", "初始工作区的预留状态已变更")
+                if on_published is not None:
+                    await on_published(tx, initial)
 
     async def delete(self, owner: str, workspace_id: str) -> bool:
         """删掉工作区的存档（块、清单）与快照，行记为 deleted；返回删除前是否存在。别的工作区复制来的快照还引用的块先留着

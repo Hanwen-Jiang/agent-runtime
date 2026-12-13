@@ -45,6 +45,23 @@ class SeedTemplate:
             header = b"DIRC\0\0\0\2" + len(files).to_bytes(4, "big")
             if not index.startswith(header) or hashlib.sha1(index[:-20]).digest() != index[-20:]:
                 raise ValueError
+            # A valid index from a different release can have the same count
+            # and a valid checksum. Verify the v2 entries against the pinned
+            # tree, not just the outer checksum. No extended flags or subtrees.
+            offset = len(header)
+            entries = bytearray()
+            for name in sorted(files):
+                path = name.encode("ascii")
+                entry = index[offset : offset + 63 + len(path)]
+                if entry[24:28] != (0o100644).to_bytes(4, "big") or entry[60:] != len(path).to_bytes(2, "big") + path + b"\0":
+                    raise ValueError
+                entries.extend(b"100644 " + path + b"\0" + entry[40:60])
+                offset += (len(entry) + 7) & ~7
+            if hashlib.sha1(f"tree {len(entries)}\0".encode() + entries).hexdigest() != tree:
+                raise ValueError
+            cached_tree = f"\0{len(files)} 0\n".encode() + bytes.fromhex(tree)
+            if index[offset:-20] not in (b"", b"TREE" + len(cached_tree).to_bytes(4, "big") + cached_tree):
+                raise ValueError
             return cls(files, tree, index)
         except (KeyError, TypeError, ValueError):
             logging.getLogger(__name__).warning("Invalid workspace seed, using sandbox initialization")

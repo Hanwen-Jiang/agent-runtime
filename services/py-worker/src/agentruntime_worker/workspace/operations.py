@@ -54,6 +54,7 @@ from agentruntime.common.v1 import error_pb2
 from agentruntime.workflow.v1 import workspace_pb2
 from agentruntime_core.dev._common import PLATFORM_ID
 from agentruntime_core.errors import ConflictError, DeniedError, InvalidError, NotFoundError, ProviderError, TransientError
+from agentruntime_core.providers.relational_store import Transaction
 from agentruntime_core.providers.sandbox import ExecResult, SandboxSpec
 from agentruntime_core.providers.telemetry import TelemetryProvider
 from agentruntime_core.sealing import open_sealed
@@ -416,7 +417,7 @@ class WorkspaceOperations:
             if use_seed:
                 # Enforce the tighter bound if the policy caches are briefly out of sync.
                 limits = replace(limits, max_bytes=min(limits.max_bytes, summary.workspace_max_bytes),
-                                 max_workspaces=min(limits.max_workspaces, summary.max_workspaces))
+                                 max_workspaces=min(limits.max_workspaces, summary.max_workspaces or limits.max_workspaces))
         reservation = await self._archiver.ensure(owner, ws, limits, repo_url=url or (origin.repo_url if origin else ""), exclusive=True)
         prepared = None
         try:
@@ -425,10 +426,19 @@ class WorkspaceOperations:
             if prepared is not None:
                 # Only advertise the HEAD and snapshot once all objects are durable.
                 contents, head = prepared
+                # A lost Activity acknowledgement must not turn a completed
+                # sample into workspace_exists on the next attempt.
+                async def remember(tx: Transaction, initial: WorkspaceRecord) -> None:
+                    result = workspace_pb2.WorkspaceOperationResult(result=struct({"workspace": workspace_dict(initial, branch="main")}))
+                    await async_results.save_in_transaction(tx, inp, result)
+
                 if (meter := timing.current()) is not None:
                     meter.labels.update({"workspace.mode": "archive", "workspace.initialization": "seed"})
                 with timing.phase("archive"):
-                    record = await self._archiver.seed_snapshot(owner, reservation, contents, head, max_bytes=limits.max_bytes)
+                    record = await self._archiver.seed_snapshot(
+                        owner, reservation, contents, head, max_bytes=limits.max_bytes,
+                        on_published=remember if async_results.enabled(inp) else None,
+                    )
                 return {"workspace": workspace_dict(record, branch="main")}
             await self._archiver.update(owner, ws, layout=layout)
             if environment is not None:
