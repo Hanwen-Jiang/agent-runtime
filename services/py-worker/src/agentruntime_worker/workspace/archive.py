@@ -423,6 +423,19 @@ class WorkspaceArchiver:
 
     # --- 快照 ---
 
+    async def can_copy_snapshot(self, owner: str, workspace_id: str) -> bool:
+        """只读检查已发布的基线。与 Sandbox Service 的 WritableHolders 使用相同的占用条件。"""
+        await self.migrate()
+        async with self._db(owner).transaction(read_only=True) as tx:
+            row = await tx.query_one(
+                """SELECT snapshot_id FROM workspaces
+                   WHERE workspace_id = $1 AND state = 'active' AND snapshot_id <> ''
+                     AND NOT EXISTS (SELECT 1 FROM sandbox_envs WHERE workspace_id = $1
+                                     AND writable = 1 AND state IN ('creating', 'ready'))""",
+                (workspace_id,),
+            )
+        return row is not None
+
     async def latest(self, owner: str, workspace_id: str) -> Snapshot | None:
         await self.migrate()
         async with self._db(owner).transaction(read_only=True) as tx:

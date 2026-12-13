@@ -410,6 +410,12 @@ class WorkspaceOperations:
                 head, branch = await self._copy(inp, source, max_bytes=limits.max_bytes)
                 if layout == "multi":
                     await multirepo.copy_metadata(self, owner, source, ws)
+            elif layout == "multi" and environment is None and await self._broker.archive_mode_for(owner):
+                # 空容器没有 Git 根、文件或初始化脚本。存档模式原生支持尚无快照的空工作区，
+                # 第一次 AttachRepo 再借环境。挂卷仍由 Sandbox Service 建目录。
+                head, branch = "", ""
+                if (meter := timing.current()) is not None:
+                    meter.labels["workspace.mode"] = "archive"
             else:
                 async with self._lease(inp, writable=True, remote=remote) as lease:
                     if commit and remote is not None:
@@ -424,8 +430,9 @@ class WorkspaceOperations:
                         await self._git(lease, ["init", "--quiet", "-b", "main"], what="初始化")
                     if files:
                         await self._write_and_commit(lease, files, author, cloned=remote is not None)
-                    head, branch = await self._head(lease), await self._branch(lease)
-            await self._archiver.update(owner, ws, head=head)
+                    head, branch = (await self._head(lease), await self._branch(lease)) if layout == "root" else ("", "")
+            if head:
+                await self._archiver.update(owner, ws, head=head)
         except BaseException:
             # 没建成：撤掉这一行（与挂卷时克隆了一半的目录），应用可以用同一个名字再建。
             with contextlib.suppress(ProviderError):
@@ -436,8 +443,6 @@ class WorkspaceOperations:
                     await self._archiver.delete(owner, ws)
             self._remove_host_dir(owner, ws)
             raise
-        record = await self._archiver.get(owner, ws)
-        assert record is not None
         result = await multirepo.workspace(self, owner, ws)
         result["branch"] = branch
         return {"workspace": result}
@@ -465,9 +470,14 @@ class WorkspaceOperations:
         报 workspace_empty_after_copy，由 create 撤掉这一行与环境。源的文件数取源的只读环境里的清单（存档记录的 files 连 .git 一起数，不能用）。
         """
         owner = inp.tenant.tenant_id
-        await self._current(owner, source)
         # N-10：不经环境复制整个仓库。存档模式引用源的快照（块不搬）；挂卷时在卷上复制，.git/objects 用硬链接。
         if await self._broker.archive_mode_for(owner):
+            # 刚建好的基线通常只有快照，不必为了检查写入而启动并立即销毁一个只读环境。
+            # 有可写环境时仍由服务核对 busy、存入未提交的改动，再取最新快照。
+            if not await self._archiver.can_copy_snapshot(owner, source):
+                await self._current(owner, source)
+            elif (meter := timing.current()) is not None:
+                meter.labels["workspace.mode"] = "archive"
             copied = await self._archiver.copy_snapshot(owner, source, inp.workspace_id, max_bytes=max_bytes)
             if copied is not None:
                 return copied[1], copied[2]
