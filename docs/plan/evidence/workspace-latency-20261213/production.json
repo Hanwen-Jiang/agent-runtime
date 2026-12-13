@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-13",
+  "time_zone": "UTC",
+  "scope": "Isolated, disposable workspace health tenant. Deployed Worker operations invoked directly, through the configured Sandbox Service, PostgreSQL and ObjectStore. No model or Git provider calls.",
+  "route": {
+    "policy_version": 6,
+    "preferred": "firecracker-node2",
+    "fallback": [
+      "firecracker",
+      "cloudflare"
+    ],
+    "min_isolation": "microvm",
+    "workspace": "archive"
+  },
+  "workload": {
+    "files": [
+      {
+        "path": "README.md",
+        "content": "workspace check\n"
+      },
+      {
+        "path": "demo.py",
+        "content": "x=1\n"
+      }
+    ],
+    "order": [
+      "create root from files",
+      "copy root",
+      "read demo.py from copy",
+      "create empty multi",
+      "delete multi",
+      "delete copy",
+      "delete source"
+    ]
+  },
+  "before": {
+    "worker": "main-af645329",
+    "node": "ar-node-1",
+    "started_utc": "2026-12-13T01:03:21Z",
+    "ms": {
+      "create_root": 68216,
+      "copy_root": 12472,
+      "read_file": 7820,
+      "empty_multi": 5181,
+      "delete_multi": 6297,
+      "delete_copy": 6747,
+      "delete_source": 94026
+    },
+    "initial_multi_snapshot": true,
+    "db_root_files": 28,
+    "db_root_bytes": 24836,
+    "checks": {
+      "same_head": true,
+      "same_file_count": true,
+      "content_matches": true
+    },
+    "leases": 5,
+    "notes": "The first standalone probe did not explicitly close both database pools. Process-shutdown warnings followed the completed operations. The second probe closed both pools."
+  },
+  "after": {
+    "worker": "main-a644190f",
+    "node": "ar-node-1",
+    "started_utc": "2026-12-13T01:30:31Z",
+    "ms": {
+      "create_root": 36398,
+      "copy_root": 6605,
+      "read_file": 5801,
+      "empty_multi": 173,
+      "delete_multi": 982,
+      "delete_copy": 6313,
+      "delete_source": 43178
+    },
+    "initial_multi_snapshot": false,
+    "db_root_files": 13,
+    "db_root_bytes": 1010,
+    "checks": {
+      "same_head": true,
+      "same_file_count": true,
+      "content_matches": true
+    },
+    "leases": 3
+  },
+  "cleanup": {
+    "workspaces_created": 6,
+    "active_workspaces": 0,
+    "active_sandboxes": 0
+  },
+  "storage_read_checks": {
+    "operation": "GET a reserved nonexistent key using the normal application provider, expect NotFound",
+    "before_reschedule": {
+      "ar-node-1": {
+        "expected": 2,
+        "failed": 0,
+        "ms": [
+          2338,
+          2222
+        ]
+      },
+      "ar-node-2": {
+        "expected": 0,
+        "failed": 4,
+        "error": "object_store_unavailable",
+        "ms": [
+          5191,
+          5018,
+          5137,
+          5015
+        ]
+      }
+    },
+    "after_final_release": {
+      "ar-node-1": {
+        "expected": 6,
+        "failed": 0,
+        "ms": [
+          623,
+          519,
+          610,
+          1866,
+          1946,
+          2094
+        ]
+      }
+    }
+  },
+  "release": {
+    "task_service": "main-956ded1c",
+    "workspace_pool": "main-a644190f",
+    "coding_web": "ws-4960ad5-b63e779",
+    "assets_version": "13e2ae1cf2fa",
+    "workspace_pool_ready": 3,
+    "task_service_ready": 1,
+    "coding_web_ready": 1,
+    "web_sha256": "1ca1c567c47eb50d1d9d54d966884b65d83dd4fc5d4951a9397e726f76528997",
+    "sandbox_backends_config_version_before_and_after": "7502223",
+    "unchanged_deployment_generations": {
+      "sandbox_service": 9,
+      "egress_gateway": 4,
+      "fc_manager_node2": 1
+    }
+  }
+}

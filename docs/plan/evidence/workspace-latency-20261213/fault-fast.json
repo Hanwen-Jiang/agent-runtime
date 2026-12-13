@@ -1,0 +1,47 @@
+[
+  {
+    "stage": "manifest",
+    "attempts": [
+      "object_store_unavailable",
+      "ok"
+    ],
+    "after_error": "deleted",
+    "final": "active",
+    "head_matches": true
+  },
+  {
+    "stage": "head",
+    "attempts": [
+      "object_store_unavailable",
+      "ok"
+    ],
+    "after_error": "deleted",
+    "final": "active",
+    "head_matches": true
+  },
+  {
+    "stage": "put",
+    "attempts": [
+      "object_store_unavailable",
+      "ok"
+    ],
+    "after_error": "deleted",
+    "final": "active",
+    "head_matches": true
+  },
+  {
+    "stage": "persistent",
+    "attempts": [
+      "object_store_unavailable",
+      "object_store_unavailable",
+      "object_store_unavailable"
+    ],
+    "after_error": "deleted",
+    "final": "deleted",
+    "head_matches": false
+  },
+  {
+    "existing_id": "workspace_exists",
+    "source_unchanged": true
+  }
+]
