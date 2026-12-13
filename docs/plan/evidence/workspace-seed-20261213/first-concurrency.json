@@ -1,0 +1,237 @@
+{
+  "rows": [
+    {
+      "pair": 0,
+      "seed": false,
+      "ms": 82.67,
+      "copy_ms": 5.72,
+      "leases": 1,
+      "files": 13.0,
+      "bytes": 3459,
+      "copy_matches": true,
+      "contents_match": true
+    },
+    {
+      "pair": 0,
+      "seed": true,
+      "ms": 6.69,
+      "copy_ms": 4.46,
+      "leases": 0,
+      "files": 13.0,
+      "bytes": 3402,
+      "copy_matches": true,
+      "contents_match": true
+    },
+    {
+      "pair": 1,
+      "seed": true,
+      "ms": 5.63,
+      "copy_ms": 4.55,
+      "leases": 0,
+      "files": 13.0,
+      "bytes": 3402,
+      "copy_matches": true,
+      "contents_match": true
+    },
+    {
+      "pair": 1,
+      "seed": false,
+      "ms": 74.96,
+      "copy_ms": 5.07,
+      "leases": 1,
+      "files": 13.0,
+      "bytes": 3459,
+      "copy_matches": true,
+      "contents_match": true
+    },
+    {
+      "pair": 2,
+      "seed": false,
+      "ms": 76.03,
+      "copy_ms": 4.9,
+      "leases": 1,
+      "files": 13.0,
+      "bytes": 3459,
+      "copy_matches": true,
+      "contents_match": true
+    },
+    {
+      "pair": 2,
+      "seed": true,
+      "ms": 5.34,
+      "copy_ms": 4.34,
+      "leases": 0,
+      "files": 13.0,
+      "bytes": 3402,
+      "copy_matches": true,
+      "contents_match": true
+    },
+    {
+      "pair": 3,
+      "seed": true,
+      "ms": 5.78,
+      "copy_ms": 4.38,
+      "leases": 0,
+      "files": 13.0,
+      "bytes": 3402,
+      "copy_matches": true,
+      "contents_match": true
+    },
+    {
+      "pair": 3,
+      "seed": false,
+      "ms": 75.82,
+      "copy_ms": 4.77,
+      "leases": 1,
+      "files": 13.0,
+      "bytes": 3459,
+      "copy_matches": true,
+      "contents_match": true
+    },
+    {
+      "pair": 4,
+      "seed": false,
+      "ms": 73.84,
+      "copy_ms": 4.82,
+      "leases": 1,
+      "files": 13.0,
+      "bytes": 3459,
+      "copy_matches": true,
+      "contents_match": true
+    },
+    {
+      "pair": 4,
+      "seed": true,
+      "ms": 5.34,
+      "copy_ms": 4.36,
+      "leases": 0,
+      "files": 13.0,
+      "bytes": 3402,
+      "copy_matches": true,
+      "contents_match": true
+    },
+    {
+      "pair": 5,
+      "seed": true,
+      "ms": 5.73,
+      "copy_ms": 4.35,
+      "leases": 0,
+      "files": 13.0,
+      "bytes": 3402,
+      "copy_matches": true,
+      "contents_match": true
+    },
+    {
+      "pair": 5,
+      "seed": false,
+      "ms": 74.23,
+      "copy_ms": 4.56,
+      "leases": 1,
+      "files": 13.0,
+      "bytes": 3459,
+      "copy_matches": true,
+      "contents_match": true
+    },
+    {
+      "pair": 6,
+      "seed": false,
+      "ms": 76.75,
+      "copy_ms": 4.67,
+      "leases": 1,
+      "files": 13.0,
+      "bytes": 3459,
+      "copy_matches": true,
+      "contents_match": true
+    },
+    {
+      "pair": 6,
+      "seed": true,
+      "ms": 5.74,
+      "copy_ms": 4.27,
+      "leases": 0,
+      "files": 13.0,
+      "bytes": 3402,
+      "copy_matches": true,
+      "contents_match": true
+    },
+    {
+      "pair": 7,
+      "seed": true,
+      "ms": 5.82,
+      "copy_ms": 4.98,
+      "leases": 0,
+      "files": 13.0,
+      "bytes": 3402,
+      "copy_matches": true,
+      "contents_match": true
+    },
+    {
+      "pair": 7,
+      "seed": false,
+      "ms": 75.93,
+      "copy_ms": 4.75,
+      "leases": 1,
+      "files": 13.0,
+      "bytes": 3459,
+      "copy_matches": true,
+      "contents_match": true
+    },
+    {
+      "pair": 8,
+      "seed": false,
+      "ms": 77.11,
+      "copy_ms": 4.52,
+      "leases": 1,
+      "files": 13.0,
+      "bytes": 3459,
+      "copy_matches": true,
+      "contents_match": true
+    },
+    {
+      "pair": 8,
+      "seed": true,
+      "ms": 6.06,
+      "copy_ms": 4.17,
+      "leases": 0,
+      "files": 13.0,
+      "bytes": 3402,
+      "copy_matches": true,
+      "contents_match": true
+    },
+    {
+      "pair": 9,
+      "seed": true,
+      "ms": 5.83,
+      "copy_ms": 4.24,
+      "leases": 0,
+      "files": 13.0,
+      "bytes": 3402,
+      "copy_matches": true,
+      "contents_match": true
+    },
+    {
+      "pair": 9,
+      "seed": false,
+      "ms": 74.54,
+      "copy_ms": 4.57,
+      "leases": 1,
+      "files": 13.0,
+      "bytes": 3459,
+      "copy_matches": true,
+      "contents_match": true
+    }
+  ],
+  "concurrent_results": [
+    "unique_violation",
+    "workspace_exists",
+    "ok",
+    "workspace_exists",
+    "workspace_exists",
+    "workspace_exists"
+  ],
+  "concurrent_snapshots": 1,
+  "p50_ms": {
+    "baseline": 75.875,
+    "seed": 5.76
+  }
+}

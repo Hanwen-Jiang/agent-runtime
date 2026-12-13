@@ -1,0 +1,26 @@
+create 13.0 3402 main 0 {'workspace.mode': 'archive', 'workspace.initialization': 'seed'} {'workspace.ms.archive': 4, 'workspace.ms.other': 59, 'workspace.ms.total': 63, 'worker.bytes.object_store_out': 6095}
+copy 13.0 True
+git fsck 0 ''
+git status 0 ''
+git write-tree 0 'beca562394124e7f938ce0cb716ff8d2c0ddacc8\n'
+unmodified sample 1 ----------------
+Ran 5 tests in 0.001s
+
+FAILED (failures=3)
+
+restore, edit, commit, archive ok
+tenants, independent authors, duplicate rejected
+modified input fell back
+failed seed releases reservation before retry
+partial blob and manifest failures leave no published record or stray blocks
+unusual author uses normal Git
+deletion and name reuse preserve existing copy
+size quota enforced before publication
+mount still uses sandbox
+Invalid workspace seed, using sandbox initialization
+Invalid workspace seed, using sandbox initialization
+Invalid workspace seed, using sandbox initialization
+Invalid workspace seed, using sandbox initialization
+Invalid workspace seed, using sandbox initialization
+Invalid workspace seed, using sandbox initialization
+missing, malformed or mismatched index disabled

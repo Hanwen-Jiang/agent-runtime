@@ -1,0 +1,444 @@
+{
+  "date": "2026-12-13",
+  "scope": "Isolated fresh test tenants with the actual public ci_rounding files. No model, OAuth, personal account or user workspace involved.",
+  "before_ref": "a644190f",
+  "canary_ref": "a4b64817",
+  "deployed_ref": "0a296378",
+  "seed_tree": "beca562394124e7f938ce0cb716ff8d2c0ddacc8",
+  "direct_worker": [
+    {
+      "active_after": 0,
+      "author_ok": true,
+      "base_bytes": 3413,
+      "base_files": 13.0,
+      "clean_diff": true,
+      "content_matches": [
+        true,
+        true
+      ],
+      "create_base": [
+        {
+          "backend": "firecracker-node2",
+          "mode": "archive",
+          "ms": 32312,
+          "phases": {
+            "acquire": 1051,
+            "command": 86,
+            "release": 30955
+          }
+        }
+      ],
+      "create_copy": [
+        {
+          "backend": null,
+          "mode": "archive",
+          "ms": 3023,
+          "phases": {}
+        }
+      ],
+      "delete_base": [
+        {
+          "backend": null,
+          "mode": null,
+          "ms": 17012,
+          "phases": {}
+        }
+      ],
+      "delete_copy": [
+        {
+          "backend": null,
+          "mode": null,
+          "ms": 2623,
+          "phases": {}
+        }
+      ],
+      "diff_copy": [
+        {
+          "backend": "firecracker-node2",
+          "mode": "archive",
+          "ms": 3723,
+          "phases": {
+            "acquire": 2639,
+            "command": 125,
+            "release": 950
+          }
+        }
+      ],
+      "inputs": {
+        "pricing.py": "d858062b889453b14c39bdcf18a6e843cc9e7b96528a501b180e4e4982ff26dd",
+        "test_pricing.py": "9a266f7a94aa388a539dbd751406e50dbe427c5d271be11dfb0e65a293667a92"
+      },
+      "log_copy": [
+        {
+          "backend": "firecracker-node2",
+          "mode": "archive",
+          "ms": 3648,
+          "phases": {
+            "acquire": 2677,
+            "command": 19,
+            "release": 944
+          }
+        }
+      ],
+      "new_snapshot": true,
+      "read_file_copy": [
+        {
+          "ms": 3865
+        },
+        {
+          "ms": 4223
+        }
+      ],
+      "same_branch": true,
+      "same_file_count": true,
+      "same_head": true,
+      "variant": "baseline",
+      "base_seeded": false
+    },
+    {
+      "active_after": 0,
+      "author_ok": true,
+      "base_bytes": 3402,
+      "base_files": 13.0,
+      "base_seeded": true,
+      "clean_diff": true,
+      "content_matches": [
+        true,
+        true
+      ],
+      "create_base": [
+        {
+          "backend": null,
+          "mode": "archive",
+          "ms": 1808,
+          "phases": {
+            "archive": 1683
+          }
+        }
+      ],
+      "create_copy": [
+        {
+          "backend": null,
+          "mode": "archive",
+          "ms": 3020,
+          "phases": {}
+        }
+      ],
+      "delete_base": [
+        {
+          "backend": null,
+          "mode": null,
+          "ms": 18942,
+          "phases": {}
+        }
+      ],
+      "delete_copy": [
+        {
+          "backend": null,
+          "mode": null,
+          "ms": 2903,
+          "phases": {}
+        }
+      ],
+      "diff_copy": [
+        {
+          "backend": "firecracker-node2",
+          "mode": "archive",
+          "ms": 3859,
+          "phases": {
+            "acquire": 2644,
+            "command": 122,
+            "release": 1085
+          }
+        }
+      ],
+      "inputs": {
+        "pricing.py": "d858062b889453b14c39bdcf18a6e843cc9e7b96528a501b180e4e4982ff26dd",
+        "test_pricing.py": "9a266f7a94aa388a539dbd751406e50dbe427c5d271be11dfb0e65a293667a92"
+      },
+      "log_copy": [
+        {
+          "backend": "firecracker-node2",
+          "mode": "archive",
+          "ms": 7180,
+          "phases": {
+            "acquire": 6359,
+            "command": 51,
+            "release": 762
+          }
+        }
+      ],
+      "new_snapshot": true,
+      "read_file_copy": [
+        {
+          "backend": "firecracker-node2",
+          "mode": "archive",
+          "ms": 3692,
+          "phases": {
+            "acquire": 2872,
+            "command": 6,
+            "release": 809
+          }
+        },
+        {
+          "backend": "firecracker-node2",
+          "mode": "archive",
+          "ms": 3643,
+          "phases": {
+            "acquire": 2642,
+            "command": 26,
+            "release": 968
+          }
+        }
+      ],
+      "same_branch": true,
+      "same_file_count": true,
+      "same_head": true,
+      "variant": "canary"
+    },
+    {
+      "active_after": 0,
+      "author_ok": true,
+      "base_bytes": 3402,
+      "base_files": 13.0,
+      "base_seeded": true,
+      "clean_diff": true,
+      "content_matches": [
+        true,
+        true
+      ],
+      "create_base": [
+        {
+          "backend": null,
+          "mode": "archive",
+          "ms": 2227,
+          "phases": {
+            "archive": 2066
+          }
+        }
+      ],
+      "create_copy": [
+        {
+          "backend": null,
+          "mode": "archive",
+          "ms": 3535,
+          "phases": {}
+        }
+      ],
+      "delete_base": [
+        {
+          "backend": null,
+          "mode": null,
+          "ms": 22937,
+          "phases": {}
+        }
+      ],
+      "delete_copy": [
+        {
+          "backend": null,
+          "mode": null,
+          "ms": 2773,
+          "phases": {}
+        }
+      ],
+      "diff_copy": [
+        {
+          "backend": "firecracker-node2",
+          "mode": "archive",
+          "ms": 4340,
+          "phases": {
+            "acquire": 3142,
+            "command": 117,
+            "release": 1073
+          }
+        }
+      ],
+      "inputs": {
+        "pricing.py": "d858062b889453b14c39bdcf18a6e843cc9e7b96528a501b180e4e4982ff26dd",
+        "test_pricing.py": "9a266f7a94aa388a539dbd751406e50dbe427c5d271be11dfb0e65a293667a92"
+      },
+      "log_copy": [
+        {
+          "backend": "firecracker-node2",
+          "mode": "archive",
+          "ms": 6794,
+          "phases": {
+            "acquire": 5141,
+            "command": 50,
+            "release": 1595
+          }
+        }
+      ],
+      "new_snapshot": true,
+      "read_file_copy": [
+        {
+          "backend": "firecracker-node2",
+          "mode": "archive",
+          "ms": 4182,
+          "phases": {
+            "acquire": 3403,
+            "command": 30,
+            "release": 743
+          }
+        },
+        {
+          "backend": "firecracker-node2",
+          "mode": "archive",
+          "ms": 4115,
+          "phases": {
+            "acquire": 2715,
+            "command": 26,
+            "release": 1368
+          }
+        }
+      ],
+      "same_branch": true,
+      "same_file_count": true,
+      "same_head": true,
+      "variant": "deployed"
+    }
+  ],
+  "temporal": [
+    {
+      "active_after": 0,
+      "author_and_head": true,
+      "bytes": 3402,
+      "copy_matches": true,
+      "create_base_ms": 2671,
+      "create_copy_ms": 4215,
+      "delete_base_ms": 19700,
+      "delete_copy_ms": 3602,
+      "file_reads_ms": [
+        4590,
+        5083
+      ],
+      "files": 13.0,
+      "files_matched": 2,
+      "log_copy_ms": 7752,
+      "new_blobs": 12,
+      "without_vm": true,
+      "worker_span": {
+        "start_unix_ns": "1797147747168911754",
+        "initialization": "seed",
+        "mode": "archive",
+        "archive_ms": 1824,
+        "queue_ms": 0,
+        "other_ms": 132,
+        "total_ms": 1956
+      }
+    },
+    {
+      "active_after": 0,
+      "author_and_head": true,
+      "bytes": 3402,
+      "copy_matches": true,
+      "create_base_ms": 2723,
+      "create_copy_ms": 4755,
+      "delete_base_ms": 23483,
+      "delete_copy_ms": 3780,
+      "file_reads_ms": [
+        5051,
+        7547
+      ],
+      "files": 13.0,
+      "files_matched": 2,
+      "log_copy_ms": 7677,
+      "new_blobs": 12,
+      "without_vm": true,
+      "worker_span": {
+        "start_unix_ns": "1797147828673900351",
+        "initialization": "seed",
+        "mode": "archive",
+        "archive_ms": 1924,
+        "queue_ms": 0,
+        "other_ms": 241,
+        "total_ms": 2165
+      }
+    },
+    {
+      "active_after": 0,
+      "author_and_head": true,
+      "bytes": 3402,
+      "copy_matches": true,
+      "create_base_ms": 2771,
+      "create_copy_ms": 4068,
+      "delete_base_ms": 19692,
+      "delete_copy_ms": 3456,
+      "file_reads_ms": [
+        4938,
+        7381
+      ],
+      "files": 13.0,
+      "files_matched": 2,
+      "log_copy_ms": 6302,
+      "new_blobs": 12,
+      "without_vm": true,
+      "worker_span": {
+        "start_unix_ns": "1797147884062873494",
+        "initialization": "seed",
+        "mode": "archive",
+        "archive_ms": 1775,
+        "queue_ms": 0,
+        "other_ms": 99,
+        "total_ms": 1874
+      }
+    }
+  ],
+  "ledger_after_initial_runs": {
+    "created": 12,
+    "active_workspaces": 0,
+    "active_sandboxes": 0,
+    "writable_leases_before": 1,
+    "writable_leases_seeded": 0
+  },
+  "official_image_check": {
+    "active_after": 0,
+    "author_and_head": true,
+    "bytes": 3402,
+    "copy_matches": true,
+    "create_base_ms": 2893,
+    "create_copy_ms": 3505,
+    "delete_base_ms": 20341,
+    "delete_copy_ms": 3938,
+    "file_reads_ms": [
+      4698,
+      4765
+    ],
+    "files": 13.0,
+    "files_matched": 2,
+    "log_copy_ms": 9664,
+    "new_blobs": 12,
+    "without_vm": true,
+    "worker_span": {
+      "start_unix_ns": "1797148411531759105",
+      "initialization": "seed",
+      "mode": "archive",
+      "archive_ms": 1882,
+      "queue_ms": 0,
+      "other_ms": 141,
+      "total_ms": 2023
+    }
+  },
+  "release": {
+    "image": "ghcr.io/hanwen-jiang/worker:main-0a296378",
+    "digest": "sha256:b96f34a670cac0bd92e00d5032a7b77ca4ea74c2771088d2e499639efcf3e195",
+    "workspace_revision": 16,
+    "workspace_replicas_verified": 3,
+    "seed_sha256": "d1b2633be01f6f1ea8a91e8c781fb8018f59c849440aa2e57a6062641920d0c4",
+    "other_deployments_unchanged": {
+      "sandbox_service": 9,
+      "egress_gateway": 4,
+      "fc_manager_node2": 1,
+      "task_service": 11,
+      "coding_web": 28
+    },
+    "sandbox_backends_resource_version": "7502223"
+  },
+  "ledger_final": {
+    "created": 14,
+    "active_workspaces": 0,
+    "active_sandboxes": 0,
+    "writable_leases_before": 1,
+    "writable_leases_seeded": 0
+  }
+}

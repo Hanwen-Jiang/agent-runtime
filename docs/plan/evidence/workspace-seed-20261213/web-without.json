@@ -1,0 +1,202 @@
+[
+  {
+    "sample": {
+      "http": 201,
+      "polls": 4,
+      "wall_ms": 580.92,
+      "duplicate_same_id": true
+    },
+    "open": {
+      "http": 201,
+      "polls": 3,
+      "wall_ms": 276.6,
+      "duplicate_same_id": true
+    },
+    "files_match": {
+      "pricing.py": true,
+      "test_pricing.py": true
+    },
+    "multi": {
+      "http": 201,
+      "polls": 3,
+      "wall_ms": 265.99,
+      "duplicate_same_id": true
+    },
+    "open_empty_multi": {
+      "http": 201,
+      "polls": 4,
+      "wall_ms": 583.61,
+      "duplicate_same_id": true
+    },
+    "empty_lists": [
+      true,
+      true
+    ],
+    "sessions": 2,
+    "root_error": "failed_precondition",
+    "foreign_status": [
+      404,
+      404
+    ]
+  },
+  {
+    "sample": {
+      "http": 201,
+      "polls": 3,
+      "wall_ms": 278.07,
+      "duplicate_same_id": true
+    },
+    "open": {
+      "http": 201,
+      "polls": 3,
+      "wall_ms": 271.86,
+      "duplicate_same_id": true
+    },
+    "files_match": {
+      "pricing.py": true,
+      "test_pricing.py": true
+    },
+    "multi": {
+      "http": 201,
+      "polls": 3,
+      "wall_ms": 269.49,
+      "duplicate_same_id": true
+    },
+    "open_empty_multi": {
+      "http": 201,
+      "polls": 4,
+      "wall_ms": 577.34,
+      "duplicate_same_id": true
+    },
+    "empty_lists": [
+      true,
+      true
+    ],
+    "sessions": 2,
+    "root_error": "failed_precondition",
+    "foreign_status": [
+      404,
+      404
+    ]
+  },
+  {
+    "sample": {
+      "http": 201,
+      "polls": 4,
+      "wall_ms": 578.11,
+      "duplicate_same_id": true
+    },
+    "open": {
+      "http": 201,
+      "polls": 3,
+      "wall_ms": 273.71,
+      "duplicate_same_id": true
+    },
+    "files_match": {
+      "pricing.py": true,
+      "test_pricing.py": true
+    },
+    "multi": {
+      "http": 201,
+      "polls": 3,
+      "wall_ms": 272.06,
+      "duplicate_same_id": true
+    },
+    "open_empty_multi": {
+      "http": 201,
+      "polls": 4,
+      "wall_ms": 578.11,
+      "duplicate_same_id": true
+    },
+    "empty_lists": [
+      true,
+      true
+    ],
+    "sessions": 2,
+    "root_error": "failed_precondition",
+    "foreign_status": [
+      404,
+      404
+    ]
+  },
+  {
+    "sample": {
+      "http": 201,
+      "polls": 4,
+      "wall_ms": 582.0,
+      "duplicate_same_id": true
+    },
+    "open": {
+      "http": 201,
+      "polls": 3,
+      "wall_ms": 271.63,
+      "duplicate_same_id": true
+    },
+    "files_match": {
+      "pricing.py": true,
+      "test_pricing.py": true
+    },
+    "multi": {
+      "http": 201,
+      "polls": 2,
+      "wall_ms": 118.48,
+      "duplicate_same_id": true
+    },
+    "open_empty_multi": {
+      "http": 201,
+      "polls": 4,
+      "wall_ms": 574.78,
+      "duplicate_same_id": true
+    },
+    "empty_lists": [
+      true,
+      true
+    ],
+    "sessions": 2,
+    "root_error": "failed_precondition",
+    "foreign_status": [
+      404,
+      404
+    ]
+  },
+  {
+    "sample": {
+      "http": 201,
+      "polls": 4,
+      "wall_ms": 580.43,
+      "duplicate_same_id": true
+    },
+    "open": {
+      "http": 201,
+      "polls": 3,
+      "wall_ms": 281.18,
+      "duplicate_same_id": true
+    },
+    "files_match": {
+      "pricing.py": true,
+      "test_pricing.py": true
+    },
+    "multi": {
+      "http": 201,
+      "polls": 3,
+      "wall_ms": 269.43,
+      "duplicate_same_id": true
+    },
+    "open_empty_multi": {
+      "http": 201,
+      "polls": 4,
+      "wall_ms": 586.01,
+      "duplicate_same_id": true
+    },
+    "empty_lists": [
+      true,
+      true
+    ],
+    "sessions": 2,
+    "root_error": "failed_precondition",
+    "foreign_status": [
+      404,
+      404
+    ]
+  }
+]
