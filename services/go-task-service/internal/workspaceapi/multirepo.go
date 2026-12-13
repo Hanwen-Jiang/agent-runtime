@@ -1,18 +1,21 @@
 package workspaceapi
 
 import (
-	"connectrpc.com/connect"
 	"context"
 	"errors"
+	"regexp"
+	"time"
+
+	"connectrpc.com/connect"
+	"google.golang.org/protobuf/types/known/timestamppb"
+
 	"github.com/agentruntime/agent-runtime/libs/go-core/providererr"
 	"github.com/agentruntime/agent-runtime/libs/go-core/providers/relational"
 	commonv1 "github.com/agentruntime/agent-runtime/proto/gen/go/agentruntime/common/v1"
 	workflowv1 "github.com/agentruntime/agent-runtime/proto/gen/go/agentruntime/workflow/v1"
 	workspacev1 "github.com/agentruntime/agent-runtime/proto/gen/go/agentruntime/workspace/v1"
+	"github.com/agentruntime/agent-runtime/services/go-task-service/internal/sandboxgrants"
 	"github.com/agentruntime/agent-runtime/services/go-task-service/internal/taskapi"
-	"google.golang.org/protobuf/types/known/timestamppb"
-	"regexp"
-	"time"
 )
 
 var repoName = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$`)
@@ -61,10 +64,50 @@ func (s *Server) DetachRepo(ctx context.Context, req *connect.Request[workspacev
 	}
 	return connect.NewResponse(out), nil
 }
+
+// ListRepos 只需要已提交的元数据。用同一条查询区分空的 multi、root 和不存在的工作区，
+// 避免在挂载或删除并发时把两个时间点的状态拼起来。
 func (s *Server) ListRepos(ctx context.Context, req *connect.Request[workspacev1.ListReposRequest]) (*connect.Response[workspacev1.ListReposResponse], error) {
 	m := req.Msg
+	ws := m.GetWorkspaceId()
+	if ws == "" {
+		return nil, taskapi.ConnectError(invalid("invalid_workspace", "要给 workspace_id"))
+	}
+	id, tenant, err := s.caller(ctx, req.Header(), "workspace_repos", m.GetTenantId(), ws)
+	if err != nil {
+		return nil, taskapi.ConnectError(err)
+	}
+	db, err := s.d.Store.Bind(tenant)
+	if err != nil {
+		return nil, taskapi.ConnectError(err)
+	}
 	out := &workspacev1.ListReposResponse{}
-	if err := s.operate(ctx, req.Header(), "workspace_repos", m.GetTenantId(), m.GetWorkspaceId(), workflowv1.WorkspaceOperation_WORKSPACE_OPERATION_LIST_REPOS, nil, nil, out); err != nil {
+	err = db.Transaction(ctx, relational.TxOptions{ReadOnly: true}, func(ctx context.Context, tx relational.Tx) error {
+		rows, err := tx.Query(ctx, `SELECT w.layout, r.name, r.url, r.ref, r.path, r.access,
+			r.is_primary, r.head, r.branch, r.attached_at
+			FROM workspaces w LEFT JOIN workspace_repos r ON w.workspace_id = r.workspace_id
+			WHERE w.workspace_id = $1 AND w.state <> 'deleted' ORDER BY r.path`, ws)
+		if err != nil {
+			return err
+		}
+		if len(rows) == 0 {
+			return providererr.New(providererr.NotFound, "workspace_not_found", "工作区不存在")
+		}
+		if rows[0]["layout"] != "multi" {
+			return providererr.New(providererr.Conflict, "workspace_not_multi", "这个操作只适用于多仓库工作区")
+		}
+		for _, row := range rows {
+			if row["name"] != nil {
+				out.Repos = append(out.Repos, decodeRepo(row))
+			}
+		}
+		return nil
+	})
+	if sandboxgrants.MissingTable(err) || missingColumn(err) {
+		// Worker 负责迁移 213。旧库或新租户的 SQLite 库尚未迁移时沿用原路径。
+		err = s.run(ctx, id, tenant, ws, workflowv1.WorkspaceOperation_WORKSPACE_OPERATION_LIST_REPOS, nil, nil, out)
+	}
+	if err != nil {
 		return nil, workspaceError(err)
 	}
 	return connect.NewResponse(out), nil

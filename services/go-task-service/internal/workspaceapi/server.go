@@ -2,8 +2,8 @@
 // 与 Task API 同一个端口、同样认证。
 //
 // 租户由认证身份确定；请求里的 tenant_id 只用来校验一致（ingress.TenantContextFor）。别的租户的工作区一律 NotFound
-// （Worker 按租户读业务库，查不到）。每个操作起一个 Python 的 WorkspaceOperationWorkflow（workspace 队列，ID wsop-<operation_id>）
-// 并等它的结果；操作在承载工作区的沙箱里执行。只有 ListWorkspaces 直接读业务库（表由 Worker 迁移，还没有时为空）。
+// （按租户读业务库，查不到）。写操作起 Python 的 WorkspaceOperationWorkflow（workspace 队列，ID wsop-<operation_id>）。
+// ListWorkspaces、ListRepos 直接读业务库，文件和 Git 读取按能力走 Sandbox Service 或 Worker。
 //
 // 凭据（GitCredential）不进事件历史与日志：用 SecretStore 平台作用域的 workspace/credential-key 封成 wsc1（libs/go-core/sealing，
 // 关联数据是租户与 operation_id），Worker 解开后只交给这一次的 git 命令。推送是 write_irreversible：这次调用本身是调用者的批准，
