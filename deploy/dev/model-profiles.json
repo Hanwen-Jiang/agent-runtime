@@ -36,7 +36,7 @@
       "cost": {"in_per_m": 0.15, "out_per_m": 0.6, "cache_read_per_m": 0.003},
       "constraints": {"context_window": 1048576, "max_output": 393216},
       "freshness": {"price_at": "2026-11-02"},
-      "released_at": "2026-10-17"
+      "released_at": "2026-12-14"
     },
     {
       "id": "a6api/gemini-3.5-flash@2026-10",
@@ -45,9 +45,9 @@
       "class": "mid",
       "tiers": [{"name": "low", "effort": "", "thinking_budget": 0}],
       "capabilities": ["generate", "structured", "tools", "stream"],
-      "cost": {"in_per_m": 1.5, "out_per_m": 9.0, "cache_read_per_m": 0.15},
+      "cost": {"in_per_m": 1.5, "out_per_m": 7.5, "cache_read_per_m": 0.15},
       "constraints": {"context_window": 1048576, "max_output": 65536},
-      "freshness": {"price_at": "2026-11-02"},
+      "freshness": {"price_at": "2026-12-26"},
       "released_at": "2026-05-19",
       "availability": false
     },
@@ -64,7 +64,8 @@
       "cost": {"in_per_m": 2.0, "out_per_m": 10.0, "cache_read_per_m": 0.1},
       "constraints": {"context_window": 1000000, "max_output": 128000},
       "freshness": {"price_at": "2026-11-02"},
-      "released_at": "2026-09-28"
+      "released_at": "2026-09-28",
+      "availability": false
     },
     {
       "id": "a6api/gpt-5.5@2026-10",
@@ -96,7 +97,8 @@
       "constraints": {"context_window": 1000000, "max_output": 128000},
       "freshness": {"price_at": "2026-10-21"},
       "released_at": "2026-09-22",
-      "capability_scores": [{"task_family": "general.unclassified", "role": "act", "tier": "medium", "score": 0.8364, "source": "capmatrix:bfcl-v4@2026-11-04:n=100,r=1:run=round1:evidence=91310748430d5e42a7131e33372d97568b84a63bb2bc87053f147e9348eb5572", "at": "2026-11-04"}]
+      "capability_scores": [{"task_family": "general.unclassified", "role": "act", "tier": "medium", "score": 0.8364, "source": "capmatrix:bfcl-v4@2026-11-04:n=100,r=1:run=round1:evidence=91310748430d5e42a7131e33372d97568b84a63bb2bc87053f147e9348eb5572", "at": "2026-11-04"}],
+      "availability": false
     },
     {
       "id": "a6api/claude-haiku-5-5@2026-10",
@@ -194,9 +196,9 @@
         {"name": "high", "effort": "high", "thinking_budget": 32768}
       ],
       "capabilities": ["generate", "structured", "tools", "stream"],
-      "cost": {"in_per_m": 2.0, "out_per_m": 10.0, "cache_read_per_m": 0.1},
-      "constraints": {"context_window": 1048576, "max_output": 32768},
-      "freshness": {"price_at": "2026-11-03"},
+      "cost": {"in_per_m": 4.0, "out_per_m": 20.0, "cache_read_per_m": 0.2},
+      "constraints": {"context_window": 1048576, "max_output": 65536},
+      "freshness": {"price_at": "2026-12-26"},
       "released_at": "2026-10-13",
       "capability_scores": [{"task_family": "general.unclassified", "role": "act", "tier": "medium", "score": 0.8165, "source": "capmatrix:bfcl-v4@2026-11-04:n=99,r=1:run=round1:evidence=91310748430d5e42a7131e33372d97568b84a63bb2bc87053f147e9348eb5572", "at": "2026-11-04"}]
     },
@@ -278,7 +280,8 @@
       "constraints": {"context_window": 1000000, "max_output": 131072},
       "freshness": {"price_at": "2026-11-03"},
       "released_at": "2026-08-14",
-      "capability_scores": [{"task_family": "general.unclassified", "role": "act", "tier": "medium", "score": 0.8727, "source": "capmatrix:bfcl-v4@2026-11-04:n=100,r=1:run=round1:evidence=91310748430d5e42a7131e33372d97568b84a63bb2bc87053f147e9348eb5572", "at": "2026-11-04"}]
+      "capability_scores": [{"task_family": "general.unclassified", "role": "act", "tier": "medium", "score": 0.8727, "source": "capmatrix:bfcl-v4@2026-11-04:n=100,r=1:run=round1:evidence=91310748430d5e42a7131e33372d97568b84a63bb2bc87053f147e9348eb5572", "at": "2026-11-04"}],
+      "availability": false
     },
     {
       "id": "a6api/gemini-3.8-flash@2026-11",
@@ -287,9 +290,9 @@
       "class": "mid",
       "tiers": [{"name": "low", "effort": "", "thinking_budget": 0}],
       "capabilities": ["generate", "structured", "tools", "stream"],
-      "cost": {"in_per_m": 0.75, "out_per_m": 3.75, "cache_read_per_m": 0.075},
+      "cost": {"in_per_m": 1.5, "out_per_m": 7.5, "cache_read_per_m": 0.15},
       "constraints": {"context_window": 1048576, "max_output": 65536},
-      "freshness": {"price_at": "2026-11-03"},
+      "freshness": {"price_at": "2026-12-26"},
       "released_at": "2026-09-02"
     },
     {
@@ -367,9 +370,9 @@
       "class": "small",
       "tiers": [{"name": "low", "effort": "", "thinking_budget": 0}],
       "capabilities": ["generate", "structured", "tools", "stream"],
-      "cost": {"in_per_m": 0.15, "out_per_m": 0.47, "cache_read_per_m": 0.016},
+      "cost": {"in_per_m": 0.113, "out_per_m": 0.382, "cache_read_per_m": 0.014},
       "constraints": {"context_window": 1000000, "max_output": 131072},
-      "freshness": {"price_at": "2026-11-03"},
+      "freshness": {"price_at": "2026-12-26"},
       "released_at": "2026-08-26"
     },
     {
@@ -382,9 +385,9 @@
         {"name": "high", "effort": "high", "thinking_budget": 32768}
       ],
       "capabilities": ["generate", "structured", "tools", "stream"],
-      "cost": {"in_per_m": 2.0, "out_per_m": 10.0, "cache_read_per_m": 0.1},
-      "constraints": {"context_window": 1048576, "max_output": 32768},
-      "freshness": {"price_at": "2026-11-23"},
+      "cost": {"in_per_m": 4.0, "out_per_m": 20.0, "cache_read_per_m": 0.2},
+      "constraints": {"context_window": 1048576, "max_output": 65536},
+      "freshness": {"price_at": "2026-12-26"},
       "released_at": "2026-11-10"
     },
     {
@@ -442,7 +445,8 @@
       "cost": {"in_per_m": 8.0, "out_per_m": 40.0, "cache_read_per_m": 0.4},
       "constraints": {"context_window": 922000, "max_output": 128000},
       "freshness": {"price_at": "2026-11-28"},
-      "released_at": "2026-11-17"
+      "released_at": "2026-11-17",
+      "availability": false
     },
     {
       "id": "a6api/gpt-6.2-sol@2026-11",
@@ -469,10 +473,70 @@
         {"name": "high", "effort": "high", "thinking_budget": 32768}
       ],
       "capabilities": ["generate", "structured", "tools", "stream"],
-      "cost": {"in_per_m": 1.5, "out_per_m": 4.5, "cache_read_per_m": 0.075},
+      "cost": {"in_per_m": 1.413, "out_per_m": 4.24, "cache_read_per_m": 0.071},
       "constraints": {"context_window": 1000000, "max_output": 262144},
-      "freshness": {"price_at": "2026-11-28"},
+      "freshness": {"price_at": "2026-12-26"},
       "released_at": "2026-11-16"
+    },
+    {
+      "id": "a6api/claude-opus-5-6@2026-12",
+      "vendor": "anthropic",
+      "model": "claude-opus-5-6",
+      "class": "strong",
+      "tiers": [
+        {"name": "medium", "effort": "medium", "thinking_budget": 8192},
+        {"name": "high", "effort": "high", "thinking_budget": 32768}
+      ],
+      "capabilities": ["generate", "structured", "tools", "stream"],
+      "cost": {"in_per_m": 4.0, "out_per_m": 20.0, "cache_read_per_m": 0.2},
+      "constraints": {"context_window": 1000000, "max_output": 128000},
+      "freshness": {"price_at": "2026-12-26"},
+      "released_at": "2026-12-21"
+    },
+    {
+      "id": "a6api/claude-sonnet-5-6@2026-12",
+      "vendor": "anthropic",
+      "model": "claude-sonnet-5-6",
+      "class": "strong",
+      "tiers": [
+        {"name": "medium", "effort": "medium", "thinking_budget": 8192},
+        {"name": "high", "effort": "high", "thinking_budget": 32768}
+      ],
+      "capabilities": ["generate", "structured", "tools", "stream"],
+      "cost": {"in_per_m": 2.0, "out_per_m": 10.0, "cache_read_per_m": 0.1},
+      "constraints": {"context_window": 1000000, "max_output": 128000},
+      "freshness": {"price_at": "2026-12-26"},
+      "released_at": "2026-12-21"
+    },
+    {
+      "id": "a6api/glm-5.4@2026-12",
+      "vendor": "zhipuai",
+      "model": "glm-5.4",
+      "class": "strong",
+      "tiers": [
+        {"name": "medium", "effort": "medium", "thinking_budget": 8192},
+        {"name": "high", "effort": "high", "thinking_budget": 32768}
+      ],
+      "capabilities": ["generate", "structured", "tools", "stream"],
+      "cost": {"in_per_m": 1.19516, "out_per_m": 4.18306, "cache_read_per_m": 0.29879},
+      "constraints": {"context_window": 1000000, "max_output": 131072},
+      "freshness": {"price_at": "2026-12-26"},
+      "released_at": "2026-11-23"
+    },
+    {
+      "id": "a6api/gpt-6.3-astra@2026-12",
+      "vendor": "openai",
+      "model": "gpt-6.3-astra",
+      "class": "strong",
+      "tiers": [
+        {"name": "medium", "effort": "medium", "thinking_budget": 8192},
+        {"name": "high", "effort": "high", "thinking_budget": 32768}
+      ],
+      "capabilities": ["generate", "structured", "tools", "stream"],
+      "cost": {"in_per_m": 8.0, "out_per_m": 40.0, "cache_read_per_m": 0.4},
+      "constraints": {"context_window": 922000, "max_output": 128000},
+      "freshness": {"price_at": "2026-12-26"},
+      "released_at": "2026-12-11"
     }
   ]
 }
